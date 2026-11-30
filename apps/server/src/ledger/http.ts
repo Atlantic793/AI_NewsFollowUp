@@ -8,6 +8,7 @@ import { llmBrief } from "./brief.js";
 import { listDigests, readDigest, validDigestDay } from "./digests.js";
 import { runLedger } from "./run.js";
 import { LedgerStore, type DiffView, type EventView, type HotView, type PriceView, type RankView, type SourceView } from "./store.js";
+import { mountInsights } from "./insights.js";
 
 interface RunState {
   state: "idle" | "running";
@@ -48,6 +49,7 @@ export function mountLedger(app: Hono, deps: AppDeps): LedgerStore {
   const store = new LedgerStore(path.join(deps.dataDir, "headline.sqlite"));
   const run: RunState = { state: "idle", done: 0, total: 0, current: "", error: "", startedAt: "", finishedAt: "", durationMs: null };
   const today = () => shanghaiDate(deps.now());
+  mountInsights(app, store);
 
   app.get("/api/ledger/home", (c) => {
     const day = today();

@@ -249,6 +249,9 @@ export function ColumnPage() {
             {brief ? <pre className="ledger-brief">{brief.mode === "llm" ? "模型概括" : "规则概括"} · {brief.hits} 行原文\n{brief.text}</pre> : null}
             {column === "price" ? <p className="ledger-note">{currency === "cny" ? `当前显示人民币，按固定展示汇率 1 美元 = ${data?.usdToCny ?? 7.2} 元换算。` : "当前显示官网原币种。"}地域与上下文按页面已注明的条件筛选；“未注明”表示当前报价行没有记录。{order !== "default" ? `当前按计价项、单位和币种分成 ${new Set((filteredRows as PriceView[]).map(priceGroup)).size} 组，各组内排序；未标价排在末尾。排序时显示每一格。` : "先确认档位、计价项和单位，再比较价格。"}</p> : null}
             <p className="ledger-caption">点表格字段可在右侧核对原文。简报开关仅控制采集后生成本地文件。</p>
+            {column === "price" ? <p className="ledger-caption"><Link to="/costs">订阅体检与费用试算</Link> · <Link to={source ? `/history?sourceId=${encodeURIComponent(source.id)}` : "/history"}>查看价格历史时间线</Link></p> : null}
+            {column === "rank" ? <p className="ledger-caption"><Link to={source ? `/history?sourceId=${encodeURIComponent(source.id)}` : "/history"}>查看榜单历史时间线</Link></p> : null}
+            {column === "event" ? <p className="ledger-caption"><Link to="/events">按事件卡片查看，展开同一事件的全部来源</Link></p> : null}
             {(data?.blocked ?? []).map((page) => <p key={page.label} className="ledger-note">{page.label}：{page.note}</p>)}
             {column === "event" && facet === "cn_access" && items.length === 0 ? <p className="ledger-note">这些官网页面没有在同一句里同时写到中国大陆和注册、调用或付款，所以这里是空的。</p> : null}
             {source?.stale ? (

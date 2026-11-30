@@ -62,6 +62,11 @@ export function HomePage() {
           <Link to="/digests">简报</Link>
         </nav>
       </header>
+      <nav className="home-feature-links" aria-label="分析工具">
+        <Link to="/costs"><strong>订阅体检与费用试算</strong><span>整理订阅，按用量算费用</span></Link>
+        <Link to="/history"><strong>历史时间线</strong><span>回看价格、额度与排名变化</span></Link>
+        <Link to="/events"><strong>事件卡片</strong><span>同一事件的官网来源放在一起</span></Link>
+      </nav>
       {error ? <p className="shot-error">{error}</p> : null}
       <div className="home-sheet">
         <div className="home-freshness">

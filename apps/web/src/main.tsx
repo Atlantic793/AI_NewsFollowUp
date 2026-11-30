@@ -6,6 +6,9 @@ import { ColumnPage } from "./pages/ColumnPage";
 import { WatchPage } from "./pages/WatchPage";
 import { CollectPage } from "./pages/CollectPage";
 import { DigestsPage } from "./pages/DigestsPage";
+import { CostsPage } from "./pages/CostsPage";
+import { HistoryPage } from "./pages/HistoryPage";
+import { EventsPage } from "./pages/EventsPage";
 import "./styles.css";
 
 createRoot(document.getElementById("root")!).render(
@@ -17,6 +20,9 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/watch" element={<WatchPage />} />
         <Route path="/collect" element={<CollectPage />} />
         <Route path="/digests" element={<DigestsPage />} />
+        <Route path="/costs" element={<CostsPage />} />
+        <Route path="/history" element={<HistoryPage />} />
+        <Route path="/events" element={<EventsPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

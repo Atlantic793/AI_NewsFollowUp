@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./cost": "./src/cost.ts"
   },
   "dependencies": {
     "cheerio": "^1.2.0",

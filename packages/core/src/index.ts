@@ -1,4 +1,8 @@
 export { KEEP, clean, cleanEvents, cleanHot, cleanPrices, cleanRanks, mentionsMainland, parseMoney, unitName } from "./clean.js";
+export { apiMetric, estimateApiCost, planMonthlyCost, auditSubscriptions } from "./cost.js";
+export type { CostPrice, ApiMetric, ApiUsage, CostLine, ApiEstimate, Subscription } from "./cost.js";
+export { groupEventCards } from "./event-cards.js";
+export type { CardEvent, EventCard } from "./event-cards.js";
 export { comparable, compareEvent, compareHot, comparePrice, compareRank, diffRows, watchHits } from "./diff.js";
 export type { ComparedRow, FieldDiff } from "./diff.js";
 export { extract } from "./extract.js";

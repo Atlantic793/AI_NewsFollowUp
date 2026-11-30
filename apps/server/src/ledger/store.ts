@@ -76,6 +76,15 @@ export interface DiffView {
   fetchedAt: string;
 }
 
+export interface StoredSnapshot {
+  id: string;
+  sourceId: string;
+  observedAt: string;
+  archivedAt: string;
+  current: boolean;
+  rows: Array<PriceView | RankView>;
+}
+
 type Raw = Record<string, string | number | null>;
 
 const text = (value: string | number | null | undefined) => (value === null || value === undefined ? "" : String(value));
@@ -200,12 +209,12 @@ export class LedgerStore {
     const before = this.cleanedOf(source);
     const removals = set.column === "price" || set.column === "rank";
     const diffs = unchanged || before.rows.length === 0 ? [] : diffRows(comparable(before), comparable(set), removals);
-    if (before.rows.length > 0) {
-      this.db.prepare("INSERT INTO row_archive (source_id, column_kind, archived_at, payload) VALUES (?, ?, ?, ?)")
-        .run(source.id, source.column, fetchedAt, JSON.stringify(before.rows));
-    }
     this.db.exec("BEGIN");
     try {
+      if (before.rows.length > 0) {
+        this.db.prepare("INSERT INTO row_archive (source_id, column_kind, archived_at, payload) VALUES (?, ?, ?, ?)")
+          .run(source.id, source.column, fetchedAt, JSON.stringify(before.rows));
+      }
       this.clear(source);
       this.insertRows(source.id, set, fetchedAt);
       const insert = this.db.prepare(`INSERT INTO diffs (source_id, column_kind, row_key, label, field, old_value, new_value, fetched_at)
@@ -232,6 +241,20 @@ export class LedgerStore {
   archived(sourceId: string): number {
     const row = this.db.prepare("SELECT COUNT(*) AS n FROM row_archive WHERE source_id = ?").get(sourceId) as { n: number };
     return Number(row.n);
+  }
+
+  /** archived_at 是替换时刻，历史采集时间取快照内的 fetchedAt，不能混用。 */
+  snapshots(sourceId: string): StoredSnapshot[] {
+    const source = sourceById(sourceId);
+    if (!source || (source.column !== "price" && source.column !== "rank")) return [];
+    const archived = this.db.prepare("SELECT id, archived_at, payload FROM row_archive WHERE source_id = ? ORDER BY id").all(sourceId) as Raw[];
+    const points = archived.map((entry): StoredSnapshot => {
+      const rows = JSON.parse(text(entry.payload)) as Array<PriceView | RankView>;
+      return { id: `archive-${entry.id}`, sourceId, observedAt: rows[0]?.fetchedAt ?? "", archivedAt: text(entry.archived_at), current: false, rows };
+    });
+    const rows = source.column === "price" ? this.prices(sourceId) : this.ranks(sourceId);
+    if (rows.length) points.push({ id: `current-${sourceId}`, sourceId, observedAt: rows[0].fetchedAt, archivedAt: "", current: true, rows });
+    return points;
   }
 
   /** 这一栏成功跑过的最多次数。只有 1 次时，差分还是基线。 */

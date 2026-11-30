@@ -1022,3 +1022,125 @@ button:disabled { cursor: default; opacity: .5; }
   .shot-brand h1 { font-size: 36px; }
   .shot-grid, .shot-boards { grid-template-columns: 1fr; }
 }
+
+/* 费用、历史和事件沿用工作台的白底、蓝色操作与原文面板。 */
+.home-feature-links { width: min(1080px, calc(100% - 48px)); margin: 28px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #e2e7ee; border-radius: 12px; background: #fff; }
+.home-feature-links a { padding: 17px 20px; display: flex; flex-direction: column; gap: 6px; color: #222; text-decoration: none; }
+.home-feature-links a + a { border-left: 1px solid #e2e7ee; }
+.home-feature-links a:hover strong { color: #155eef; }
+.home-feature-links span { font-size: 12px; color: #777; }
+.insight-page { min-height: 100vh; background: #fff; color: #222; font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+.insight-header { max-width: 1200px; margin: 0 auto; min-height: 76px; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #e8ebef; }
+.insight-brand { font-weight: 650; color: #222; text-decoration: none; font-size: 20px; letter-spacing: -.5px; }
+.insight-header nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.insight-header nav a { color: #666; font-size: 13px; padding: 8px 11px; text-decoration: none; border-radius: 7px; }
+.insight-header nav a.active { color: #155eef; background: #edf3ff; }
+.insight-content { max-width: 1120px; padding: 34px 32px 72px; margin: 0 auto; }
+.insight-heading { margin-bottom: 26px; }
+.insight-heading h1 { margin: 0 0 12px; font-size: clamp(24px, 3vw, 32px); font-weight: 650; letter-spacing: -.7px; line-height: 1.4; }
+.insight-heading p { margin: 0; color: #777; font-size: 14px; line-height: 1.8; }
+.insight-content a { color: #155eef; }
+.insight-panel { min-width: 0; margin: 0 0 22px; border: 1px solid #e2e7ee; border-radius: 12px; padding: 24px; background: #fff; }
+.insight-panel h2, .timeline-heading h2 { font-size: 18px; font-weight: 600; margin: 0 0 20px; }
+.insight-panel h3 { font-size: 16px; margin: 0 0 14px; }
+.insight-content label { display: flex; flex-direction: column; gap: 8px; color: #555; font-size: 13px; min-width: 0; }
+.insight-content input:not([type="checkbox"]), .insight-content select { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; color: #222; background: #fff; border: 1px solid #d5dbe3; border-radius: 7px; padding: 10px 12px; min-height: 42px; }
+.insight-content select { text-overflow: ellipsis; }
+.insight-content :is(input, select, button, a, summary):focus-visible, .home-feature-links a:focus-visible { outline: 2px solid #155eef; outline-offset: 3px; }
+.insight-content button { cursor: pointer; font: inherit; }
+.insight-primary { color: #fff; background: #111; border: 1px solid #111; border-radius: 8px; padding: 11px 18px; font-size: 13px !important; white-space: nowrap; }
+.insight-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+.insight-controls > label:first-child { flex: 1; min-width: min(260px, 100%); }
+.insight-controls > label select { max-width: 100%; }
+.insight-tabs { display: flex; gap: 4px; border-bottom: 1px solid #e2e7ee; margin-bottom: 20px; }
+.insight-tabs button { border: 0; border-bottom: 2px solid transparent; padding: 12px 18px; color: #777; background: #fff; }
+.insight-tabs button[aria-pressed="true"] { color: #155eef; border-bottom-color: #155eef; }
+.insight-rate { flex-direction: row !important; align-items: center; flex-wrap: wrap; margin-bottom: 22px; }
+.insight-rate input { width: 100px !important; }
+.insight-rate span { color: #888; font-size: 12px; line-height: 1.7; }
+.insight-error { color: #a12622; background: #fff4f3; padding: 12px 16px; border: 1px solid #ffd7d3; border-radius: 8px; font-size: 14px; overflow-wrap: anywhere; }
+.insight-notice { color: #166534; padding: 10px 0; font-size: 14px; }
+.insight-muted { color: #777; font-size: 12px; line-height: 1.85; margin: 14px 0 0; overflow-wrap: anywhere; }
+.insight-empty { padding: 30px 16px; color: #777; text-align: center; line-height: 1.9; font-size: 14px; }
+.insight-section-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+.insight-section-head h2, .insight-section-head h3 { margin: 0; }
+.insight-section-head > a { font-size: 12px; }
+.subscription-item { border-top: 1px solid #e8ebef; margin-top: 24px; padding-top: 22px; }
+.subscription-fields { display: grid; grid-template-columns: 1.6fr 1fr .8fr 1fr 1.3fr; gap: 12px; }
+.subscription-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; font-size: 12px; color: #777; }
+.insight-text-button { border: 0; background: none; padding: 3px 0; color: #8b3c39; font-size: 12px !important; text-align: right; }
+.insight-budget { max-width: 320px; }
+.cost-total { display: flex; flex-direction: column; gap: 9px; margin: 24px 0; }
+.cost-total > span:first-child { color: #666; font-size: 13px; }
+.cost-total > strong { font-size: 36px; line-height: 1.3; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+.cost-total > span:last-child { font-size: 12px; color: #777; }
+.audit-findings { padding-left: 20px; color: #555; font-size: 14px; line-height: 1.9; }
+.audit-findings li + li { margin-top: 8px; }
+.api-price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.insight-wide-label { width: 100%; }
+.insight-evidence { border-top: 1px solid #e8ebef; margin-top: 14px; padding-top: 14px; font-size: 13px; color: #555; }
+.insight-content summary { cursor: pointer; color: #155eef; line-height: 1.7; font-size: 13px; }
+.insight-evidence p { font-size: 12px; line-height: 1.8; }
+.insight-content pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.85 "Noto Sans SC", "Microsoft YaHei", sans-serif; padding: 14px 16px; background: #f6f8fb; border-radius: 7px; color: #555; max-height: 340px; overflow-y: auto; }
+.insight-table-wrap { overflow-x: auto; }
+.insight-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+.insight-table th { font-size: 12px; color: #777; font-weight: 500; background: #f6f8fb; }
+.insight-table :is(th, td) { border-bottom: 1px solid #e8ebef; padding: 12px; white-space: nowrap; }
+.history-controls > label:not(:first-child) { flex: 0 1 160px; }
+.history-chart { margin: 20px 0 0; }
+.history-chart svg { width: 100%; display: block; max-height: 270px; }
+.history-chart text { font-size: 12px; fill: #777; }
+.history-chart figcaption { color: #777; font-size: 12px; }
+.timeline-heading { margin-top: 30px; }
+.timeline-heading label { flex-direction: row; align-items: center; }
+.history-timeline { list-style: none; margin: 0; padding: 0; }
+.history-timeline > li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; position: relative; }
+.timeline-date { padding-top: 24px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #555; }
+.timeline-date span { font-size: 12px; color: #155eef; }
+.timeline-date small { color: #888; line-height: 1.8; }
+.timeline-record { border-left: 3px solid #c9d9fa; }
+.history-changes { list-style: none; padding: 0; margin: 12px 0 18px; }
+.history-changes li { border-bottom: 1px solid #edf0f4; padding: 10px 0; display: flex; flex-direction: column; gap: 5px; font-size: 13px; overflow-wrap: anywhere; }
+.history-changes strong { color: #777; font-weight: 400; font-size: 12px; }
+.snapshot-row { padding-top: 15px; }
+.snapshot-row + .snapshot-row { border-top: 1px solid #e8ebef; margin-top: 18px; }
+.snapshot-row h4 { font-size: 14px; line-height: 1.7; margin: 0 0 8px; }
+.snapshot-row p { font-size: 12px; color: #777; line-height: 1.8; }
+.event-controls .insight-check { flex-direction: row; align-items: center; min-height: 42px; }
+.insight-condition-check { flex-direction: row !important; align-items: baseline; margin-top: 16px; color: #8b5b13 !important; line-height: 1.8; }
+.event-card-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.event-card { margin: 0; overflow-wrap: anywhere; }
+.event-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 12px; color: #777; margin-bottom: 16px; }
+.event-card h2 { line-height: 1.65; font-size: 19px; margin-bottom: 14px; }
+.insight-badge { padding: 3px 7px; border-radius: 4px; background: #f1f3f6; font-size: 11px; }
+.insight-badge.accent { color: #155eef; background: #edf3ff; }
+.event-card-summary { font-size: 14px; line-height: 1.9; color: #555; margin: 0; white-space: pre-wrap; }
+.event-sources { border-top: 1px solid #e8ebef; margin-top: 20px; padding-top: 16px; }
+.event-source { border-top: 1px solid #e8ebef; padding-top: 18px; margin-top: 18px; }
+.event-source h3 { font-size: 13px; }
+.event-source p { font-size: 12px; line-height: 1.8; white-space: pre-wrap; }
+@media (max-width: 900px) {
+  .subscription-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .subscription-fields label:first-child { grid-column: 1 / -1; }
+  .insight-header { flex-direction: column; align-items: start; }
+  .history-timeline > li { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; }
+  .event-card-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .home-feature-links { width: calc(100% - 32px); grid-template-columns: 1fr; }
+  .home-feature-links a + a { border-left: 0; border-top: 1px solid #e2e7ee; }
+  .insight-header { padding: 16px; gap: 14px; }
+  .insight-header nav { gap: 2px; }
+  .insight-header nav a { padding: 8px; font-size: 12px; }
+  .insight-content { padding: 26px 16px 48px; }
+  .insight-panel { padding: 18px; }
+  .api-price-grid { grid-template-columns: 1fr; }
+  .insight-controls { align-items: stretch; }
+  .insight-controls > label:first-child { flex-basis: 100%; }
+  .history-controls > label:not(:first-child) { flex: 1 1 120px; }
+  .history-timeline > li { display: block; }
+  .timeline-date { padding: 0 0 12px; }
+  .timeline-heading label { font-size: 12px; }
+  .history-chart svg { min-height: 150px; }
+  .subscription-foot { align-items: start; }
+}
