@@ -1,0 +1,13 @@
+{
+  "corpusSha256": "f413345932c1b1025f80209d6a70e24e167df320ea0adf3a239b41f85f76fc83",
+  "originalDatabaseSchemaUnchanged": 4,
+  "originalDatabaseQuickCheck": "ok",
+  "originalTableCountsUnchanged": true,
+  "rawHashesMatched": 61,
+  "questions": 40,
+  "crossDocumentTime": 21,
+  "requiredGroups": 82,
+  "finalCodeMatchesSnapshot": true,
+  "finalInputsMatchQuestions": true,
+  "citationIdentityAndLiteralQuotes": "passed"
+}

@@ -1,0 +1,163 @@
+{
+  "id": "Q22",
+  "request": {
+    "query": "按发布日期比较，gpt-live-1 在2026年10月15日至11月2日增加了哪些集成与电话能力？",
+    "modelId": "ce12ab8cd8ab67406f39b674e919356ba48057e9a91d56357b189b61da7001da"
+  },
+  "modelRequests": [],
+  "durationMs": 77,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 2,
+    "coveredGroups": 2,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "按发布日期比较，gpt-live-1 在2026年10月15日至11月2日增加了哪些集成与电话能力？",
+    "entity": {
+      "id": "ce12ab8cd8ab67406f39b674e919356ba48057e9a91d56357b189b61da7001da",
+      "name": "gpt-live-1",
+      "vendor": "OpenAI",
+      "aliases": []
+    },
+    "from": "2026-10-15",
+    "to": "2026-11-02",
+    "stateAt": "2026-11-02",
+    "timeBasis": "published",
+    "intent": "events",
+    "topics": [
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "all",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "d394362b96f655f99f6591cd61363ce21adf61b46852184260b7137312d2d29f",
+        "versionId": "7d776977f544e434380b254baf97ac9813bff79d482c80193baf0166755efd71",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Released prompt-to-voice for all API customers.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Released prompt-to-voice for all API customers.|2026-10-16",
+        "excerpt": "### Oct 16\nFeature · Model: gpt-live-1 · API: v1/audio/voices · API: v1/live/sessions\nReleased [prompt-to-voice](https://developers.openai.com/api/docs/guides/custom-voices#create-a-voice-from-a-description) for all API customers. Create a custom voice from a text description through the API or voice Playground, then reuse it in GPT-Live sessions. Creating a prompt-generated voice is free; speech generation uses regular GPT-Live session billing.\nAdded nine [natural voices for GPT-Live](https://developers.openai.com/api/docs/guides/live-conversations#voice-options): Nuri, Juni, and Flitz (German); Brise and Sillage (French); Nira (Hindi); Harema and Shida (Japanese); and Noeul (Korean).",
+        "publishedAt": "2026-10-16",
+        "validFrom": "",
+        "price": null,
+        "id": "9c9ba2c7404a36ab76e9a8701829e7ce994db09d8952622e5ac8a69277b3c7d9",
+        "observedAt": "2026-11-21T15:39:32.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "2e06c79ed2d1891deb763e5d5093196fd7c7f18bd9ccfaccdaab1cc6a318af84",
+        "versionId": "2e60c8ce5ef4de941794c390af2a063775d322b5e4acad283c8842ab4c233e2c",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Added native Decisions integration in GPT-Live.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Added native Decisions integration in GPT-Live.|2026-10-15",
+        "excerpt": "### Oct 15\nFeature · Model: gpt-live-1 · Model: gpt-6-luna · API: v1/live/sessions\nAdded native [Decisions integration in GPT-Live](https://developers.openai.com/api/docs/guides/decisions-voice). Your app can act while your user is speaking or react to what Live says. Let Live call Decisions directly through native delegation, or trigger decisions as input or output transcript deltas arrive.",
+        "publishedAt": "2026-10-15",
+        "validFrom": "",
+        "price": null,
+        "id": "b1585556efb7f6038ba6729677f3d1269b5bcf1a427f42de5a8f6457df3aff38",
+        "observedAt": "2026-11-21T15:39:32.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "1457b460b5008ea355c1dab840717c4d129850f209a26bc00aa7f16efcfd212b",
+        "versionId": "737151733c73a005783b64692eed34126ee5b08a25e744ee839a24ed07477858",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Outbound SIP calling is now available to all organizations through the Live API.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Outbound SIP calling is now available to all organizations through the Live API.|2026-11-02",
+        "excerpt": "### Nov 2\nFeature · Model: gpt-live-1 · API: v1/live/sessions\nOutbound SIP calling is now available to all organizations through the Live API. Connect GPT-Live to a phone number through your SIP provider. See the [SIP guide](https://developers.openai.com/api/docs/guides/voice-sip?api=live#place-an-outbound-call).",
+        "publishedAt": "2026-11-02",
+        "validFrom": "",
+        "price": null,
+        "id": "c6c1fc5e0f950cd531d6c45c9ec29f80fa6ba95e9f43d9b5bd212cd68eef00a4",
+        "observedAt": "2026-11-21T15:39:32.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 1,
+      "covered": 1,
+      "groups": [
+        {
+          "id": "updates:events",
+          "label": "发布与功能更新：所问时期的相关文档",
+          "evidenceIds": [
+            "9c9ba2c7404a36ab76e9a8701829e7ce994db09d8952622e5ac8a69277b3c7d9",
+            "b1585556efb7f6038ba6729677f3d1269b5bcf1a427f42de5a8f6457df3aff38",
+            "c6c1fc5e0f950cd531d6c45c9ec29f80fa6ba95e9f43d9b5bd212cd68eef00a4"
+          ]
+        }
+      ],
+      "missing": [],
+      "documentCount": 3,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

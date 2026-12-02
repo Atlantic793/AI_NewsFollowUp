@@ -1,0 +1,83 @@
+{
+  "id": "Q30",
+  "request": {
+    "query": "系统在2026年11月8日实际采集到的gpt-6-luna标准输入价格是多少？",
+    "modelId": "e85df5e5b747110d9fdc2a5dc35c1eb99b8803af588598910e34bde5ec9ca271",
+    "from": "2026-11-08",
+    "to": "2026-11-08",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 81,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 0,
+    "coveredGroups": 0,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "系统在2026年11月8日实际采集到的gpt-6-luna标准输入价格是多少？",
+    "entity": {
+      "id": "e85df5e5b747110d9fdc2a5dc35c1eb99b8803af588598910e34bde5ec9ca271",
+      "name": "gpt-6-luna",
+      "vendor": "OpenAI",
+      "aliases": []
+    },
+    "from": "2026-11-08",
+    "to": "2026-11-08",
+    "stateAt": "2026-11-08",
+    "timeBasis": "observed",
+    "intent": "state",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      }
+    ],
+    "metric": "input",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [],
+    "calculations": [],
+    "coverage": {
+      "required": 1,
+      "covered": 0,
+      "groups": [
+        {
+          "id": "price:state",
+          "label": "价格变化：状态日期的适用记录",
+          "evidenceIds": []
+        }
+      ],
+      "missing": [
+        "价格变化：状态日期的适用记录"
+      ],
+      "documentCount": 0,
+      "observationDays": [],
+      "truncated": false
+    },
+    "warnings": [],
+    "corpusVersion": "57"
+  }
+}

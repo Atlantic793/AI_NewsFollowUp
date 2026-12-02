@@ -1,0 +1,123 @@
+{
+  "id": "Q34",
+  "request": {
+    "query": "11月21日deepseek-v4-pro标准高峰输入缓存未命中价格是多少？不要误用同表deepseek-flash列。",
+    "modelId": "be864a2f948545d9e5e75bb72edc402d1277d02f1c85a67124414c3f80f5011f",
+    "from": "2026-11-21",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 61,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 1,
+    "coveredGroups": 1,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "11月21日deepseek-v4-pro标准高峰输入缓存未命中价格是多少？不要误用同表deepseek-flash列。",
+    "entity": {
+      "id": "be864a2f948545d9e5e75bb72edc402d1277d02f1c85a67124414c3f80f5011f",
+      "name": "deepseek-v4-pro",
+      "vendor": "DeepSeek",
+      "aliases": []
+    },
+    "from": "2026-11-21",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "state",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      }
+    ],
+    "metric": "cache",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "c63aef7df532e2a1e7187105000954bad3c937ce8c5e33b479fdbb5d47249d7c",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-v4-pro · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-v4-pro",
+        "factKey": "deepseek-v4-pro|标准|输入（缓存未命中）|高峰时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | PEAK | $0.3 | $1.32\nPeak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 1.32,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存未命中）",
+          "tier": "标准",
+          "condition": "高峰时段",
+          "quota": ""
+        },
+        "id": "a14c84a62aa42e7ac735ac5450d2a3cc0129837ba9deb2185400623693713fdf",
+        "observedAt": "2026-11-21T15:39:18.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "baseline",
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 1,
+      "covered": 1,
+      "groups": [
+        {
+          "id": "price:state",
+          "label": "价格变化：状态日期的适用记录",
+          "evidenceIds": [
+            "a14c84a62aa42e7ac735ac5450d2a3cc0129837ba9deb2185400623693713fdf"
+          ]
+        }
+      ],
+      "missing": [],
+      "documentCount": 1,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

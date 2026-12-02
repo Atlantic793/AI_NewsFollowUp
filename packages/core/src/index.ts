@@ -1,4 +1,5 @@
 export { KEEP, clean, cleanEvents, cleanHot, cleanPrices, cleanRanks, mentionsMainland, parseMoney, unitName } from "./clean.js";
+export type { TemporalTopic, TemporalBasis, TemporalEntity, TemporalPlan, TemporalPrice, TemporalEvidence, SelectedEvidence, TemporalCalculation, TemporalCoverage, TemporalClaim, TemporalAnswer, TemporalClarification, TemporalResult, TemporalIndexStatus } from "./temporal.js";
 export { apiMetric, estimateApiCost, planMonthlyCost, auditSubscriptions } from "./cost.js";
 export type { CostPrice, ApiMetric, ApiUsage, CostLine, ApiEstimate, Subscription } from "./cost.js";
 export { groupEventCards } from "./event-cards.js";

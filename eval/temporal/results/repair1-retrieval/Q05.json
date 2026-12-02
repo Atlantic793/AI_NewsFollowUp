@@ -1,0 +1,218 @@
+{
+  "id": "Q05",
+  "request": {
+    "query": "根据已保存的真实归档，gpt-6.1-sol的9月29日多智能体能力和10月8日Ultrafast条件分别是什么？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "modelId": "82b7ba58748ce31a2cc60918d58600b8fcd1a3ff021d84dd53f372a59a10a55d",
+    "from": "2026-09-29",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 181,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 3,
+    "coveredGroups": 3,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "根据已保存的真实归档，gpt-6.1-sol的9月29日多智能体能力和10月8日Ultrafast条件分别是什么？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "entity": {
+      "id": "82b7ba58748ce31a2cc60918d58600b8fcd1a3ff021d84dd53f372a59a10a55d",
+      "name": "gpt-6.1-sol",
+      "vendor": "OpenAI",
+      "aliases": []
+    },
+    "from": "2026-09-29",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "changes",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      },
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "input",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "3f20c73be1af04c336da925f4a7a9066096499ed0570bfe376c2fc3d5c3c5b51",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-6.1-sol · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-6.1-sol",
+        "factKey": "gpt-6.1-sol|标准|输入|Flagship models · 短上下文 ≤272K",
+        "excerpt": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 2,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "标准",
+          "condition": "Flagship models · 短上下文 ≤272K",
+          "quota": ""
+        },
+        "id": "37b4a28f372d9886b50c49e0071636b416ad36e5091386975fa4b9748f19734c",
+        "observedAt": "2026-11-21T15:41:49.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "change"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "5160eaf3da84532da9085caa0893e3d347629db006788a77ebd259b55a92b1f2",
+        "versionId": "9083e4420352250ae057202de628c0e55d8ca492bf4fdccad4fd136b07d79998",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Released GPT-6.1 Sol (gpt-6.1-sol) for complex coding and professional work at a lower cost than GPT-6 Astra.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Released GPT-6.1 Sol (gpt-6.1-sol) for complex coding and professional work at a lower cost than GPT-6 Astra.|2026-09-29",
+        "excerpt": "### Sep 29\nFeature · Model: gpt-6.1-sol · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) (`gpt-6.1-sol`) for complex coding and professional work at a lower cost than GPT-6 Astra.\nStandard pricing per 1M tokens for prompts with up to 272K input tokens is $2 input, $0.10 cached input, $2.50 cache write, and $10 output.\nGPT-6.1 Sol also supports [Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) in beta. Let the model delegate work to subagents in a Responses API request.\nUse the Responses API for tool calling. See [GPT-6 model guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-61-sol) for reasoning settings and [pricing](https://developers.openai.com/api/docs/pricing) for available processing tiers.",
+        "publishedAt": "2026-09-29",
+        "validFrom": "",
+        "price": null,
+        "id": "5311d0e441255a8e74c2e0753abafa7ed8aaa0accbad1170deb846d90f008509",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "price",
+          "updates"
+        ]
+      },
+      {
+        "documentId": "c5c7e1b90cdea41a028f858451aa096f3779dfc84d1d78252ee40922076153c7",
+        "versionId": "96281a5dec118bcaeca9405ac770c4b1e29f4e963968a2f437faf772714b735a",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Added Ultrafast mode for GPT-6.1 Sol in the Responses API.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Added Ultrafast mode for GPT-6.1 Sol in the Responses API.|2026-10-08",
+        "excerpt": "### Oct 8\nFeature · Model: gpt-6.1-sol · API: v1/responses\nAdded [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) in the Responses API. Use `gpt-6.1-sol` with `service_tier: \"ultrafast\"` to reduce the time between generated output tokens. It is available to all API users, subject to rate limits, with global processing and US and EU data residency. See [Ultrafast pricing](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast).",
+        "publishedAt": "2026-10-08",
+        "validFrom": "",
+        "price": null,
+        "id": "c6b7eec868ec52007a91e32eea10ca3c13419a3623cf3466a605d4daa5af65b4",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "price",
+          "updates"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 4,
+      "covered": 2,
+      "groups": [
+        {
+          "id": "price:before",
+          "label": "价格变化：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "price:after",
+          "label": "价格变化：较后的记录或生效条款",
+          "evidenceIds": [
+            "37b4a28f372d9886b50c49e0071636b416ad36e5091386975fa4b9748f19734c",
+            "5311d0e441255a8e74c2e0753abafa7ed8aaa0accbad1170deb846d90f008509",
+            "c6b7eec868ec52007a91e32eea10ca3c13419a3623cf3466a605d4daa5af65b4"
+          ]
+        },
+        {
+          "id": "updates:before",
+          "label": "发布与功能更新：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "updates:after",
+          "label": "发布与功能更新：较后的记录或生效条款",
+          "evidenceIds": [
+            "5311d0e441255a8e74c2e0753abafa7ed8aaa0accbad1170deb846d90f008509",
+            "c6b7eec868ec52007a91e32eea10ca3c13419a3623cf3466a605d4daa5af65b4"
+          ]
+        }
+      ],
+      "missing": [
+        "价格变化：变化前记录",
+        "发布与功能更新：变化前记录"
+      ],
+      "documentCount": 3,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "Q21",
+  "request": {
+    "query": "按公告发布日期回看，gpt-6-luna 在2026年10月6—22日的Decisions API从beta到GA有什么变化？",
+    "modelId": "e85df5e5b747110d9fdc2a5dc35c1eb99b8803af588598910e34bde5ec9ca271"
+  },
+  "modelRequests": [],
+  "durationMs": 101,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 2,
+    "coveredGroups": 2,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "按公告发布日期回看，gpt-6-luna 在2026年10月6—22日的Decisions API从beta到GA有什么变化？",
+    "entity": {
+      "id": "e85df5e5b747110d9fdc2a5dc35c1eb99b8803af588598910e34bde5ec9ca271",
+      "name": "gpt-6-luna",
+      "vendor": "OpenAI",
+      "aliases": []
+    },
+    "from": "2026-10-06",
+    "to": "2026-10-22",
+    "stateAt": "2026-10-22",
+    "timeBasis": "published",
+    "intent": "events",
+    "topics": [
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "all",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "afa26a232b59129e57bc85a4cc6d6ef59e4a9a15e67dd98ac89d1beb271de7d6",
+        "versionId": "449449b9a6b2382ba0a34ae3f28a76869c3fb2299874e267a684336f3bc56271",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Released the Decisions API in beta with gpt-6-luna.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Released the Decisions API in beta with gpt-6-luna.|2026-10-06",
+        "excerpt": "### Oct 6\nFeature · Model: gpt-6-luna · API: v1/decisions\nReleased the [Decisions API](https://developers.openai.com/api/docs/guides/decisions) in beta with `gpt-6-luna`. Turn text and images into typed answers 10x faster than the Responses API.",
+        "publishedAt": "2026-10-06",
+        "validFrom": "",
+        "price": null,
+        "id": "94a9c61a84a7ed84b0fc4204cce1f65708f7af396cb369bd650d637cbb43dbe1",
+        "observedAt": "2026-11-21T15:39:32.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "06e41c93d0b155289920e44b8f6a9c39772b68ec571d596cc1d330c78c160409",
+        "versionId": "7db427aa2829511da828656708d6a983805797ec28e6e406ea070d4489e20f7e",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "The Decisions API is now generally available with gpt-6-luna.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|The Decisions API is now generally available with gpt-6-luna.|2026-10-22",
+        "excerpt": "### Oct 22\nUpdate · Model: gpt-6-luna · API: v1/decisions\nThe [Decisions API](https://developers.openai.com/api/docs/guides/decisions) is now generally available with `gpt-6-luna`. Cache shared input across requests for prompt-cache discounts, include images in individual question instructions, and pass structured data directly with `input_json`. Each request now supports up to 400 questions, increased from 200 in public beta. Review the [changes since public beta](https://developers.openai.com/api/docs/guides/decisions#whats-new).",
+        "publishedAt": "2026-10-22",
+        "validFrom": "",
+        "price": null,
+        "id": "9de31b6f220232c9ebefbc64fe2ca39dea8e67b26a6887ff67081aed0536023f",
+        "observedAt": "2026-11-21T15:39:32.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "2e06c79ed2d1891deb763e5d5093196fd7c7f18bd9ccfaccdaab1cc6a318af84",
+        "versionId": "2e60c8ce5ef4de941794c390af2a063775d322b5e4acad283c8842ab4c233e2c",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Added native Decisions integration in GPT-Live.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Added native Decisions integration in GPT-Live.|2026-10-15",
+        "excerpt": "### Oct 15\nFeature · Model: gpt-live-1 · Model: gpt-6-luna · API: v1/live/sessions\nAdded native [Decisions integration in GPT-Live](https://developers.openai.com/api/docs/guides/decisions-voice). Your app can act while your user is speaking or react to what Live says. Let Live call Decisions directly through native delegation, or trigger decisions as input or output transcript deltas arrive.",
+        "publishedAt": "2026-10-15",
+        "validFrom": "",
+        "price": null,
+        "id": "b1585556efb7f6038ba6729677f3d1269b5bcf1a427f42de5a8f6457df3aff38",
+        "observedAt": "2026-11-21T15:39:32.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 1,
+      "covered": 1,
+      "groups": [
+        {
+          "id": "updates:events",
+          "label": "发布与功能更新：所问时期的相关文档",
+          "evidenceIds": [
+            "94a9c61a84a7ed84b0fc4204cce1f65708f7af396cb369bd650d637cbb43dbe1",
+            "9de31b6f220232c9ebefbc64fe2ca39dea8e67b26a6887ff67081aed0536023f",
+            "b1585556efb7f6038ba6729677f3d1269b5bcf1a427f42de5a8f6457df3aff38"
+          ]
+        }
+      ],
+      "missing": [],
+      "documentCount": 3,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

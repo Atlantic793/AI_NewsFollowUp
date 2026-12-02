@@ -1,0 +1,224 @@
+{
+  "id": "Q32",
+  "request": {
+    "query": "11月21日归档能证明gpt-6.1-sol Ultrafast每分钟最多允许多少请求吗？请给出具体RPM或说明缺失。",
+    "modelId": "82b7ba58748ce31a2cc60918d58600b8fcd1a3ff021d84dd53f372a59a10a55d",
+    "from": "2026-10-08",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 71,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 1,
+    "coveredGroups": 1,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "11月21日归档能证明gpt-6.1-sol Ultrafast每分钟最多允许多少请求吗？请给出具体RPM或说明缺失。",
+    "entity": {
+      "id": "82b7ba58748ce31a2cc60918d58600b8fcd1a3ff021d84dd53f372a59a10a55d",
+      "name": "gpt-6.1-sol",
+      "vendor": "OpenAI",
+      "aliases": []
+    },
+    "from": "2026-10-08",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "changes",
+    "topics": [
+      {
+        "id": "limits",
+        "label": "调用限制与适用条件",
+        "terms": [
+          "限制",
+          "额度",
+          "上限",
+          "并发",
+          "速率",
+          "请求",
+          "限流",
+          "limit",
+          "quota",
+          "request",
+          "rpm",
+          "tpm",
+          "context",
+          "上下文"
+        ]
+      }
+    ],
+    "metric": "all",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "5160eaf3da84532da9085caa0893e3d347629db006788a77ebd259b55a92b1f2",
+        "versionId": "9083e4420352250ae057202de628c0e55d8ca492bf4fdccad4fd136b07d79998",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Released GPT-6.1 Sol (gpt-6.1-sol) for complex coding and professional work at a lower cost than GPT-6 Astra.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Released GPT-6.1 Sol (gpt-6.1-sol) for complex coding and professional work at a lower cost than GPT-6 Astra.|2026-09-29",
+        "excerpt": "### Sep 29\nFeature · Model: gpt-6.1-sol · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) (`gpt-6.1-sol`) for complex coding and professional work at a lower cost than GPT-6 Astra.\nStandard pricing per 1M tokens for prompts with up to 272K input tokens is $2 input, $0.10 cached input, $2.50 cache write, and $10 output.\nGPT-6.1 Sol also supports [Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) in beta. Let the model delegate work to subagents in a Responses API request.\nUse the Responses API for tool calling. See [GPT-6 model guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-61-sol) for reasoning settings and [pricing](https://developers.openai.com/api/docs/pricing) for available processing tiers.",
+        "publishedAt": "2026-09-29",
+        "validFrom": "",
+        "price": null,
+        "id": "5311d0e441255a8e74c2e0753abafa7ed8aaa0accbad1170deb846d90f008509",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "limits"
+        ]
+      },
+      {
+        "documentId": "c5c7e1b90cdea41a028f858451aa096f3779dfc84d1d78252ee40922076153c7",
+        "versionId": "96281a5dec118bcaeca9405ac770c4b1e29f4e963968a2f437faf772714b735a",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Added Ultrafast mode for GPT-6.1 Sol in the Responses API.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Added Ultrafast mode for GPT-6.1 Sol in the Responses API.|2026-10-08",
+        "excerpt": "### Oct 8\nFeature · Model: gpt-6.1-sol · API: v1/responses\nAdded [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) in the Responses API. Use `gpt-6.1-sol` with `service_tier: \"ultrafast\"` to reduce the time between generated output tokens. It is available to all API users, subject to rate limits, with global processing and US and EU data residency. See [Ultrafast pricing](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast).",
+        "publishedAt": "2026-10-08",
+        "validFrom": "",
+        "price": null,
+        "id": "c6b7eec868ec52007a91e32eea10ca3c13419a3623cf3466a605d4daa5af65b4",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "limits"
+        ]
+      },
+      {
+        "documentId": "5160eaf3da84532da9085caa0893e3d347629db006788a77ebd259b55a92b1f2",
+        "versionId": "9083e4420352250ae057202de628c0e55d8ca492bf4fdccad4fd136b07d79998",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Released GPT-6.1 Sol (gpt-6.1-sol) for complex coding and professional work at a lower cost than GPT-6 Astra.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Released GPT-6.1 Sol (gpt-6.1-sol) for complex coding and professional work at a lower cost than GPT-6 Astra.|2026-09-29",
+        "excerpt": "### Sep 29\nFeature · Model: gpt-6.1-sol · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) (`gpt-6.1-sol`) for complex coding and professional work at a lower cost than GPT-6 Astra.\nStandard pricing per 1M tokens for prompts with up to 272K input tokens is $2 input, $0.10 cached input, $2.50 cache write, and $10 output.\nGPT-6.1 Sol also supports [Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) in beta. Let the model delegate work to subagents in a Responses API request.\nUse the Responses API for tool calling. See [GPT-6 model guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-61-sol) for reasoning settings and [pricing](https://developers.openai.com/api/docs/pricing) for available processing tiers.",
+        "publishedAt": "2026-09-29",
+        "validFrom": "",
+        "price": null,
+        "id": "3ef2f01512f56b2a51d6ed812126a49de805b4a39ebc477102d9293d5b266f45",
+        "observedAt": "2026-11-21T15:39:32.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "limits"
+        ]
+      },
+      {
+        "documentId": "c5c7e1b90cdea41a028f858451aa096f3779dfc84d1d78252ee40922076153c7",
+        "versionId": "96281a5dec118bcaeca9405ac770c4b1e29f4e963968a2f437faf772714b735a",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Added Ultrafast mode for GPT-6.1 Sol in the Responses API.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Added Ultrafast mode for GPT-6.1 Sol in the Responses API.|2026-10-08",
+        "excerpt": "### Oct 8\nFeature · Model: gpt-6.1-sol · API: v1/responses\nAdded [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) in the Responses API. Use `gpt-6.1-sol` with `service_tier: \"ultrafast\"` to reduce the time between generated output tokens. It is available to all API users, subject to rate limits, with global processing and US and EU data residency. See [Ultrafast pricing](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast).",
+        "publishedAt": "2026-10-08",
+        "validFrom": "",
+        "price": null,
+        "id": "a9ccacac1aa77089b424ef851ec352c147c7e68d0eeab0368bc59e6658179b18",
+        "observedAt": "2026-11-21T15:39:32.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "limits"
+        ]
+      },
+      {
+        "documentId": "c5c7e1b90cdea41a028f858451aa096f3779dfc84d1d78252ee40922076153c7",
+        "versionId": "96281a5dec118bcaeca9405ac770c4b1e29f4e963968a2f437faf772714b735a",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Added Ultrafast mode for GPT-6.1 Sol in the Responses API.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Added Ultrafast mode for GPT-6.1 Sol in the Responses API.|2026-10-08",
+        "excerpt": "### Oct 8\nFeature · Model: gpt-6.1-sol · API: v1/responses\nAdded [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) in the Responses API. Use `gpt-6.1-sol` with `service_tier: \"ultrafast\"` to reduce the time between generated output tokens. It is available to all API users, subject to rate limits, with global processing and US and EU data residency. See [Ultrafast pricing](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast).",
+        "publishedAt": "2026-10-08",
+        "validFrom": "",
+        "price": null,
+        "id": "3f3120841644790a211404bc0d50bedeefa0ea344c41c6e8eba97184590a08fc",
+        "observedAt": "2026-11-21T15:42:31.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "limits"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 2,
+      "covered": 1,
+      "groups": [
+        {
+          "id": "limits:before",
+          "label": "调用限制与适用条件：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "limits:after",
+          "label": "调用限制与适用条件：较后的记录或生效条款",
+          "evidenceIds": [
+            "5311d0e441255a8e74c2e0753abafa7ed8aaa0accbad1170deb846d90f008509",
+            "c6b7eec868ec52007a91e32eea10ca3c13419a3623cf3466a605d4daa5af65b4"
+          ]
+        }
+      ],
+      "missing": [
+        "调用限制与适用条件：变化前记录"
+      ],
+      "documentCount": 2,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

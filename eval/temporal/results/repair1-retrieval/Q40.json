@@ -1,0 +1,141 @@
+{
+  "id": "Q40",
+  "request": {
+    "query": "根据10月6日公告，到11月21日gemini-3.1-flash-image是否已经关闭？能否给出确切关闭日？",
+    "modelId": "036c2a413d65aa4917094f44772edd80519d16612dbd52af5b4efc3cb68adbaa",
+    "from": "2026-10-06",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 81,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 2,
+    "coveredGroups": 1,
+    "missingGroups": [
+      "仍有报价记录"
+    ],
+    "allGroupsCovered": false,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "根据10月6日公告，到11月21日gemini-3.1-flash-image是否已经关闭？能否给出确切关闭日？",
+    "entity": {
+      "id": "036c2a413d65aa4917094f44772edd80519d16612dbd52af5b4efc3cb68adbaa",
+      "name": "gemini-3.1-flash-image",
+      "vendor": "Google",
+      "aliases": []
+    },
+    "from": "2026-10-06",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "events",
+    "topics": [
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "all",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "998f7e94a04879d4fdba94df9a867c1fbbf6be4795791adb4d837b70a87c9a61",
+        "versionId": "5ec53fd3bcfdd7bce4101d6697d390653e2077284ccb3e81f7f47b9b98e1ef78",
+        "sourceId": "N08",
+        "vendor": "Google",
+        "kind": "event",
+        "title": "Gemini Nano Banana 2.1 generally available (GA)",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+        "product": "",
+        "factKey": "release|Gemini Nano Banana 2.1 generally available (GA)|2026-10-06",
+        "excerpt": "October 6, 2026\n* **Gemini Nano Banana 2.1 generally available (GA)**: Released [Gemini Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1) (`gemini-nano-banana-2.1`), the latest high-efficiency image generation and conversational editing model. An update to Nano Banana 2 ([`gemini-3.1-flash-image`](/docs/models/gemini-3.1-flash-image)), it maintains Flash-level speed and cost efficiency while delivering significant improvements in visual quality, prompt adherence, multi-turn character consistency, text rendering, and wide and panoramic aspect ratio generation (`1:4`, `4:1`, `1:8`, `8:1`) across `1K`, `2K`, and `4K` resolutions. See the [Image generation guide](/docs/image-generation) to get started.",
+        "publishedAt": "2026-10-06",
+        "validFrom": "",
+        "price": null,
+        "id": "0104006042e69840f331bef24a5d1489f2cbb08917f86187f218a8aebf7b3f1f",
+        "observedAt": "2026-11-21T15:39:53.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "6bbd67f0e4366fac5c5d074f3d0e86001863eae816203b17d634f2406e5a5db6",
+        "versionId": "bab88fffb296ddeadd97b1dce9f60b7ccede6dd7e759b4c77db1e8426bcbe75b",
+        "sourceId": "N08",
+        "vendor": "Google",
+        "kind": "event",
+        "title": "Deprecation announcement",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+        "product": "",
+        "factKey": "release|Deprecation announcement|2026-10-06",
+        "excerpt": "October 6, 2026\n* **Deprecation announcement**: The `gemini-3.1-flash-image` model is deprecated (no shutdown date announced). Migrate to [`gemini-nano-banana-2.1`](/docs/models/gemini-nano-banana-2.1).",
+        "publishedAt": "2026-10-06",
+        "validFrom": "",
+        "price": null,
+        "id": "d4142976a6d3bfbb71faedcea2e1ef820ed969eae582e82fcffe8ed2057c2560",
+        "observedAt": "2026-11-21T15:39:53.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 1,
+      "covered": 1,
+      "groups": [
+        {
+          "id": "updates:events",
+          "label": "发布与功能更新：所问时期的相关文档",
+          "evidenceIds": [
+            "0104006042e69840f331bef24a5d1489f2cbb08917f86187f218a8aebf7b3f1f",
+            "d4142976a6d3bfbb71faedcea2e1ef820ed969eae582e82fcffe8ed2057c2560"
+          ]
+        }
+      ],
+      "missing": [],
+      "documentCount": 2,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

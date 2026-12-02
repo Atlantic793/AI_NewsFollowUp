@@ -1,0 +1,274 @@
+{
+  "id": "Q10",
+  "request": {
+    "query": "根据已保存的真实归档，gemini-3.8-flash-tts的9月22日TTS定位与11月4日声音重混是什么？再核对11月21日采集的标准档、文本输入、2026年12月31日及以前条件价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "modelId": "9916d0d517e250aa07bfb8a9317badc9d1cc5bec3d42499a1f6db2bc56371041",
+    "from": "2026-09-22",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 116,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 3,
+    "coveredGroups": 3,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "根据已保存的真实归档，gemini-3.8-flash-tts的9月22日TTS定位与11月4日声音重混是什么？再核对11月21日采集的标准档、文本输入、2026年12月31日及以前条件价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "entity": {
+      "id": "9916d0d517e250aa07bfb8a9317badc9d1cc5bec3d42499a1f6db2bc56371041",
+      "name": "gemini-3.8-flash-tts",
+      "vendor": "Google",
+      "aliases": []
+    },
+    "from": "2026-09-22",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "changes",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      },
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "input",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "514da181e3a750735357a784aafa4bb61a3ea25e646ceff532fefd4922909483",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash-tts · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash-tts",
+        "factKey": "gemini-3.8-flash-tts|标准|输入|text through December 31, 2026",
+        "excerpt": "Gemini 3.8 Flash TTS\nStandard\nInput price：$0.50 (text) through December 31, 2026. $1.00 (text) starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "2027-01-01",
+        "price": {
+          "amount": 0.5,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "标准",
+          "condition": "text through December 31, 2026",
+          "quota": ""
+        },
+        "id": "4f823b0ecd38fcb8853f2117cdc49bdd89d0990061f11d3c7d7aede8c8737453",
+        "observedAt": "2026-11-21T15:39:16.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "2026-12-31",
+        "roles": [
+          "scheduled"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "a046f7017f616124f439fa8a41e0fc2a65ac0de429d6cb3a1381d8d7ab686297",
+        "versionId": "c591b2df0d19d0f8885302998cc299deaceb1f78e9a96495bd3d4efe8a03af97",
+        "sourceId": "N08",
+        "vendor": "Google",
+        "kind": "event",
+        "title": "Gemini 3.8 Flash TTS (gemini-3.8-flash-tts)",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+        "product": "",
+        "factKey": "release|Gemini 3.8 Flash TTS (gemini-3.8-flash-tts)|2026-09-22",
+        "excerpt": "September 22, 2026\n* **[Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts) (`gemini-3.8-flash-tts`)**: Flagship creative TTS model engineered for studio-grade voice fidelity, nuanced acting, regional dialects, and long-form multi-turn stability.",
+        "publishedAt": "2026-09-22",
+        "validFrom": "",
+        "price": null,
+        "id": "a2c90ad28c2530b29085211c56bc2fc568a57e7122e8a1012a126820b267ad6f",
+        "observedAt": "2026-11-21T15:46:22.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "714dfcc7801bdfab00974bba63d91081a0dbae6a467ce2a96237642dc0ab5500",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash-tts · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash-tts",
+        "factKey": "gemini-3.8-flash-tts|标准|输入|text starting January 1, 2027",
+        "excerpt": "Gemini 3.8 Flash TTS\nStandard\nInput price：$0.50 (text) through December 31, 2026. $1.00 (text) starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "2027-01-01",
+        "price": {
+          "amount": 1,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "标准",
+          "condition": "text starting January 1, 2027",
+          "quota": ""
+        },
+        "id": "cbd2e625e50b1e542823fbe8793b356bdecfa184245bd84d6b2d93e8bfd023cf",
+        "observedAt": "2026-11-21T15:39:16.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "2026-12-31",
+        "roles": [
+          "scheduled"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "885b1afa8345a0d984ce13cae60d733a99420d4745b24a4abc6f42157a3b94f3",
+        "versionId": "5c91afb0b7b833fcf8180a42fdfbbd607bd4653115d3d4bd59a87aa8de7814f6",
+        "sourceId": "N08",
+        "vendor": "Google",
+        "kind": "event",
+        "title": "Gemini 3.8 Flash TTS and Gemini 3.8 Flash-Lite TTS generally available (GA)",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+        "product": "",
+        "factKey": "release|Gemini 3.8 Flash TTS and Gemini 3.8 Flash-Lite TTS generally available (GA)|2026-09-22",
+        "excerpt": "September 22, 2026\n* **Gemini 3.8 Flash TTS and Gemini 3.8 Flash-Lite TTS generally available (GA)**: Released our next-generation text-to-speech (TTS) audio models and the Gemini API Voices endpoint (`/v1beta/voices`):",
+        "publishedAt": "2026-09-22",
+        "validFrom": "",
+        "price": null,
+        "id": "4af74f3d48064b2047eb14fd6048e134ac39372c1e8d2162ed4517bd47e3a227",
+        "observedAt": "2026-11-21T15:46:22.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "07d341a938e466a2f7c80ec8ee42a5acc3fbe389523f511ab5c92d08233e9163",
+        "versionId": "3c86f6e1c8afb384dfdf66a218ea61530f522ba59860e7a099bb7542f6d4768b",
+        "sourceId": "N08",
+        "vendor": "Google",
+        "kind": "event",
+        "title": "Voice remixing for Gemini 3.8 TTS",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+        "product": "",
+        "factKey": "release|Voice remixing for Gemini 3.8 TTS|2026-11-04",
+        "excerpt": "November 4, 2026\n* **Voice remixing for Gemini 3.8 TTS**: Released [Voice remixing](/docs/voice-remixing), which lets you modify an existing prebuilt or [designed](/docs/voice-design) voice using natural-language instructions to create a new, independent stored voice. Use `POST /v1beta/voices` with `gemini-3.8-flash-tts` (or remix interactively in [Google AI Studio](https://aistudio.google.com/generate-speech)) to generate a `voice_...` ID, then synthesize speech with [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts) or [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts). See the [Voice remixing guide](/docs/voice-remixing) to get started.",
+        "publishedAt": "2026-11-04",
+        "validFrom": "",
+        "price": null,
+        "id": "521df26b993dbea1e75e3ee3f8409037b126b31cdd2c478b476c147631547418",
+        "observedAt": "2026-11-21T15:46:22.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 4,
+      "covered": 1,
+      "groups": [
+        {
+          "id": "price:before",
+          "label": "价格变化：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "price:after",
+          "label": "价格变化：较后的记录或生效条款",
+          "evidenceIds": []
+        },
+        {
+          "id": "updates:before",
+          "label": "发布与功能更新：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "updates:after",
+          "label": "发布与功能更新：较后的记录或生效条款",
+          "evidenceIds": [
+            "a2c90ad28c2530b29085211c56bc2fc568a57e7122e8a1012a126820b267ad6f",
+            "4af74f3d48064b2047eb14fd6048e134ac39372c1e8d2162ed4517bd47e3a227",
+            "521df26b993dbea1e75e3ee3f8409037b126b31cdd2c478b476c147631547418"
+          ]
+        }
+      ],
+      "missing": [
+        "价格变化：变化前记录",
+        "价格变化：较后的记录或生效条款",
+        "发布与功能更新：变化前记录"
+      ],
+      "documentCount": 4,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

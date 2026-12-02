@@ -448,6 +448,11 @@ function modelNotFound(): never {
   throw bad(404, "MODEL_NOT_FOUND", "没有这个模型档案。");
 }
 
+/** 与模型档案复用同一身份和别名，供历史问答选择实体。 */
+export function temporalEntities(store: ProfileStore) {
+  return sortedProfiles(buildProfiles(store).profiles).map(({ id, name, vendor, aliases }) => ({ id, name, vendor, aliases }));
+}
+
 export function mountModels(app: Hono, store: ProfileStore): void {
   app.get("/api/ledger/models", (c) => {
     const query = queryValue(c.req.query("q"), "query", 200);

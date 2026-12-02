@@ -1,0 +1,110 @@
+{
+  "id": "Q25",
+  "request": {
+    "query": "按发布日期，2026年7月到10月，kimi-k3 的API上线、Batch支持分别在哪个月？不要编造日号。",
+    "modelId": "f2446a05e94d42baaf89287603b5b1f37c8965d02ea5ab4542fa43bef4eb93dc"
+  },
+  "modelRequests": [],
+  "durationMs": 54,
+  "automatic": {
+    "planCorrect": false,
+    "requiredGroups": 2,
+    "coveredGroups": 1,
+    "missingGroups": [
+      "7月API上线"
+    ],
+    "allGroupsCovered": false,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "按发布日期，2026年7月到10月，kimi-k3 的API上线、Batch支持分别在哪个月？不要编造日号。",
+    "entity": {
+      "id": "f2446a05e94d42baaf89287603b5b1f37c8965d02ea5ab4542fa43bef4eb93dc",
+      "name": "kimi-k3",
+      "vendor": "月之暗面",
+      "aliases": []
+    },
+    "from": "2026-11-19",
+    "to": "2026-12-02",
+    "stateAt": "2026-12-02",
+    "timeBasis": "observed",
+    "intent": "events",
+    "topics": [
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "all",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "ab6488c2883777fdaacbb94219330ac9b2ca427c317396a291371156dc50c6e6",
+        "versionId": "d5ae06ef8c0b239856747d63db55f9377663700ba5c79c112ac59230617d02c1",
+        "sourceId": "N11",
+        "vendor": "月之暗面",
+        "kind": "event",
+        "title": "Batch API 支持 Kimi K3.1 Pro 与 Kimi K3",
+        "url": "https://platform.kimi.com/docs/changelog",
+        "product": "",
+        "factKey": "release|Batch API 支持 Kimi K3.1 Pro 与 Kimi K3|2026-10",
+        "excerpt": "2026年10月\n### Batch API 支持 Kimi K3.1 Pro 与 Kimi K3\nBatch API 批量推理新增支持 `kimi-k3.1-pro` 和 `kimi-k3` 模型（此前仅支持 `kimi-k2.7-code` 与 `kimi-k2.6`），国内外同步上线。批量推理价格仍为标准价格的 60%；其中 `kimi-k3.1-pro`、`kimi-k3` 的批量任务同样收取缓存写入（Cache Write）费用，且由于批处理请求为异步并发处理，缓存命中为尽力而为。详见 [Batch API 指南](https://platform.kimi.com/docs/guide/use-batch-api.md) 与 [批量推理定价](https://platform.kimi.com/docs/pricing/batch.md)。",
+        "publishedAt": "2026-10",
+        "validFrom": "",
+        "price": null,
+        "id": "d1e1a7980ade6993a024f8b0a00778163349338d53489ccf0e09b2e3d1673a6f",
+        "observedAt": "2026-11-21T15:39:57.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 1,
+      "covered": 1,
+      "groups": [
+        {
+          "id": "updates:events",
+          "label": "发布与功能更新：所问时期的相关文档",
+          "evidenceIds": [
+            "d1e1a7980ade6993a024f8b0a00778163349338d53489ccf0e09b2e3d1673a6f"
+          ]
+        }
+      ],
+      "missing": [],
+      "documentCount": 1,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

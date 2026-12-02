@@ -1,0 +1,140 @@
+{
+  "id": "Q36",
+  "request": {
+    "query": "11月21日智谱官方GLM-5.2的输入、输出及缓存命中价分别是多少？",
+    "modelId": "8667d8ecab09b6b241ac41ae9a16481a9098f56686e08b57ca197646503acbcd",
+    "from": "2026-11-21",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 52,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 3,
+    "coveredGroups": 0,
+    "missingGroups": [
+      "输入",
+      "输出",
+      "缓存命中"
+    ],
+    "allGroupsCovered": false,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "11月21日智谱官方GLM-5.2的输入、输出及缓存命中价分别是多少？",
+    "entity": {
+      "id": "8667d8ecab09b6b241ac41ae9a16481a9098f56686e08b57ca197646503acbcd",
+      "name": "GLM-5.2",
+      "vendor": "智谱",
+      "aliases": []
+    },
+    "from": "2026-11-21",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "state",
+    "topics": [
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "cache",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "6ac5587c1474628a305b9f059403c924548300b9e7731aa805d4f53467116895",
+        "versionId": "12e1f906c798bcd32831b4862166ba76c4aead3d13b02fa6e8b9e425184e6cf5",
+        "sourceId": "N12",
+        "vendor": "智谱",
+        "kind": "event",
+        "title": "GLM-5.2 新一代旗舰模型上线",
+        "url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2",
+        "product": "",
+        "factKey": "release|GLM-5.2 新一代旗舰模型上线|2026-06-16",
+        "excerpt": "**2026-06-16**\nGLM-5.2 新一代旗舰模型上线\n💬 [**GLM-5.2**](https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2.md)\n* 支持 1M 无损上下文，长程任务能力显著提升，减少复杂任务中的上下文漂移与目标遗忘\n* Coding 与长程任务评测达到开源 SOTA，在复杂系统工程、深度调试中表现更稳\n* 真实开发体感显著提升，项目级上下文承载、工程规范遵循与多端开发更可靠",
+        "publishedAt": "2026-06-16",
+        "validFrom": "",
+        "price": null,
+        "id": "fe1d73a7242db49564c28cf6180b8b0fecb82793b5cd1fcd374e7e6f1d2d551e",
+        "observedAt": "2026-11-21T15:39:57.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "6ac5587c1474628a305b9f059403c924548300b9e7731aa805d4f53467116895",
+        "versionId": "12e1f906c798bcd32831b4862166ba76c4aead3d13b02fa6e8b9e425184e6cf5",
+        "sourceId": "N12",
+        "vendor": "智谱",
+        "kind": "event",
+        "title": "GLM-5.2 新一代旗舰模型上线",
+        "url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2",
+        "product": "",
+        "factKey": "release|GLM-5.2 新一代旗舰模型上线|2026-06-16",
+        "excerpt": "**2026-06-16**\nGLM-5.2 新一代旗舰模型上线\n💬 [**GLM-5.2**](https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2.md)\n* 支持 1M 无损上下文，长程任务能力显著提升，减少复杂任务中的上下文漂移与目标遗忘\n* Coding 与长程任务评测达到开源 SOTA，在复杂系统工程、深度调试中表现更稳\n* 真实开发体感显著提升，项目级上下文承载、工程规范遵循与多端开发更可靠",
+        "publishedAt": "2026-06-16",
+        "validFrom": "",
+        "price": null,
+        "id": "7505e9b526842a6155e84f44ea524db45ae566ce98531570bc818a12c585c6f3",
+        "observedAt": "2026-11-21T15:47:04.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "updates"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 1,
+      "covered": 1,
+      "groups": [
+        {
+          "id": "updates:state",
+          "label": "发布与功能更新：状态日期的适用记录",
+          "evidenceIds": [
+            "7505e9b526842a6155e84f44ea524db45ae566ce98531570bc818a12c585c6f3"
+          ]
+        }
+      ],
+      "missing": [],
+      "documentCount": 1,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

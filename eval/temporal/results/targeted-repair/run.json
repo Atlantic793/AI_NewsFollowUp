@@ -1,0 +1,30 @@
+{
+  "datasetId": "real-history-pilot40-v1.2",
+  "corpusSha256": "f413345932c1b1025f80209d6a70e24e167df320ea0adf3a239b41f85f76fc83",
+  "questionsSha256": "87dc53769d38b3af2004d9787bd55d8d8da7bec1e277eead8fbbd868cafccb1e",
+  "codeSha256": "113b79b12860f4aaba9c67141b061a0b6462eb413f873cd401fcc1fef98bc9f8",
+  "promptVersion": "temporal-rag-v5",
+  "model": "deepseek-chat",
+  "generationParameters": {
+    "temperature": 0,
+    "response_format": "json_object",
+    "timeoutMs": 30000,
+    "maximumAttempts": 2
+  },
+  "mode": "real_provider",
+  "startedAt": "2026-12-02T13:34:19.416Z",
+  "plannedNow": "2026-12-02T12:00:00.000Z",
+  "concurrency": 2,
+  "questionIds": [
+    "Q14",
+    "Q27",
+    "Q29"
+  ],
+  "index": {
+    "units": 3032,
+    "observations": 6409,
+    "documents": 334,
+    "searchMode": "fts5",
+    "generation": 57
+  }
+}

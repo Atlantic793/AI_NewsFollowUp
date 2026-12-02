@@ -1,0 +1,216 @@
+{
+  "id": "Q06",
+  "request": {
+    "query": "根据已保存的真实归档，gpt-6.1-terra的10月26日定位和11月17日后台完成窗口如何关联？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "modelId": "764420c54915d3538b50efb62cdc40a540c4564fc0c857427b75464eca9bd06f",
+    "from": "2026-10-26",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 122,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 3,
+    "coveredGroups": 3,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "根据已保存的真实归档，gpt-6.1-terra的10月26日定位和11月17日后台完成窗口如何关联？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "entity": {
+      "id": "764420c54915d3538b50efb62cdc40a540c4564fc0c857427b75464eca9bd06f",
+      "name": "gpt-6.1-terra",
+      "vendor": "OpenAI",
+      "aliases": []
+    },
+    "from": "2026-10-26",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "changes",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      },
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "input",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "ea608cf6deda28a4c02bbcf81af6d4fde122bb8c7fb4779e434c1516e4519a9c",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-6.1-terra · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-6.1-terra",
+        "factKey": "gpt-6.1-terra|标准|输入|Flagship models · 短上下文 ≤272K",
+        "excerpt": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-terra | $1.00 | $5.00 | $0.05 | $1.25 | $2.50 | $2.00 | $7.50 | $0.10 | $2.50 | $5.00 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 1,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "标准",
+          "condition": "Flagship models · 短上下文 ≤272K",
+          "quota": ""
+        },
+        "id": "7f77789661e7e68fb8c2f8152b1c33810e6e91fdf33d5cd90704c6aa1d446f34",
+        "observedAt": "2026-11-21T15:41:49.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "change"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "0ffaad12cf40bc6c4af78e3b484e3a8eb018068c0eb396c19e1ab58dad27a979",
+        "versionId": "887f922a6320535eca395769f91aba031d6b4bef38a3e80819fa58c2a3a90188",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Choose a two-hour or eight-hour background completion window in the Responses API public beta.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Choose a two-hour or eight-hour background completion window in the Responses API public beta.|2026-11-17",
+        "excerpt": "### Nov 17\nFeature · Model: gpt-6.2-astra · Model: gpt-6.2-sol · Model: gpt-6.1-terra · Model: gpt-6-luna · API: v1/responses\nChoose a two-hour or eight-hour [background completion window](https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows) in the Responses API public beta. Model token rates are 30% lower than Standard for the two-hour window and 40% lower for the eight-hour window.\nNew models will not support [Flex processing](https://developers.openai.com/api/docs/guides/flex-processing). Flex remains available on supported models while the beta winds down.",
+        "publishedAt": "2026-11-17",
+        "validFrom": "",
+        "price": null,
+        "id": "53e71a6f160bdda5dd8eafbdf03df62095e0740be8d923751c4b7037a1c4d4dc",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "price",
+          "updates"
+        ]
+      },
+      {
+        "documentId": "e8f0f20346d5d1f472fb6e6069b2e9ad7ab8c99e9eed68cfa49baeef8ab626a2",
+        "versionId": "ec4f3b3654dbef23c84e53c4c00bae3f0c7df9ed0f34b6a5e7adefb6191c6dc2",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Released GPT-6.1 Terra, a fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Released GPT-6.1 Terra, a fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.|2026-10-26",
+        "excerpt": "### Oct 26\nFeature · Model: gpt-6.1-terra · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra), a fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.\nSee the [GPT-6 guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-61-terra) for prompting and migration guidance.",
+        "publishedAt": "2026-10-26",
+        "validFrom": "",
+        "price": null,
+        "id": "67a29a4f4cfd227ba78a7c316244068814f86f49960902068988647462db39eb",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 4,
+      "covered": 2,
+      "groups": [
+        {
+          "id": "price:before",
+          "label": "价格变化：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "price:after",
+          "label": "价格变化：较后的记录或生效条款",
+          "evidenceIds": [
+            "7f77789661e7e68fb8c2f8152b1c33810e6e91fdf33d5cd90704c6aa1d446f34",
+            "53e71a6f160bdda5dd8eafbdf03df62095e0740be8d923751c4b7037a1c4d4dc"
+          ]
+        },
+        {
+          "id": "updates:before",
+          "label": "发布与功能更新：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "updates:after",
+          "label": "发布与功能更新：较后的记录或生效条款",
+          "evidenceIds": [
+            "53e71a6f160bdda5dd8eafbdf03df62095e0740be8d923751c4b7037a1c4d4dc",
+            "67a29a4f4cfd227ba78a7c316244068814f86f49960902068988647462db39eb"
+          ]
+        }
+      ],
+      "missing": [
+        "价格变化：变化前记录",
+        "发布与功能更新：变化前记录"
+      ],
+      "documentCount": 3,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

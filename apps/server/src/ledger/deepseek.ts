@@ -20,14 +20,14 @@ export interface Completion {
 }
 
 /** 没有密钥、超时或不是 JSON 时返回空结果。错误文案里不带密钥。 */
-export async function completeJson(deps: AppDeps, system: string, user: string): Promise<Completion> {
+export async function completeJson(deps: AppDeps, system: string, user: string, options: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<Completion> {
   const { apiKey: key, baseUrl: base, model } = readLlmConfig();
   if (!key) return { ok: false, value: null, error: "" };
   try {
     const response = await deps.fetchImpl(`${base}/chat/completions`, {
       method: "POST",
       redirect: "follow",
-      signal: AbortSignal.timeout(45_000),
+      signal: options.signal ? AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs ?? 45_000)]) : AbortSignal.timeout(options.timeoutMs ?? 45_000),
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
       body: JSON.stringify({
         model,

@@ -1,0 +1,78 @@
+{
+  "id": "Q33",
+  "request": {
+    "query": "按公告发布日期，GLM-4.7在2026年1月14日新增了图像生成功能吗？",
+    "modelId": "3b8edcf1d78bceff00a19c4c9d46f650df83d0c6e815307662866bbbbbd4555a"
+  },
+  "modelRequests": [],
+  "durationMs": 68,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 0,
+    "coveredGroups": 0,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "按公告发布日期，GLM-4.7在2026年1月14日新增了图像生成功能吗？",
+    "entity": {
+      "id": "3b8edcf1d78bceff00a19c4c9d46f650df83d0c6e815307662866bbbbbd4555a",
+      "name": "GLM-4.7",
+      "vendor": "智谱",
+      "aliases": []
+    },
+    "from": "2026-01-14",
+    "to": "2026-01-14",
+    "stateAt": "2026-01-14",
+    "timeBasis": "published",
+    "intent": "events",
+    "topics": [
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "all",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [],
+    "calculations": [],
+    "coverage": {
+      "required": 1,
+      "covered": 0,
+      "groups": [
+        {
+          "id": "updates:events",
+          "label": "发布与功能更新：所问时期的相关文档",
+          "evidenceIds": []
+        }
+      ],
+      "missing": [
+        "发布与功能更新：所问时期的相关文档"
+      ],
+      "documentCount": 0,
+      "observationDays": [],
+      "truncated": false
+    },
+    "warnings": [],
+    "corpusVersion": "57"
+  }
+}

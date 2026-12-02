@@ -1,0 +1,300 @@
+[
+  {
+    "id": "Q01",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q02",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q03",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q04",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q05",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q06",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q07",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q08",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q09",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q10",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q11",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q12",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q13",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q14",
+    "sourceRun": "targeted-repair",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q15",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q16",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q17",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q18",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q19",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q20",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q21",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q22",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q23",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q24",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q25",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q26",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q27",
+    "sourceRun": "targeted-repair",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q28",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q29",
+    "sourceRun": "targeted-repair",
+    "originalGenerationStatus": "fallback",
+    "originalErrors": [
+      "结论含有引文、时间元数据和计算结果之外的数字：100"
+    ],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q31",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q32",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q34",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q36",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q37",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q38",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q39",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  },
+  {
+    "id": "Q40",
+    "sourceRun": "acceptance-generation",
+    "originalGenerationStatus": "generated",
+    "originalErrors": [],
+    "replayErrors": [],
+    "modelTextChanged": false
+  }
+]

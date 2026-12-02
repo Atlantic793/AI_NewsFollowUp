@@ -14,6 +14,7 @@ import { localRequestGuard } from "../request-guard.js";
 import { mountResearch } from "./research.js";
 import { readRawPreview } from "./raw.js";
 import { mountModels } from "./models.js";
+import { mountTemporal } from "./temporal/http.js";
 
 interface RunState {
   id: string;
@@ -59,6 +60,7 @@ export function mountLedger(app: Hono, deps: AppDeps): LedgerStore {
   mountInsights(app, store);
   mountResearch(app, store, deps, () => run.state === "running");
   mountModels(app, store);
+  mountTemporal(app, store, deps);
 
   app.get("/api/ledger/home", (c) => {
     const day = today();

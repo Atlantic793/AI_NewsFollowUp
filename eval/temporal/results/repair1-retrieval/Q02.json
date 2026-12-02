@@ -1,0 +1,302 @@
+{
+  "id": "Q02",
+  "request": {
+    "query": "根据已保存的真实归档，gpt-live-1的9月10日上线和10月16日声音更新分别提供什么能力？再核对11月21日采集的Active rate（活跃会话）价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "modelId": "ce12ab8cd8ab67406f39b674e919356ba48057e9a91d56357b189b61da7001da",
+    "from": "2026-09-10",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 136,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 3,
+    "coveredGroups": 3,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "根据已保存的真实归档，gpt-live-1的9月10日上线和10月16日声音更新分别提供什么能力？再核对11月21日采集的Active rate（活跃会话）价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "entity": {
+      "id": "ce12ab8cd8ab67406f39b674e919356ba48057e9a91d56357b189b61da7001da",
+      "name": "gpt-live-1",
+      "vendor": "OpenAI",
+      "aliases": []
+    },
+    "from": "2026-09-10",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "changes",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      },
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "all",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "4913bafe1deb4cea0146657ec6f7c3319fa6f69ecead3137d39665f488fd53eb",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-live-1 · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-live-1",
+        "factKey": "gpt-live-1|批量|Active rate|Multimodal models",
+        "excerpt": "Multimodal models · Batch\n| Model | Active rate | Standby rate |\n| gpt-live-1 | $0.05 / minute | $0.02 / minute |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.05,
+          "currency": "USD",
+          "unit": "每分钟",
+          "metric": "Active rate",
+          "tier": "批量",
+          "condition": "Multimodal models",
+          "quota": ""
+        },
+        "id": "cbd899c60d3acc46d69d513267071fa054d44ac0a115fecafc0b9796057a1e08",
+        "observedAt": "2026-11-21T15:41:49.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "change"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "50e91b525ae591a57f30eb7764e7645eca3c12b530614697c7535288cccc78fe",
+        "versionId": "9a8d17e332532cb0ede5056297a6431ee1e24a9470903e35616de71ddd4e1789",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "GPT-Live-1.1 improves pronunciation, accent consistency, and transcription in multilingual voice conversations.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|GPT-Live-1.1 improves pronunciation, accent consistency, and transcription in multilingual voice conversations.|2026-11-19",
+        "excerpt": "### Nov 19\nFeature · Model: gpt-live-1.1 · API: v1/live/sessions\n[GPT-Live-1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1) improves pronunciation, accent consistency, and transcription in multilingual voice conversations. Use `gpt-live-1.1` in an existing Live session configuration and [describe in plain language when to delegate](https://developers.openai.com/api/docs/guides/live-prompting#recommended-prompt-structure) to your backend.\n[Configure standby](https://developers.openai.com/api/docs/guides/live-conversations#configure-standby) for GPT-Live-1 and GPT-Live-1.1 WebRTC sessions to pause inference during inactivity and resume when someone speaks.",
+        "publishedAt": "2026-11-19",
+        "validFrom": "",
+        "price": null,
+        "id": "d4f7b6ac7810317e58f2c87a63167519880125e24fa909cf7528d6843c29e6d8",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "2e06c79ed2d1891deb763e5d5093196fd7c7f18bd9ccfaccdaab1cc6a318af84",
+        "versionId": "2e60c8ce5ef4de941794c390af2a063775d322b5e4acad283c8842ab4c233e2c",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Added native Decisions integration in GPT-Live.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Added native Decisions integration in GPT-Live.|2026-10-15",
+        "excerpt": "### Oct 15\nFeature · Model: gpt-live-1 · Model: gpt-6-luna · API: v1/live/sessions\nAdded native [Decisions integration in GPT-Live](https://developers.openai.com/api/docs/guides/decisions-voice). Your app can act while your user is speaking or react to what Live says. Let Live call Decisions directly through native delegation, or trigger decisions as input or output transcript deltas arrive.",
+        "publishedAt": "2026-10-15",
+        "validFrom": "",
+        "price": null,
+        "id": "4c9918ccf109819414858c265d9fbae023a615f74632f274e464a9336b1d48d0",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "price",
+          "updates"
+        ]
+      },
+      {
+        "documentId": "d394362b96f655f99f6591cd61363ce21adf61b46852184260b7137312d2d29f",
+        "versionId": "7d776977f544e434380b254baf97ac9813bff79d482c80193baf0166755efd71",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Released prompt-to-voice for all API customers.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Released prompt-to-voice for all API customers.|2026-10-16",
+        "excerpt": "### Oct 16\nFeature · Model: gpt-live-1 · API: v1/audio/voices · API: v1/live/sessions\nReleased [prompt-to-voice](https://developers.openai.com/api/docs/guides/custom-voices#create-a-voice-from-a-description) for all API customers. Create a custom voice from a text description through the API or voice Playground, then reuse it in GPT-Live sessions. Creating a prompt-generated voice is free; speech generation uses regular GPT-Live session billing.\nAdded nine [natural voices for GPT-Live](https://developers.openai.com/api/docs/guides/live-conversations#voice-options): Nuri, Juni, and Flitz (German); Brise and Sillage (French); Nira (Hindi); Harema and Shida (Japanese); and Noeul (Korean).",
+        "publishedAt": "2026-10-16",
+        "validFrom": "",
+        "price": null,
+        "id": "68e34030c7dbe64f7578c853d1d9f98ad6dfdfa4d48ccd051644b2f00700ce5f",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "22fdad7cadadc061a3b52cd4c9d909066b54fd9823ce332acd4df304262a24d7",
+        "versionId": "b4d68157e937d32fa86f231c740dae0a7f0028e6e0cadcc6c037a338ad8f77fa",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "GPT-Live-1 is now generally available in the API.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|GPT-Live-1 is now generally available in the API.|2026-09-10",
+        "excerpt": "### Sep 10\nFeature · Model: gpt-live-1 · API: v1/live/sessions\n[GPT-Live-1](https://developers.openai.com/api/docs/models/gpt-live-1) is now generally available in the API. Build full-duplex voice conversations that can continue while a backend model or agent handles reasoning and tools.\nUse Responses delegation with an OpenAI model, or client delegation to connect your own backend. Voice sessions cost $0.05 per minute, billed per second; backend model and tool usage is charged separately.\nStart with [GPT-Live](https://developers.openai.com/api/docs/guides/live), [prompting](https://developers.openai.com/api/docs/guides/live-prompting), and [migration guidance](https://developers.openai.com/api/docs/guides/live-migration). See [pricing](https://developers.openai.com/api/docs/pricing) for details.",
+        "publishedAt": "2026-09-10",
+        "validFrom": "",
+        "price": null,
+        "id": "d3e90b09804631c900ce2a6c9c2dd14a0fb11130e4dd309d68e6e572e1a0dd1b",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "price",
+          "updates"
+        ]
+      },
+      {
+        "documentId": "1457b460b5008ea355c1dab840717c4d129850f209a26bc00aa7f16efcfd212b",
+        "versionId": "737151733c73a005783b64692eed34126ee5b08a25e744ee839a24ed07477858",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Outbound SIP calling is now available to all organizations through the Live API.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Outbound SIP calling is now available to all organizations through the Live API.|2026-11-02",
+        "excerpt": "### Nov 2\nFeature · Model: gpt-live-1 · API: v1/live/sessions\nOutbound SIP calling is now available to all organizations through the Live API. Connect GPT-Live to a phone number through your SIP provider. See the [SIP guide](https://developers.openai.com/api/docs/guides/voice-sip?api=live#place-an-outbound-call).",
+        "publishedAt": "2026-11-02",
+        "validFrom": "",
+        "price": null,
+        "id": "2b04ac012872edff8c3a9a6ce4989f5950e1cb0bd67f5f076663cd90f5a93c75",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 4,
+      "covered": 2,
+      "groups": [
+        {
+          "id": "price:before",
+          "label": "价格变化：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "price:after",
+          "label": "价格变化：较后的记录或生效条款",
+          "evidenceIds": [
+            "cbd899c60d3acc46d69d513267071fa054d44ac0a115fecafc0b9796057a1e08",
+            "4c9918ccf109819414858c265d9fbae023a615f74632f274e464a9336b1d48d0",
+            "d3e90b09804631c900ce2a6c9c2dd14a0fb11130e4dd309d68e6e572e1a0dd1b"
+          ]
+        },
+        {
+          "id": "updates:before",
+          "label": "发布与功能更新：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "updates:after",
+          "label": "发布与功能更新：较后的记录或生效条款",
+          "evidenceIds": [
+            "d4f7b6ac7810317e58f2c87a63167519880125e24fa909cf7528d6843c29e6d8",
+            "68e34030c7dbe64f7578c853d1d9f98ad6dfdfa4d48ccd051644b2f00700ce5f",
+            "4c9918ccf109819414858c265d9fbae023a615f74632f274e464a9336b1d48d0",
+            "2b04ac012872edff8c3a9a6ce4989f5950e1cb0bd67f5f076663cd90f5a93c75",
+            "d3e90b09804631c900ce2a6c9c2dd14a0fb11130e4dd309d68e6e572e1a0dd1b"
+          ]
+        }
+      ],
+      "missing": [
+        "价格变化：变化前记录",
+        "发布与功能更新：变化前记录"
+      ],
+      "documentCount": 6,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

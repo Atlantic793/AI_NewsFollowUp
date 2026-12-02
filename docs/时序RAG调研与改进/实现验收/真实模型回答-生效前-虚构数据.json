@@ -1,0 +1,481 @@
+{
+  "answerId": "61dad66a-aded-4f08-b360-f40a41dec856",
+  "status": "answered",
+  "generationStatus": "generated",
+  "plan": {
+    "query": "model-a 在11月8—22日的输入价格和调用限制有哪些变化，哪些已经生效？",
+    "entity": {
+      "id": "d6dc2aee81c21b5695bba1b9ae05f951289ec3dccab8fd48ce91e44d33e24591",
+      "name": "model-a",
+      "vendor": "OpenAI",
+      "aliases": []
+    },
+    "from": "2026-11-08",
+    "to": "2026-11-22",
+    "stateAt": "2026-11-19",
+    "timeBasis": "valid",
+    "intent": "changes",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      },
+      {
+        "id": "limits",
+        "label": "调用限制与适用条件",
+        "terms": [
+          "限制",
+          "额度",
+          "上限",
+          "并发",
+          "速率",
+          "请求",
+          "限流",
+          "limit",
+          "quota",
+          "request",
+          "rpm",
+          "tpm",
+          "context",
+          "上下文"
+        ]
+      }
+    ],
+    "metric": "input",
+    "plannedAt": "2026-12-02T11:48:12.75Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "claims": [
+    {
+      "topic": "price",
+      "text": "截至2026年11月8日观测，model-a标准档输入价格（中国内地、非缓存）为2.00元／百万token。",
+      "evidenceIds": [
+        "587dde57472fc5f685b0d0fbb4112b27f4db99e6be28f6091af17f476295d1c7"
+      ],
+      "quotes": [
+        {
+          "evidenceId": "587dde57472fc5f685b0d0fbb4112b27f4db99e6be28f6091af17f476295d1c7",
+          "quote": "model-a 标准档输入价格 2.00 元／百万 token；中国内地；非缓存；标准档。"
+        }
+      ],
+      "calculationIds": []
+    },
+    {
+      "topic": "price",
+      "text": "原文明示：model-a标准档输入价格自2026年11月15日起由2.00元调整为1.50元／百万token，币种人民币，非缓存计费口径不变。该调整在11月8—22日区间内已生效。",
+      "evidenceIds": [
+        "f112a9036d9504b8a30fd6c13e3c7c216e1e098877965b5e819d4d249ebd1973"
+      ],
+      "quotes": [
+        {
+          "evidenceId": "f112a9036d9504b8a30fd6c13e3c7c216e1e098877965b5e819d4d249ebd1973",
+          "quote": "model-a 标准档输入价格自2026年11月15日起，由2.00元调整为1.50元／百万 token，币种人民币，非缓存计费口径不变。"
+        }
+      ],
+      "calculationIds": []
+    },
+    {
+      "topic": "price",
+      "text": "2026年11月15日观测到标准档输入价格已为1.50元／百万token，与公告的生效条款一致；相比调整前的2.00元，下降0.50元，降幅25%。",
+      "evidenceIds": [
+        "587dde57472fc5f685b0d0fbb4112b27f4db99e6be28f6091af17f476295d1c7",
+        "2c91eaedbc29cce30b0143f4e9a4f7f8ee41efdf5749ba5d38b75ae81103d649"
+      ],
+      "quotes": [
+        {
+          "evidenceId": "587dde57472fc5f685b0d0fbb4112b27f4db99e6be28f6091af17f476295d1c7",
+          "quote": "model-a 标准档输入价格 2.00 元／百万 token；中国内地；非缓存；标准档。"
+        },
+        {
+          "evidenceId": "2c91eaedbc29cce30b0143f4e9a4f7f8ee41efdf5749ba5d38b75ae81103d649",
+          "quote": "model-a 标准档输入价格 1.50 元／百万 token；中国内地；非缓存；标准档。"
+        }
+      ],
+      "calculationIds": [
+        "1126ed6b418865ac"
+      ]
+    },
+    {
+      "topic": "limits",
+      "text": "截至2026年11月8日观测，model-a标准档调用限制为每分钟请求上限100次，适用于中国内地标准档；11月12日再次观测时该限制未变。",
+      "evidenceIds": [
+        "da2754e076a75b83db75495922beeae6f1d4efbca2679edf7058ac34907a9be3",
+        "bbb61abdb1f7100d981b6189b9c4ee89e6934878fa8dba1fb74d5b7964b86e4a"
+      ],
+      "quotes": [
+        {
+          "evidenceId": "da2754e076a75b83db75495922beeae6f1d4efbca2679edf7058ac34907a9be3",
+          "quote": "model-a 标准档调用限制：每分钟请求上限100次，适用于中国内地标准档。"
+        },
+        {
+          "evidenceId": "bbb61abdb1f7100d981b6189b9c4ee89e6934878fa8dba1fb74d5b7964b86e4a",
+          "quote": "model-a 标准档调用限制：每分钟请求上限100次，适用于中国内地标准档。"
+        }
+      ],
+      "calculationIds": []
+    },
+    {
+      "topic": "limits",
+      "text": "原文明示：自2026年11月20日起，model-a标准档每分钟请求上限由100次调整为200次。该调整晚于11月19日的状态日，在11月19日尚未生效，属于11月20日起的未来安排；在11月8—22日区间内，11月20日至22日已进入该安排。",
+      "evidenceIds": [
+        "49eafb81057f7fddd70bac26bc57102dd6a6cad59d92d29fcd3c1e019470a975"
+      ],
+      "quotes": [
+        {
+          "evidenceId": "49eafb81057f7fddd70bac26bc57102dd6a6cad59d92d29fcd3c1e019470a975",
+          "quote": "model-a 标准档调用限制：自2026年11月20日起，每分钟请求上限由100次调整为200次。"
+        }
+      ],
+      "calculationIds": []
+    }
+  ],
+  "evidence": [
+    {
+      "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+      "versionId": "76f1d3df5f9c9f1c597e44ffa40ceb9f98906b40408ec40484bad5557ee58800",
+      "sourceId": "P01",
+      "vendor": "OpenAI",
+      "kind": "price",
+      "title": "model-a · API 定价",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "product": "model-a",
+      "factKey": "model-a|标准|输入|中国内地；非缓存；标准档",
+      "excerpt": "model-a 标准档输入价格 2.00 元／百万 token；中国内地；非缓存；标准档。",
+      "publishedAt": "",
+      "validFrom": "",
+      "price": {
+        "amount": 2,
+        "currency": "CNY",
+        "unit": "百万 token",
+        "metric": "输入",
+        "tier": "标准",
+        "condition": "中国内地；非缓存；标准档",
+        "quota": ""
+      },
+      "id": "587dde57472fc5f685b0d0fbb4112b27f4db99e6be28f6091af17f476295d1c7",
+      "observedAt": "2026-11-08T02:00:00Z",
+      "availableAt": "2026-11-08T02:00:00Z",
+      "origin": "collected",
+      "roles": [
+        "baseline"
+      ],
+      "topics": [
+        "price"
+      ]
+    },
+    {
+      "documentId": "4e24c64eb52192678e2142ed46ac6b59174d25b5b77657bcaa990bac5341a914",
+      "versionId": "681e3c34d4602a844f51022e871d1fa5fc3bd5bf89ebade6ab57b8d07c2f8ab0",
+      "sourceId": "N02",
+      "vendor": "OpenAI",
+      "kind": "event",
+      "title": "model-a 调用限制",
+      "url": "https://openai.com/demo/model-a-limits",
+      "product": "",
+      "factKey": "release|model-a 调用限制|2026-11-08",
+      "excerpt": "model-a 标准档调用限制：每分钟请求上限100次，适用于中国内地标准档。",
+      "publishedAt": "2026-11-08",
+      "validFrom": "",
+      "price": null,
+      "id": "da2754e076a75b83db75495922beeae6f1d4efbca2679edf7058ac34907a9be3",
+      "observedAt": "2026-11-08T02:00:00Z",
+      "availableAt": "2026-11-08T02:00:00Z",
+      "origin": "collected",
+      "roles": [
+        "baseline",
+        "context"
+      ],
+      "topics": [
+        "limits"
+      ]
+    },
+    {
+      "documentId": "62f0d34116d0c3e92d8455442816c0e9747ed04cd86962ae8d4b4210317b66d2",
+      "versionId": "62347c1cf76f6c5b6f9f80114f8e5c5b8a4f94dad724be2d91bc29099eba44fd",
+      "sourceId": "N02",
+      "vendor": "OpenAI",
+      "kind": "event",
+      "title": "model-a 输入价调整公告",
+      "url": "https://openai.com/demo/model-a-price-notice",
+      "product": "",
+      "factKey": "news|model-a 输入价调整公告|2026-11-10",
+      "excerpt": "model-a 标准档输入价格自2026年11月15日起，由2.00元调整为1.50元／百万 token，币种人民币，非缓存计费口径不变。",
+      "publishedAt": "2026-11-10",
+      "validFrom": "2026-11-15",
+      "price": null,
+      "id": "f112a9036d9504b8a30fd6c13e3c7c216e1e098877965b5e819d4d249ebd1973",
+      "observedAt": "2026-11-22T02:00:00Z",
+      "availableAt": "2026-11-22T02:00:00Z",
+      "origin": "collected",
+      "roles": [
+        "end",
+        "context"
+      ],
+      "topics": [
+        "price"
+      ]
+    },
+    {
+      "documentId": "4e24c64eb52192678e2142ed46ac6b59174d25b5b77657bcaa990bac5341a914",
+      "versionId": "681e3c34d4602a844f51022e871d1fa5fc3bd5bf89ebade6ab57b8d07c2f8ab0",
+      "sourceId": "N02",
+      "vendor": "OpenAI",
+      "kind": "event",
+      "title": "model-a 调用限制",
+      "url": "https://openai.com/demo/model-a-limits",
+      "product": "",
+      "factKey": "release|model-a 调用限制|2026-11-08",
+      "excerpt": "model-a 标准档调用限制：每分钟请求上限100次，适用于中国内地标准档。",
+      "publishedAt": "2026-11-08",
+      "validFrom": "",
+      "price": null,
+      "id": "bbb61abdb1f7100d981b6189b9c4ee89e6934878fa8dba1fb74d5b7964b86e4a",
+      "observedAt": "2026-11-12T02:00:00Z",
+      "availableAt": "2026-11-12T02:00:00Z",
+      "origin": "collected",
+      "roles": [
+        "end",
+        "context"
+      ],
+      "topics": [
+        "limits"
+      ]
+    },
+    {
+      "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+      "versionId": "64070604b15ce9f8f792e385cf9137e64ce0a409ade40dc695a3cbae04076068",
+      "sourceId": "P01",
+      "vendor": "OpenAI",
+      "kind": "price",
+      "title": "model-a · API 定价",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "product": "model-a",
+      "factKey": "model-a|标准|输入|中国内地；非缓存；标准档",
+      "excerpt": "model-a 标准档输入价格 1.50 元／百万 token；中国内地；非缓存；标准档。",
+      "publishedAt": "",
+      "validFrom": "",
+      "price": {
+        "amount": 1.5,
+        "currency": "CNY",
+        "unit": "百万 token",
+        "metric": "输入",
+        "tier": "标准",
+        "condition": "中国内地；非缓存；标准档",
+        "quota": ""
+      },
+      "id": "2c91eaedbc29cce30b0143f4e9a4f7f8ee41efdf5749ba5d38b75ae81103d649",
+      "observedAt": "2026-11-15T02:00:00Z",
+      "availableAt": "2026-11-15T02:00:00Z",
+      "origin": "collected",
+      "roles": [
+        "end",
+        "change"
+      ],
+      "topics": [
+        "price"
+      ]
+    },
+    {
+      "documentId": "4e24c64eb52192678e2142ed46ac6b59174d25b5b77657bcaa990bac5341a914",
+      "versionId": "633ec67952505f3e4a0262d0e709a0e2e37cc2db17845d2b995db4a00a8c11d3",
+      "sourceId": "N02",
+      "vendor": "OpenAI",
+      "kind": "event",
+      "title": "model-a 调用限制",
+      "url": "https://openai.com/demo/model-a-limits",
+      "product": "",
+      "factKey": "release|model-a 调用限制|2026-11-18",
+      "excerpt": "model-a 标准档调用限制：自2026年11月20日起，每分钟请求上限由100次调整为200次。",
+      "publishedAt": "2026-11-18",
+      "validFrom": "2026-11-20",
+      "price": null,
+      "id": "49eafb81057f7fddd70bac26bc57102dd6a6cad59d92d29fcd3c1e019470a975",
+      "observedAt": "2026-11-18T02:00:00Z",
+      "availableAt": "2026-11-18T02:00:00Z",
+      "origin": "collected",
+      "roles": [
+        "scheduled"
+      ],
+      "topics": [
+        "limits"
+      ]
+    },
+    {
+      "documentId": "62f0d34116d0c3e92d8455442816c0e9747ed04cd86962ae8d4b4210317b66d2",
+      "versionId": "62347c1cf76f6c5b6f9f80114f8e5c5b8a4f94dad724be2d91bc29099eba44fd",
+      "sourceId": "N02",
+      "vendor": "OpenAI",
+      "kind": "event",
+      "title": "model-a 输入价调整公告",
+      "url": "https://openai.com/demo/model-a-price-notice",
+      "product": "",
+      "factKey": "news|model-a 输入价调整公告|2026-11-10",
+      "excerpt": "model-a 标准档输入价格自2026年11月15日起，由2.00元调整为1.50元／百万 token，币种人民币，非缓存计费口径不变。",
+      "publishedAt": "2026-11-10",
+      "validFrom": "2026-11-15",
+      "price": null,
+      "id": "9a9a4adb6447ef76064580d99b4adef63661c868991daff38700d291b9c04459",
+      "observedAt": "2026-11-12T02:00:00Z",
+      "availableAt": "2026-11-12T02:00:00Z",
+      "origin": "collected",
+      "roles": [
+        "context"
+      ],
+      "topics": [
+        "price"
+      ]
+    },
+    {
+      "documentId": "4e24c64eb52192678e2142ed46ac6b59174d25b5b77657bcaa990bac5341a914",
+      "versionId": "633ec67952505f3e4a0262d0e709a0e2e37cc2db17845d2b995db4a00a8c11d3",
+      "sourceId": "N02",
+      "vendor": "OpenAI",
+      "kind": "event",
+      "title": "model-a 调用限制",
+      "url": "https://openai.com/demo/model-a-limits",
+      "product": "",
+      "factKey": "release|model-a 调用限制|2026-11-18",
+      "excerpt": "model-a 标准档调用限制：自2026年11月20日起，每分钟请求上限由100次调整为200次。",
+      "publishedAt": "2026-11-18",
+      "validFrom": "2026-11-20",
+      "price": null,
+      "id": "9d298dbbe6b11b730a6c8bc4b93f3158ee80a69d86413f13cae9f3a997cafcd0",
+      "observedAt": "2026-11-22T02:00:00Z",
+      "availableAt": "2026-11-22T02:00:00Z",
+      "origin": "collected",
+      "roles": [
+        "scheduled"
+      ],
+      "topics": [
+        "limits"
+      ]
+    },
+    {
+      "documentId": "62f0d34116d0c3e92d8455442816c0e9747ed04cd86962ae8d4b4210317b66d2",
+      "versionId": "62347c1cf76f6c5b6f9f80114f8e5c5b8a4f94dad724be2d91bc29099eba44fd",
+      "sourceId": "N02",
+      "vendor": "OpenAI",
+      "kind": "event",
+      "title": "model-a 输入价调整公告",
+      "url": "https://openai.com/demo/model-a-price-notice",
+      "product": "",
+      "factKey": "news|model-a 输入价调整公告|2026-11-10",
+      "excerpt": "model-a 标准档输入价格自2026年11月15日起，由2.00元调整为1.50元／百万 token，币种人民币，非缓存计费口径不变。",
+      "publishedAt": "2026-11-10",
+      "validFrom": "2026-11-15",
+      "price": null,
+      "id": "ea30e060cb8513b2f77cd8badf36a32f78c602a26c2c25d9b0a25bc4ce46e803",
+      "observedAt": "2026-11-18T02:00:00Z",
+      "availableAt": "2026-11-18T02:00:00Z",
+      "origin": "collected",
+      "roles": [
+        "context"
+      ],
+      "topics": [
+        "price"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "id": "1126ed6b418865ac",
+      "label": "model-a · 标准 · 输入 · 中国内地；非缓存；标准档",
+      "before": 2,
+      "after": 1.5,
+      "delta": -0.5,
+      "percent": -25,
+      "currency": "CNY",
+      "unit": "百万 token",
+      "evidenceIds": [
+        "587dde57472fc5f685b0d0fbb4112b27f4db99e6be28f6091af17f476295d1c7",
+        "2c91eaedbc29cce30b0143f4e9a4f7f8ee41efdf5749ba5d38b75ae81103d649"
+      ]
+    }
+  ],
+  "coverage": {
+    "required": 6,
+    "covered": 6,
+    "groups": [
+      {
+        "id": "price:before",
+        "label": "价格变化：变化前记录",
+        "evidenceIds": [
+          "587dde57472fc5f685b0d0fbb4112b27f4db99e6be28f6091af17f476295d1c7"
+        ]
+      },
+      {
+        "id": "price:after",
+        "label": "价格变化：较后的记录或生效条款",
+        "evidenceIds": [
+          "2c91eaedbc29cce30b0143f4e9a4f7f8ee41efdf5749ba5d38b75ae81103d649",
+          "f112a9036d9504b8a30fd6c13e3c7c216e1e098877965b5e819d4d249ebd1973"
+        ]
+      },
+      {
+        "id": "price:valid",
+        "label": "价格变化：原文明示的生效依据",
+        "evidenceIds": [
+          "f112a9036d9504b8a30fd6c13e3c7c216e1e098877965b5e819d4d249ebd1973",
+          "9a9a4adb6447ef76064580d99b4adef63661c868991daff38700d291b9c04459",
+          "ea30e060cb8513b2f77cd8badf36a32f78c602a26c2c25d9b0a25bc4ce46e803"
+        ]
+      },
+      {
+        "id": "limits:before",
+        "label": "调用限制与适用条件：变化前记录",
+        "evidenceIds": [
+          "da2754e076a75b83db75495922beeae6f1d4efbca2679edf7058ac34907a9be3"
+        ]
+      },
+      {
+        "id": "limits:after",
+        "label": "调用限制与适用条件：较后的记录或生效条款",
+        "evidenceIds": [
+          "bbb61abdb1f7100d981b6189b9c4ee89e6934878fa8dba1fb74d5b7964b86e4a"
+        ]
+      },
+      {
+        "id": "limits:valid",
+        "label": "调用限制与适用条件：原文明示的生效依据",
+        "evidenceIds": [
+          "49eafb81057f7fddd70bac26bc57102dd6a6cad59d92d29fcd3c1e019470a975",
+          "9d298dbbe6b11b730a6c8bc4b93f3158ee80a69d86413f13cae9f3a997cafcd0"
+        ]
+      }
+    ],
+    "missing": [],
+    "documentCount": 3,
+    "observationDays": [
+      "2026-11-08",
+      "2026-11-12",
+      "2026-11-15",
+      "2026-11-18",
+      "2026-11-22"
+    ],
+    "truncated": false
+  },
+  "warnings": [
+    "model-a · API 定价 最近可用观测为 2026-11-15，与状态日期 2026-11-19 有间隔。",
+    "model-a 调用限制 最近可用观测为 2026-11-12，与状态日期 2026-11-19 有间隔。",
+    "部分历史记录没有明确生效日期，只能作为观测或上下文依据；有效时间以引用中的明示条款为准。",
+    "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+  ],
+  "corpusVersion": "7",
+  "model": "deepseek-chat",
+  "createdAt": "2026-12-02T11:48:17.877Z",
+  "durationMs": 5112
+}

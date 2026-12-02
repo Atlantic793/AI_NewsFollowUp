@@ -1,0 +1,662 @@
+{
+  "id": "Q05",
+  "request": {
+    "query": "根据已保存的真实归档，gpt-6.1-sol的9月29日多智能体能力和10月8日Ultrafast条件分别是什么？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "modelId": "82b7ba58748ce31a2cc60918d58600b8fcd1a3ff021d84dd53f372a59a10a55d",
+    "from": "2026-09-29",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 100,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 3,
+    "coveredGroups": 2,
+    "missingGroups": [
+      "11月21日报价"
+    ],
+    "allGroupsCovered": false,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "根据已保存的真实归档，gpt-6.1-sol的9月29日多智能体能力和10月8日Ultrafast条件分别是什么？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "entity": {
+      "id": "82b7ba58748ce31a2cc60918d58600b8fcd1a3ff021d84dd53f372a59a10a55d",
+      "name": "gpt-6.1-sol",
+      "vendor": "OpenAI",
+      "aliases": []
+    },
+    "from": "2026-09-29",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "changes",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      },
+      {
+        "id": "limits",
+        "label": "调用限制与适用条件",
+        "terms": [
+          "限制",
+          "额度",
+          "上限",
+          "并发",
+          "速率",
+          "请求",
+          "限流",
+          "limit",
+          "quota",
+          "request",
+          "rpm",
+          "tpm",
+          "context",
+          "上下文"
+        ]
+      },
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "input",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "d24de2734906fddaf4df69a2541e0932caaf45d6ed0a182b08c82215151da701",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-6.1-sol · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-6.1-sol",
+        "factKey": "gpt-6.1-sol|Ultrafast|输入|Flagship models · 短上下文 ≤272K",
+        "excerpt": "Flagship models · Ultrafast\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-sol | $12.00 | $60.00 | $0.60 | $15.00 | $30.00 | $24.00 | $90.00 | $1.20 | $30.00 | $60.00 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 12,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Ultrafast",
+          "condition": "Flagship models · 短上下文 ≤272K",
+          "quota": ""
+        },
+        "id": "cb6f82d6fdd5f8ce8a7b0d47aaa2298eb1ff7cebfe06dcc46861ce323de7a86d",
+        "observedAt": "2026-11-21T15:41:49.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "5160eaf3da84532da9085caa0893e3d347629db006788a77ebd259b55a92b1f2",
+        "versionId": "9083e4420352250ae057202de628c0e55d8ca492bf4fdccad4fd136b07d79998",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Released GPT-6.1 Sol (gpt-6.1-sol) for complex coding and professional work at a lower cost than GPT-6 Astra.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Released GPT-6.1 Sol (gpt-6.1-sol) for complex coding and professional work at a lower cost than GPT-6 Astra.|2026-09-29",
+        "excerpt": "### Sep 29\nFeature · Model: gpt-6.1-sol · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) (`gpt-6.1-sol`) for complex coding and professional work at a lower cost than GPT-6 Astra.\nStandard pricing per 1M tokens for prompts with up to 272K input tokens is $2 input, $0.10 cached input, $2.50 cache write, and $10 output.\nGPT-6.1 Sol also supports [Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) in beta. Let the model delegate work to subagents in a Responses API request.\nUse the Responses API for tool calling. See [GPT-6 model guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-61-sol) for reasoning settings and [pricing](https://developers.openai.com/api/docs/pricing) for available processing tiers.",
+        "publishedAt": "2026-09-29",
+        "validFrom": "",
+        "price": null,
+        "id": "5311d0e441255a8e74c2e0753abafa7ed8aaa0accbad1170deb846d90f008509",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "price",
+          "limits",
+          "updates"
+        ]
+      },
+      {
+        "documentId": "c5c7e1b90cdea41a028f858451aa096f3779dfc84d1d78252ee40922076153c7",
+        "versionId": "96281a5dec118bcaeca9405ac770c4b1e29f4e963968a2f437faf772714b735a",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Added Ultrafast mode for GPT-6.1 Sol in the Responses API.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Added Ultrafast mode for GPT-6.1 Sol in the Responses API.|2026-10-08",
+        "excerpt": "### Oct 8\nFeature · Model: gpt-6.1-sol · API: v1/responses\nAdded [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) in the Responses API. Use `gpt-6.1-sol` with `service_tier: \"ultrafast\"` to reduce the time between generated output tokens. It is available to all API users, subject to rate limits, with global processing and US and EU data residency. See [Ultrafast pricing](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast).",
+        "publishedAt": "2026-10-08",
+        "validFrom": "",
+        "price": null,
+        "id": "c6b7eec868ec52007a91e32eea10ca3c13419a3623cf3466a605d4daa5af65b4",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "price",
+          "limits",
+          "updates"
+        ]
+      },
+      {
+        "documentId": "5160eaf3da84532da9085caa0893e3d347629db006788a77ebd259b55a92b1f2",
+        "versionId": "9083e4420352250ae057202de628c0e55d8ca492bf4fdccad4fd136b07d79998",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Released GPT-6.1 Sol (gpt-6.1-sol) for complex coding and professional work at a lower cost than GPT-6 Astra.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Released GPT-6.1 Sol (gpt-6.1-sol) for complex coding and professional work at a lower cost than GPT-6 Astra.|2026-09-29",
+        "excerpt": "### Sep 29\nFeature · Model: gpt-6.1-sol · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) (`gpt-6.1-sol`) for complex coding and professional work at a lower cost than GPT-6 Astra.\nStandard pricing per 1M tokens for prompts with up to 272K input tokens is $2 input, $0.10 cached input, $2.50 cache write, and $10 output.\nGPT-6.1 Sol also supports [Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) in beta. Let the model delegate work to subagents in a Responses API request.\nUse the Responses API for tool calling. See [GPT-6 model guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-61-sol) for reasoning settings and [pricing](https://developers.openai.com/api/docs/pricing) for available processing tiers.",
+        "publishedAt": "2026-09-29",
+        "validFrom": "",
+        "price": null,
+        "id": "3ef2f01512f56b2a51d6ed812126a49de805b4a39ebc477102d9293d5b266f45",
+        "observedAt": "2026-11-21T15:39:32.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "price",
+          "limits",
+          "updates"
+        ]
+      },
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "d24de2734906fddaf4df69a2541e0932caaf45d6ed0a182b08c82215151da701",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-6.1-sol · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-6.1-sol",
+        "factKey": "gpt-6.1-sol|Ultrafast|输入|Flagship models · 短上下文 ≤272K",
+        "excerpt": "Flagship models · Ultrafast\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-sol | $12.00 | $60.00 | $0.60 | $15.00 | $30.00 | $24.00 | $90.00 | $1.20 | $30.00 | $60.00 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 12,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Ultrafast",
+          "condition": "Flagship models · 短上下文 ≤272K",
+          "quota": ""
+        },
+        "id": "0313f359ee5bfc5f9abea164f69e0d0928c87ad79036ffe15ab07ee4f928e5be",
+        "observedAt": "2026-11-21T15:39:03.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "change"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "c5c7e1b90cdea41a028f858451aa096f3779dfc84d1d78252ee40922076153c7",
+        "versionId": "96281a5dec118bcaeca9405ac770c4b1e29f4e963968a2f437faf772714b735a",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Added Ultrafast mode for GPT-6.1 Sol in the Responses API.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Added Ultrafast mode for GPT-6.1 Sol in the Responses API.|2026-10-08",
+        "excerpt": "### Oct 8\nFeature · Model: gpt-6.1-sol · API: v1/responses\nAdded [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) in the Responses API. Use `gpt-6.1-sol` with `service_tier: \"ultrafast\"` to reduce the time between generated output tokens. It is available to all API users, subject to rate limits, with global processing and US and EU data residency. See [Ultrafast pricing](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast).",
+        "publishedAt": "2026-10-08",
+        "validFrom": "",
+        "price": null,
+        "id": "a9ccacac1aa77089b424ef851ec352c147c7e68d0eeab0368bc59e6658179b18",
+        "observedAt": "2026-11-21T15:39:32.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "price",
+          "limits",
+          "updates"
+        ]
+      },
+      {
+        "documentId": "5160eaf3da84532da9085caa0893e3d347629db006788a77ebd259b55a92b1f2",
+        "versionId": "9083e4420352250ae057202de628c0e55d8ca492bf4fdccad4fd136b07d79998",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Released GPT-6.1 Sol (gpt-6.1-sol) for complex coding and professional work at a lower cost than GPT-6 Astra.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Released GPT-6.1 Sol (gpt-6.1-sol) for complex coding and professional work at a lower cost than GPT-6 Astra.|2026-09-29",
+        "excerpt": "### Sep 29\nFeature · Model: gpt-6.1-sol · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) (`gpt-6.1-sol`) for complex coding and professional work at a lower cost than GPT-6 Astra.\nStandard pricing per 1M tokens for prompts with up to 272K input tokens is $2 input, $0.10 cached input, $2.50 cache write, and $10 output.\nGPT-6.1 Sol also supports [Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) in beta. Let the model delegate work to subagents in a Responses API request.\nUse the Responses API for tool calling. See [GPT-6 model guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-61-sol) for reasoning settings and [pricing](https://developers.openai.com/api/docs/pricing) for available processing tiers.",
+        "publishedAt": "2026-09-29",
+        "validFrom": "",
+        "price": null,
+        "id": "e760f1656130449c78de62dfe4ccd7cb8e387e8aca83764096398b28e715f660",
+        "observedAt": "2026-11-21T15:42:31.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "price",
+          "limits",
+          "updates"
+        ]
+      },
+      {
+        "documentId": "c5c7e1b90cdea41a028f858451aa096f3779dfc84d1d78252ee40922076153c7",
+        "versionId": "96281a5dec118bcaeca9405ac770c4b1e29f4e963968a2f437faf772714b735a",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Added Ultrafast mode for GPT-6.1 Sol in the Responses API.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Added Ultrafast mode for GPT-6.1 Sol in the Responses API.|2026-10-08",
+        "excerpt": "### Oct 8\nFeature · Model: gpt-6.1-sol · API: v1/responses\nAdded [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) in the Responses API. Use `gpt-6.1-sol` with `service_tier: \"ultrafast\"` to reduce the time between generated output tokens. It is available to all API users, subject to rate limits, with global processing and US and EU data residency. See [Ultrafast pricing](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast).",
+        "publishedAt": "2026-10-08",
+        "validFrom": "",
+        "price": null,
+        "id": "3f3120841644790a211404bc0d50bedeefa0ea344c41c6e8eba97184590a08fc",
+        "observedAt": "2026-11-21T15:42:31.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "price",
+          "limits",
+          "updates"
+        ]
+      },
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "44c9b758f00c547c43e2e9cf33d067333f560e9bad0e80fc46225edc1c1c0d39",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-6.1-sol · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-6.1-sol",
+        "factKey": "gpt-6.1-sol|标准|输入|Flagship models · 长上下文 >272K",
+        "excerpt": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 4,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "标准",
+          "condition": "Flagship models · 长上下文 >272K",
+          "quota": ""
+        },
+        "id": "3e017621cf9c001744b99c2e6fd1cef7ead5eca01032ffd3e8e734a2b0815f72",
+        "observedAt": "2026-11-21T15:41:49.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "44c9b758f00c547c43e2e9cf33d067333f560e9bad0e80fc46225edc1c1c0d39",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-6.1-sol · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-6.1-sol",
+        "factKey": "gpt-6.1-sol|标准|输入|Flagship models · 长上下文 >272K",
+        "excerpt": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 4,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "标准",
+          "condition": "Flagship models · 长上下文 >272K",
+          "quota": ""
+        },
+        "id": "03841fa67df278695910ce1ea48d5a409b4473c018c6f353a42938d9579158d5",
+        "observedAt": "2026-11-21T15:39:03.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "change"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "189519ecba09ab926dc1274c3fd9396cc91f83701800c82317e2f747378ea62a",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-6.1-sol · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-6.1-sol",
+        "factKey": "gpt-6.1-sol|Flex|输入|Flagship models · 短上下文 ≤272K",
+        "excerpt": "Flagship models · Flex\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-sol | $1.00 | $5.00 | $0.05 | $1.25 | $2.50 | $2.00 | $7.50 | $0.10 | $2.50 | $5.00 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 1,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Flex",
+          "condition": "Flagship models · 短上下文 ≤272K",
+          "quota": ""
+        },
+        "id": "a2f4bd82c27012b7bd33956929d06ebbd567a2a75c54a8f040efad00572f4b23",
+        "observedAt": "2026-11-21T15:41:49.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "189519ecba09ab926dc1274c3fd9396cc91f83701800c82317e2f747378ea62a",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-6.1-sol · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-6.1-sol",
+        "factKey": "gpt-6.1-sol|Flex|输入|Flagship models · 短上下文 ≤272K",
+        "excerpt": "Flagship models · Flex\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-sol | $1.00 | $5.00 | $0.05 | $1.25 | $2.50 | $2.00 | $7.50 | $0.10 | $2.50 | $5.00 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 1,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Flex",
+          "condition": "Flagship models · 短上下文 ≤272K",
+          "quota": ""
+        },
+        "id": "357c4d6973a704cc58cd81e2b87aac71e446c8aec4d4a8f396f8024ec7f5b72a",
+        "observedAt": "2026-11-21T15:39:03.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "change"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "0b809dd3463945791d7d858113c89b66f437e85cfe2ece6a64b6d43ed0bc6fce",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-6.1-sol · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-6.1-sol",
+        "factKey": "gpt-6.1-sol|Ultrafast|输入|Flagship models · 长上下文 >272K",
+        "excerpt": "Flagship models · Ultrafast\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-sol | $12.00 | $60.00 | $0.60 | $15.00 | $30.00 | $24.00 | $90.00 | $1.20 | $30.00 | $60.00 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 24,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Ultrafast",
+          "condition": "Flagship models · 长上下文 >272K",
+          "quota": ""
+        },
+        "id": "4367e6d5914f6645e6acee2537e432c00490890eee43a779ebca5e2e31afea27",
+        "observedAt": "2026-11-21T15:41:49.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "0b809dd3463945791d7d858113c89b66f437e85cfe2ece6a64b6d43ed0bc6fce",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-6.1-sol · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-6.1-sol",
+        "factKey": "gpt-6.1-sol|Ultrafast|输入|Flagship models · 长上下文 >272K",
+        "excerpt": "Flagship models · Ultrafast\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-sol | $12.00 | $60.00 | $0.60 | $15.00 | $30.00 | $24.00 | $90.00 | $1.20 | $30.00 | $60.00 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 24,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Ultrafast",
+          "condition": "Flagship models · 长上下文 >272K",
+          "quota": ""
+        },
+        "id": "646ef2f332f90b834c9e51ac23e9ae626eda8764935f011022d03ccf2b23aaff",
+        "observedAt": "2026-11-21T15:39:03.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "change"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "0daa19383d49ef4e4052a5dde495682233dd7f5e9c8a21e7cb6dc3d1406ef186",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-6.1-sol · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-6.1-sol",
+        "factKey": "gpt-6.1-sol|Flex|输入|Flagship models · 长上下文 >272K",
+        "excerpt": "Flagship models · Flex\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-sol | $1.00 | $5.00 | $0.05 | $1.25 | $2.50 | $2.00 | $7.50 | $0.10 | $2.50 | $5.00 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 2,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Flex",
+          "condition": "Flagship models · 长上下文 >272K",
+          "quota": ""
+        },
+        "id": "a438bb64b60b994554fbbf46b0c7f6d58fda3dfceeb944d56b603eab389c3954",
+        "observedAt": "2026-11-21T15:41:49.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "0daa19383d49ef4e4052a5dde495682233dd7f5e9c8a21e7cb6dc3d1406ef186",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-6.1-sol · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-6.1-sol",
+        "factKey": "gpt-6.1-sol|Flex|输入|Flagship models · 长上下文 >272K",
+        "excerpt": "Flagship models · Flex\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-sol | $1.00 | $5.00 | $0.05 | $1.25 | $2.50 | $2.00 | $7.50 | $0.10 | $2.50 | $5.00 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 2,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Flex",
+          "condition": "Flagship models · 长上下文 >272K",
+          "quota": ""
+        },
+        "id": "67587880b152b4b0368e5409e0892b2a681ba7c0d798c37a2034554b8bd3aff6",
+        "observedAt": "2026-11-21T15:39:03.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "change"
+        ],
+        "topics": [
+          "price"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 6,
+      "covered": 3,
+      "groups": [
+        {
+          "id": "price:before",
+          "label": "价格变化：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "price:after",
+          "label": "价格变化：较后的记录或生效条款",
+          "evidenceIds": [
+            "cb6f82d6fdd5f8ce8a7b0d47aaa2298eb1ff7cebfe06dcc46861ce323de7a86d",
+            "3e017621cf9c001744b99c2e6fd1cef7ead5eca01032ffd3e8e734a2b0815f72",
+            "a2f4bd82c27012b7bd33956929d06ebbd567a2a75c54a8f040efad00572f4b23",
+            "4367e6d5914f6645e6acee2537e432c00490890eee43a779ebca5e2e31afea27",
+            "a438bb64b60b994554fbbf46b0c7f6d58fda3dfceeb944d56b603eab389c3954",
+            "5311d0e441255a8e74c2e0753abafa7ed8aaa0accbad1170deb846d90f008509",
+            "c6b7eec868ec52007a91e32eea10ca3c13419a3623cf3466a605d4daa5af65b4"
+          ]
+        },
+        {
+          "id": "limits:before",
+          "label": "调用限制与适用条件：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "limits:after",
+          "label": "调用限制与适用条件：较后的记录或生效条款",
+          "evidenceIds": [
+            "5311d0e441255a8e74c2e0753abafa7ed8aaa0accbad1170deb846d90f008509",
+            "c6b7eec868ec52007a91e32eea10ca3c13419a3623cf3466a605d4daa5af65b4"
+          ]
+        },
+        {
+          "id": "updates:before",
+          "label": "发布与功能更新：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "updates:after",
+          "label": "发布与功能更新：较后的记录或生效条款",
+          "evidenceIds": [
+            "5311d0e441255a8e74c2e0753abafa7ed8aaa0accbad1170deb846d90f008509",
+            "c6b7eec868ec52007a91e32eea10ca3c13419a3623cf3466a605d4daa5af65b4"
+          ]
+        }
+      ],
+      "missing": [
+        "价格变化：变化前记录",
+        "调用限制与适用条件：变化前记录",
+        "发布与功能更新：变化前记录"
+      ],
+      "documentCount": 3,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": true
+    },
+    "warnings": [
+      "相关证据超过本次上下文上限，本次返回部分结果；可缩短区间或限定计价项。",
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

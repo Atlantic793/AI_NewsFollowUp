@@ -1,0 +1,40 @@
+{
+  "id": "Q35",
+  "request": {
+    "query": "GLM-5.2在11月21日的输入价格是多少？",
+    "from": "2026-11-21",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 162,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 0,
+    "coveredGroups": 0,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "status": "needs_clarification",
+    "message": "问题对应多个模型，请选择厂商与具体版本。",
+    "candidates": [
+      {
+        "id": "0d88f9bbbeaedc227f31f01a055c2e607e4ea9dcafe721c78ee139d623ade052",
+        "name": "glm-5.2",
+        "vendor": "阿里云",
+        "aliases": []
+      },
+      {
+        "id": "8667d8ecab09b6b241ac41ae9a16481a9098f56686e08b57ca197646503acbcd",
+        "name": "GLM-5.2",
+        "vendor": "智谱",
+        "aliases": []
+      }
+    ]
+  }
+}

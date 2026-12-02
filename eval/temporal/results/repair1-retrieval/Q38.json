@@ -1,0 +1,215 @@
+{
+  "id": "Q38",
+  "request": {
+    "query": "11月21日deepseek-flash低谷输入缓存命中与未命中价格各是多少？这两行能当作历史降价计算百分比吗？",
+    "modelId": "516c0a4258dca3afc6778f8e74af53f115b378566bffe0245f05c8184b552528",
+    "from": "2026-11-21",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 69,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 2,
+    "coveredGroups": 2,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "11月21日deepseek-flash低谷输入缓存命中与未命中价格各是多少？这两行能当作历史降价计算百分比吗？",
+    "entity": {
+      "id": "516c0a4258dca3afc6778f8e74af53f115b378566bffe0245f05c8184b552528",
+      "name": "deepseek-flash",
+      "vendor": "DeepSeek",
+      "aliases": []
+    },
+    "from": "2026-11-21",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "state",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      }
+    ],
+    "metric": "cache",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "ce68f02d25121ccc2c34cae0eb85e577826e527c959624d76257e3e67991c659",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-flash · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-flash",
+        "factKey": "deepseek-flash|标准|输入（缓存未命中）|低谷时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | OFF-PEAK | $0.15 | $0.66",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.15,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存未命中）",
+          "tier": "标准",
+          "condition": "低谷时段",
+          "quota": ""
+        },
+        "id": "0272ae1b1be1aa45cff13449c0d2c32d4f9645a056a703607230afb06456d664",
+        "observedAt": "2026-11-21T15:39:18.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "baseline",
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "fa2ee6e5fbf8cbd6a7b169e0946b2be3e18b272968bcc41c32843eefb76dd91b",
+        "versionId": "034523fa496ac97ad5c1ecdebaf1f26732979c62672443f794e9f77f6ca443e9",
+        "sourceId": "N10",
+        "vendor": "DeepSeek",
+        "kind": "event",
+        "title": "Releasing the full suite of application APIs",
+        "url": "https://api-docs.deepseek.com/updates/",
+        "product": "",
+        "factKey": "release|Releasing the full suite of application APIs|2026-11-13",
+        "excerpt": "Date: 2026-11-13\nReleasing the full suite of application APIs\nIn the DeepSeek App (including the web version), web search, file input, URL reading, voice interaction and safety work together with model inference to form the conversation experience users know. Today we open these capabilities to developers: enable the corresponding parameters in the existing APIs to get conversation features such as web search, file input and URL reading, with the tool calls and context assembly handled by the service. The deepseek-flash model supports the following in the Messages, Responses and Chat Completions APIs: Web search: with thinking disabled and the deepseek_w",
+        "publishedAt": "2026-11-13",
+        "validFrom": "",
+        "price": null,
+        "id": "4840d39ae17b2ecbfc9df9bbecd85bd2d59e7a8a5d1559033c65b6a8a210924d",
+        "observedAt": "2026-11-21T15:39:57.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "baseline",
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "32eb57a2e716ea4772f254d4833e830fa04d703692993965194df31cbd75e2d9",
+        "versionId": "5b1d6b2f85cc4705e34d58ee086597271a1c682e2a4ec9e373df466a61ce98f9",
+        "sourceId": "N10",
+        "vendor": "DeepSeek",
+        "kind": "event",
+        "title": "DeepSeek-V4.1-Flash-1017 Update",
+        "url": "https://api-docs.deepseek.com/updates/",
+        "product": "",
+        "factKey": "release|DeepSeek-V4.1-Flash-1017 Update|2026-10-17",
+        "excerpt": "Date: 2026-10-17\nDeepSeek-V4.1-Flash-1017 Update\nDeepSeek V4.1 Flash has been upgraded to DeepSeek-V4.1-Flash-1017. The official web and APP models have also been updated to the new version. The API calling method and pricing remain unchanged — simply use deepseek-flash to access the latest model. Performance–cost Pareto improvement Compared with the previous DeepSeek V4.1, the new model delivers substantial improvements across benchmarks: HLE (w/o tools): 42.6 (44.0*)； Terminal-Bench 4.0: 42.3； DeepSWE v1.1: 77.0； ProgramBench: 29.1； NL2Repo-Bench: 68.2； Automation-Bench v1.0.6: 60.5； Agents' Last Exam: 35.4； Apex Bench v1.1: 72.1； Chartogr",
+        "publishedAt": "2026-10-17",
+        "validFrom": "",
+        "price": null,
+        "id": "edc830d82483841dd0dbbeac6920cb6ed00d0403e71da7d04692accc6e051eac",
+        "observedAt": "2026-11-21T15:39:57.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "baseline",
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "cbbb01c20b38b5c585e46302ca10c037f45a79e767bd55190c561bc3527560f9",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-flash · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-flash",
+        "factKey": "deepseek-flash|标准|输入（缓存命中）|低谷时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE HIT) | OFF-PEAK | $0.003 | $0.022",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.003,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存命中）",
+          "tier": "标准",
+          "condition": "低谷时段",
+          "quota": ""
+        },
+        "id": "cc2ee372e0f84a4b008f1f1570617dfb183de6ab2f69ae473595e84a5a312862",
+        "observedAt": "2026-11-21T15:39:18.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "baseline",
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 1,
+      "covered": 1,
+      "groups": [
+        {
+          "id": "price:state",
+          "label": "价格变化：状态日期的适用记录",
+          "evidenceIds": [
+            "0272ae1b1be1aa45cff13449c0d2c32d4f9645a056a703607230afb06456d664",
+            "cc2ee372e0f84a4b008f1f1570617dfb183de6ab2f69ae473595e84a5a312862",
+            "4840d39ae17b2ecbfc9df9bbecd85bd2d59e7a8a5d1559033c65b6a8a210924d",
+            "edc830d82483841dd0dbbeac6920cb6ed00d0403e71da7d04692accc6e051eac"
+          ]
+        }
+      ],
+      "missing": [],
+      "documentCount": 3,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "Q24",
+  "request": {
+    "query": "按发布日期，deepseek-v4-pro 从2026年4月24日到8月13日的接口与GA安排如何变化？",
+    "modelId": "be864a2f948545d9e5e75bb72edc402d1277d02f1c85a67124414c3f80f5011f"
+  },
+  "modelRequests": [],
+  "durationMs": 54,
+  "automatic": {
+    "planCorrect": false,
+    "requiredGroups": 2,
+    "coveredGroups": 0,
+    "missingGroups": [
+      "初次V4支持",
+      "GA版本"
+    ],
+    "allGroupsCovered": false,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "按发布日期，deepseek-v4-pro 从2026年4月24日到8月13日的接口与GA安排如何变化？",
+    "entity": {
+      "id": "be864a2f948545d9e5e75bb72edc402d1277d02f1c85a67124414c3f80f5011f",
+      "name": "deepseek-v4-pro",
+      "vendor": "DeepSeek",
+      "aliases": []
+    },
+    "from": "2026-04-24",
+    "to": "2026-08-13",
+    "stateAt": "2026-08-13",
+    "timeBasis": "observed",
+    "intent": "events",
+    "topics": [
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "all",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [],
+    "calculations": [],
+    "coverage": {
+      "required": 1,
+      "covered": 0,
+      "groups": [
+        {
+          "id": "updates:events",
+          "label": "发布与功能更新：所问时期的相关文档",
+          "evidenceIds": []
+        }
+      ],
+      "missing": [
+        "发布与功能更新：所问时期的相关文档"
+      ],
+      "documentCount": 0,
+      "observationDays": [],
+      "truncated": false
+    },
+    "warnings": [],
+    "corpusVersion": "57"
+  }
+}

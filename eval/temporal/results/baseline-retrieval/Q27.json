@@ -1,0 +1,731 @@
+{
+  "id": "Q27",
+  "request": {
+    "query": "按已保存价目中的生效安排，2027年1月1日gemini-3.8-flash标准输入价格是多少？请说明这是提前公布的条款，不是当天实测。",
+    "modelId": "491140264c75a3b8b78ae474e4e4cd2979ea8093e4c63cf73fb53819f57896a3",
+    "from": "2026-11-21",
+    "to": "2027-01-01",
+    "timeBasis": "valid"
+  },
+  "modelRequests": [],
+  "durationMs": 70,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 1,
+    "coveredGroups": 1,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "按已保存价目中的生效安排，2027年1月1日gemini-3.8-flash标准输入价格是多少？请说明这是提前公布的条款，不是当天实测。",
+    "entity": {
+      "id": "491140264c75a3b8b78ae474e4e4cd2979ea8093e4c63cf73fb53819f57896a3",
+      "name": "gemini-3.8-flash",
+      "vendor": "Google",
+      "aliases": []
+    },
+    "from": "2026-11-21",
+    "to": "2027-01-01",
+    "stateAt": "2027-01-01",
+    "timeBasis": "valid",
+    "intent": "changes",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      }
+    ],
+    "metric": "input",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "877cdfa213ad63c2b73a6d2b995ce8c53b67bc4497eb488a28d7111606ab75dd",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|标准|输入|through December 31, 2026",
+        "excerpt": "Gemini 3.8 Flash\nStandard\nInput price：$0.75 through December 31, 2026. $1.50 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.75,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "标准",
+          "condition": "through December 31, 2026",
+          "quota": ""
+        },
+        "id": "2618115252baa0ecb0443cff8e065cae313c09cbc122af3e9e5421b5aff55abd",
+        "observedAt": "2026-11-21T15:39:16.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "cacd816700b670d50ceb7f90bad9a820fed16551f9109bc427bf75300877667e",
+        "versionId": "ba185dee9fb655dcb16611c324d6b3ca3e68b098329d36776565a755d8beea1e",
+        "sourceId": "N08",
+        "vendor": "Google",
+        "kind": "event",
+        "title": "Gemini 2.5 Pro deprecation",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+        "product": "",
+        "factKey": "release|Gemini 2.5 Pro deprecation|2026-11-02",
+        "excerpt": "November 2, 2026\n* **Gemini 2.5 Pro deprecation**: [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro) is [deprecated](/docs/deprecations#gemini-2.5-pro-models) and is no longer available to select in Google AI Studio. Effective December 1, 2026, all API requests to `gemini-2.5-pro` will automatically route to [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash) and be billed at [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash). Before December 1, 2026, update your model string to `gemini-3.8-flash` and review the [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash). Breaking API changes include function calling and `thought_signature` validation, `thinking_level` replacing `thinking_budget`, and removed sampling parameters and prefilled model turns.",
+        "publishedAt": "2026-11-02",
+        "validFrom": "",
+        "price": null,
+        "id": "4d35902c73e894f5315ac2b5136000996fbdf332485390a120f562ec3fcc6cf9",
+        "observedAt": "2026-11-21T15:39:53.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "877cdfa213ad63c2b73a6d2b995ce8c53b67bc4497eb488a28d7111606ab75dd",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|标准|输入|through December 31, 2026",
+        "excerpt": "Gemini 3.8 Flash\nStandard\nInput price：$0.75 through December 31, 2026. $1.50 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.75,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "标准",
+          "condition": "through December 31, 2026",
+          "quota": ""
+        },
+        "id": "9b43346882884092130a6dd99e98f39149a8d0ee16338f40f86eacc15aa98e33",
+        "observedAt": "2026-11-21T15:42:02.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "cacd816700b670d50ceb7f90bad9a820fed16551f9109bc427bf75300877667e",
+        "versionId": "ba185dee9fb655dcb16611c324d6b3ca3e68b098329d36776565a755d8beea1e",
+        "sourceId": "N08",
+        "vendor": "Google",
+        "kind": "event",
+        "title": "Gemini 2.5 Pro deprecation",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+        "product": "",
+        "factKey": "release|Gemini 2.5 Pro deprecation|2026-11-02",
+        "excerpt": "November 2, 2026\n* **Gemini 2.5 Pro deprecation**: [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro) is [deprecated](/docs/deprecations#gemini-2.5-pro-models) and is no longer available to select in Google AI Studio. Effective December 1, 2026, all API requests to `gemini-2.5-pro` will automatically route to [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash) and be billed at [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash). Before December 1, 2026, update your model string to `gemini-3.8-flash` and review the [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash). Breaking API changes include function calling and `thought_signature` validation, `thinking_level` replacing `thinking_budget`, and removed sampling parameters and prefilled model turns.",
+        "publishedAt": "2026-11-02",
+        "validFrom": "",
+        "price": null,
+        "id": "d45112dc8bbb6695daa5a1cec24f6c443d0e488507beac19a72b1c6edcdd5f00",
+        "observedAt": "2026-11-21T15:46:22.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "f2f64ee2feaaee8224f4b7ce36b72ed6cff8d45fa234bfa16059a5b8babf86ff",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|Flex|输入|starting January 1, 2027",
+        "excerpt": "Gemini 3.8 Flash\nFlex\nInput price：$0.375 through December 31, 2026. $0.75 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.75,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Flex",
+          "condition": "starting January 1, 2027",
+          "quota": ""
+        },
+        "id": "3320e9e4cd400b6287a61e7aac3fad369a3ac9ed18d03453e9afb48806bc8aa6",
+        "observedAt": "2026-11-21T15:39:16.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "f2f64ee2feaaee8224f4b7ce36b72ed6cff8d45fa234bfa16059a5b8babf86ff",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|Flex|输入|starting January 1, 2027",
+        "excerpt": "Gemini 3.8 Flash\nFlex\nInput price：$0.375 through December 31, 2026. $0.75 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.75,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Flex",
+          "condition": "starting January 1, 2027",
+          "quota": ""
+        },
+        "id": "d96ab13416ce88ffe77b0a1d1e25abf96e9243407ac276fb57e44633f9e86517",
+        "observedAt": "2026-11-21T15:42:02.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "bcf01b453c083be1add995775da9607f6781277c1169b05d6a88381e95706326",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|批量|输入|starting January 1, 2027",
+        "excerpt": "Gemini 3.8 Flash\nBatch\nInput price：$0.375 through December 31, 2026. $0.75 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.75,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "批量",
+          "condition": "starting January 1, 2027",
+          "quota": ""
+        },
+        "id": "349824314711048579350fb58d51878ada7ad526307dc54b2eecb702ede268d0",
+        "observedAt": "2026-11-21T15:39:16.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "bcf01b453c083be1add995775da9607f6781277c1169b05d6a88381e95706326",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|批量|输入|starting January 1, 2027",
+        "excerpt": "Gemini 3.8 Flash\nBatch\nInput price：$0.375 through December 31, 2026. $0.75 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.75,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "批量",
+          "condition": "starting January 1, 2027",
+          "quota": ""
+        },
+        "id": "2a89e02d5c8f9aacd4e26e86afb63cd6e0d9ddb3a27b913df72262324a447296",
+        "observedAt": "2026-11-21T15:42:02.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "8202e21377406d2a26bf3d18c73f59b25e29f822fd663c43e48ffef6f9676eae",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|Priority|输入|through December 31, 2026",
+        "excerpt": "Gemini 3.8 Flash\nPriority\nInput price：$1.35 through December 31, 2026. $2.70 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 1.35,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Priority",
+          "condition": "through December 31, 2026",
+          "quota": ""
+        },
+        "id": "3705a03f3838a6de9235cf41f3ccede3724186813228d8b52cc99927f00a2253",
+        "observedAt": "2026-11-21T15:39:16.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "8202e21377406d2a26bf3d18c73f59b25e29f822fd663c43e48ffef6f9676eae",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|Priority|输入|through December 31, 2026",
+        "excerpt": "Gemini 3.8 Flash\nPriority\nInput price：$1.35 through December 31, 2026. $2.70 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 1.35,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Priority",
+          "condition": "through December 31, 2026",
+          "quota": ""
+        },
+        "id": "07834cda90250b02b6b2471f9a4ce152e5af4087c4c6d0ce58c9c58c81c73478",
+        "observedAt": "2026-11-21T15:42:02.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "fe5d93793630b8259e99449c0f3a18918f7d65a79e9f156ff1bdf54ff631e403",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|Priority|输入|starting January 1, 2027",
+        "excerpt": "Gemini 3.8 Flash\nPriority\nInput price：$1.35 through December 31, 2026. $2.70 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 2.7,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Priority",
+          "condition": "starting January 1, 2027",
+          "quota": ""
+        },
+        "id": "735b0bcc905ab287c00df03984fcce8b68f2eb2cf81aea915be2e23703b96002",
+        "observedAt": "2026-11-21T15:39:16.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "fe5d93793630b8259e99449c0f3a18918f7d65a79e9f156ff1bdf54ff631e403",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|Priority|输入|starting January 1, 2027",
+        "excerpt": "Gemini 3.8 Flash\nPriority\nInput price：$1.35 through December 31, 2026. $2.70 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 2.7,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Priority",
+          "condition": "starting January 1, 2027",
+          "quota": ""
+        },
+        "id": "19fb635a54c824009f1bb3a68daed2b17e0836d819f309aca8baeeec764b4e7c",
+        "observedAt": "2026-11-21T15:42:02.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "649cbc8db0d859d115b2d506a07337e56588375a187c340130063ba13beab2bb",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|Flex|输入|through December 31, 2026",
+        "excerpt": "Gemini 3.8 Flash\nFlex\nInput price：$0.375 through December 31, 2026. $0.75 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.375,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Flex",
+          "condition": "through December 31, 2026",
+          "quota": ""
+        },
+        "id": "b4ddc26bb7581dff9e985bde758155c735c551c9ec248399948710623b5b7c21",
+        "observedAt": "2026-11-21T15:39:16.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "649cbc8db0d859d115b2d506a07337e56588375a187c340130063ba13beab2bb",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|Flex|输入|through December 31, 2026",
+        "excerpt": "Gemini 3.8 Flash\nFlex\nInput price：$0.375 through December 31, 2026. $0.75 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.375,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "Flex",
+          "condition": "through December 31, 2026",
+          "quota": ""
+        },
+        "id": "ad9fb9cf451b7a830ee12f0d7c9c6ab3f6aaf05a09863eb8cb349e012b24ae51",
+        "observedAt": "2026-11-21T15:42:02.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "436142ac27a558270af030e8f7838e6ff9247140bba2764f7a7eb6d714fc8e98",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|标准|输入|starting January 1, 2027",
+        "excerpt": "Gemini 3.8 Flash\nStandard\nInput price：$0.75 through December 31, 2026. $1.50 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 1.5,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "标准",
+          "condition": "starting January 1, 2027",
+          "quota": ""
+        },
+        "id": "cb88a2f1e1ebd226efbfb61e98a0bd9dd0fa92cdd7070eb515c347e80e734f44",
+        "observedAt": "2026-11-21T15:39:16.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "6bb71b9981f0a60a04db7b36c1229ff50940f200f18f8efe5500fb8dc056850f",
+        "versionId": "436142ac27a558270af030e8f7838e6ff9247140bba2764f7a7eb6d714fc8e98",
+        "sourceId": "P05",
+        "vendor": "Google",
+        "kind": "price",
+        "title": "gemini-3.8-flash · Gemini API 定价",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "product": "gemini-3.8-flash",
+        "factKey": "gemini-3.8-flash|标准|输入|starting January 1, 2027",
+        "excerpt": "Gemini 3.8 Flash\nStandard\nInput price：$0.75 through December 31, 2026. $1.50 starting January 1, 2027.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 1.5,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "标准",
+          "condition": "starting January 1, 2027",
+          "quota": ""
+        },
+        "id": "e204573e3f988c43cf0748b6e88cd9055c6abd4f74870e38077362da57e83081",
+        "observedAt": "2026-11-21T15:42:02.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      }
+    ],
+    "calculations": [
+      {
+        "id": "868204d84260cac0",
+        "label": "gemini-3.8-flash · 标准 · 输入 · through December 31, 2026",
+        "before": 0.75,
+        "after": 0.75,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "2618115252baa0ecb0443cff8e065cae313c09cbc122af3e9e5421b5aff55abd",
+          "9b43346882884092130a6dd99e98f39149a8d0ee16338f40f86eacc15aa98e33"
+        ]
+      },
+      {
+        "id": "4fe0e3b7bb95ebca",
+        "label": "gemini-3.8-flash · Flex · 输入 · starting January 1, 2027",
+        "before": 0.75,
+        "after": 0.75,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "3320e9e4cd400b6287a61e7aac3fad369a3ac9ed18d03453e9afb48806bc8aa6",
+          "d96ab13416ce88ffe77b0a1d1e25abf96e9243407ac276fb57e44633f9e86517"
+        ]
+      },
+      {
+        "id": "46994546ad062704",
+        "label": "gemini-3.8-flash · 批量 · 输入 · starting January 1, 2027",
+        "before": 0.75,
+        "after": 0.75,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "349824314711048579350fb58d51878ada7ad526307dc54b2eecb702ede268d0",
+          "2a89e02d5c8f9aacd4e26e86afb63cd6e0d9ddb3a27b913df72262324a447296"
+        ]
+      },
+      {
+        "id": "2609d61333c7d469",
+        "label": "gemini-3.8-flash · Priority · 输入 · through December 31, 2026",
+        "before": 1.35,
+        "after": 1.35,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "3705a03f3838a6de9235cf41f3ccede3724186813228d8b52cc99927f00a2253",
+          "07834cda90250b02b6b2471f9a4ce152e5af4087c4c6d0ce58c9c58c81c73478"
+        ]
+      },
+      {
+        "id": "3f2f6bc3f8d9f197",
+        "label": "gemini-3.8-flash · Priority · 输入 · starting January 1, 2027",
+        "before": 2.7,
+        "after": 2.7,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "735b0bcc905ab287c00df03984fcce8b68f2eb2cf81aea915be2e23703b96002",
+          "19fb635a54c824009f1bb3a68daed2b17e0836d819f309aca8baeeec764b4e7c"
+        ]
+      },
+      {
+        "id": "26962f8ebc14e7e7",
+        "label": "gemini-3.8-flash · Flex · 输入 · through December 31, 2026",
+        "before": 0.375,
+        "after": 0.375,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "b4ddc26bb7581dff9e985bde758155c735c551c9ec248399948710623b5b7c21",
+          "ad9fb9cf451b7a830ee12f0d7c9c6ab3f6aaf05a09863eb8cb349e012b24ae51"
+        ]
+      },
+      {
+        "id": "29ee1b96411df324",
+        "label": "gemini-3.8-flash · 标准 · 输入 · starting January 1, 2027",
+        "before": 1.5,
+        "after": 1.5,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "cb88a2f1e1ebd226efbfb61e98a0bd9dd0fa92cdd7070eb515c347e80e734f44",
+          "e204573e3f988c43cf0748b6e88cd9055c6abd4f74870e38077362da57e83081"
+        ]
+      }
+    ],
+    "coverage": {
+      "required": 3,
+      "covered": 2,
+      "groups": [
+        {
+          "id": "price:before",
+          "label": "价格变化：变化前记录",
+          "evidenceIds": [
+            "2618115252baa0ecb0443cff8e065cae313c09cbc122af3e9e5421b5aff55abd",
+            "3320e9e4cd400b6287a61e7aac3fad369a3ac9ed18d03453e9afb48806bc8aa6",
+            "349824314711048579350fb58d51878ada7ad526307dc54b2eecb702ede268d0",
+            "3705a03f3838a6de9235cf41f3ccede3724186813228d8b52cc99927f00a2253",
+            "735b0bcc905ab287c00df03984fcce8b68f2eb2cf81aea915be2e23703b96002",
+            "b4ddc26bb7581dff9e985bde758155c735c551c9ec248399948710623b5b7c21",
+            "cb88a2f1e1ebd226efbfb61e98a0bd9dd0fa92cdd7070eb515c347e80e734f44",
+            "4d35902c73e894f5315ac2b5136000996fbdf332485390a120f562ec3fcc6cf9"
+          ]
+        },
+        {
+          "id": "price:after",
+          "label": "价格变化：较后的记录或生效条款",
+          "evidenceIds": [
+            "9b43346882884092130a6dd99e98f39149a8d0ee16338f40f86eacc15aa98e33",
+            "d96ab13416ce88ffe77b0a1d1e25abf96e9243407ac276fb57e44633f9e86517",
+            "2a89e02d5c8f9aacd4e26e86afb63cd6e0d9ddb3a27b913df72262324a447296",
+            "07834cda90250b02b6b2471f9a4ce152e5af4087c4c6d0ce58c9c58c81c73478",
+            "19fb635a54c824009f1bb3a68daed2b17e0836d819f309aca8baeeec764b4e7c",
+            "ad9fb9cf451b7a830ee12f0d7c9c6ab3f6aaf05a09863eb8cb349e012b24ae51",
+            "e204573e3f988c43cf0748b6e88cd9055c6abd4f74870e38077362da57e83081",
+            "d45112dc8bbb6695daa5a1cec24f6c443d0e488507beac19a72b1c6edcdd5f00"
+          ]
+        },
+        {
+          "id": "price:valid",
+          "label": "价格变化：原文明示的生效依据",
+          "evidenceIds": []
+        }
+      ],
+      "missing": [
+        "价格变化：原文明示的生效依据"
+      ],
+      "documentCount": 2,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": true
+    },
+    "warnings": [
+      "gemini-3.8-flash · Gemini API 定价 最近可用观测为 2026-11-21，与状态日期 2027-01-01 有间隔。",
+      "Gemini 2.5 Pro deprecation 最近可用观测为 2026-11-21，与状态日期 2027-01-01 有间隔。",
+      "相关证据超过本次上下文上限，本次返回部分结果；可缩短区间或限定计价项。",
+      "部分历史记录没有明确生效日期，只能作为观测或上下文依据；有效时间以引用中的明示条款为准。",
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

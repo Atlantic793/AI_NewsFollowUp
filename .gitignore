@@ -7,3 +7,6 @@ dist/
 coverage/
 .demo-data/
 .demo-topics/
+eval/temporal/.local/
+__pycache__/
+.mineru-service.lock

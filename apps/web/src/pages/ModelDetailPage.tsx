@@ -50,7 +50,7 @@ export function ModelDetailPage() {
   }
 
   return <InsightLayout title={detail?.model.name ?? (loading ? "正在打开模型档案" : "模型档案未找到")} intro={detail ? `${detail.model.vendor} · 最近记录于 ${fullTime(detail.model.lastSeenAt)}` : "查看模型关联的官网数据与来源证据。"}>
-    <p className="model-backlink"><Link to="/models">返回模型档案</Link></p>
+    <p className="model-backlink"><Link to="/models">返回模型档案</Link>{detail ? <> · <Link to={`/ask?modelId=${encodeURIComponent(detail.model.id)}`}>询问这个模型的历史变化</Link></> : null}</p>
     {error ? <p className="insight-error" role="alert">{error}</p> : null}
     {notice ? <p className="insight-notice" role="status">{notice}</p> : null}
     {loading ? <p className="insight-empty" role="status">正在读取档案和来源证据…</p> : null}

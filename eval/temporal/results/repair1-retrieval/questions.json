@@ -1,0 +1,2981 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "real-history-pilot40-v1",
+  "purpose": "开发试验集，全部用于诊断与修复；不是独立留出测试集",
+  "corpusSha256": "f413345932c1b1025f80209d6a70e24e167df320ea0adf3a239b41f85f76fc83",
+  "timeCaveat": "采样均在2026-11-21；跨时间包括公告发布日期/明示生效日期与报价观测日期，不声称跨日采样版本。",
+  "review": "主Agent依据原文编写，独立AI复核；尚未完成两名人工标注者审核。",
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gpt-6-luna的9月22日发布与9月25日图像修复分别是什么？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "e85df5e5b747110d9fdc2a5dc35c1eb99b8803af588598910e34bde5ec9ca271",
+        "from": "2026-09-22",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-09-22",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "9月22日发布",
+            "versionIds": [
+              "b7e6edf369df171d63c72030b5659315a6afbe79a4a05dc8bb43c67cd6dccec3"
+            ],
+            "alternativeEvidenceIds": [
+              "8be8a515e0ae3257a0d3da8e59e26f186f2664addf746acff5d4363dd11cb53f",
+              "c1deef2b499b2b3f6d2d4506347ca9d03c6c32867ea55bc84fdfe6ed74e53ba2",
+              "304190fd94d0f5f0d56e726c0dbdce084a1cfcbc205ab16dbdff04ba2d592c9e"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-09-22",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Sep 22\nFeature · Model: gpt-6-sol · Model: gpt-6-luna · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) (`gpt-6-sol`) and [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) (`gpt-6-luna`).\nThese reasoning models accept text and image inputs and generate text through the Responses and Chat Completions APIs.\nStandard pricing per 1M tokens for prompts with up to 272K input tokens:\n- GPT-6 Sol: $2 input, $0.20 cached input, and $10 output.\n- GPT-6 Luna: $0.10 input, $0.01 cached input, and $0.50 output.\nCompare capabilities in the [model catalog](https://developers.openai.com/api/docs/models), and see [pricing](https://developers.openai.com/api/docs/pricing) for cache writes, longer prompts, and other processing tiers.",
+            "answerPoint": "发布时支持文本和图像输入、文本输出，标准短上下文输入0.10美元/百万token。"
+          },
+          {
+            "label": "9月25日修复",
+            "versionIds": [
+              "f7d802ac7281625f98a6c916e4bbcb9c40612afd49599ef877d22458a7eb4186"
+            ],
+            "alternativeEvidenceIds": [
+              "71f414f05138fec4381c36a47c1bdd012d38cb376f071cd92c94f7f59f663bee",
+              "291683ded5f791dcc3ece16147abf2ea790345810e9823e7feaec11522bdbeee",
+              "9de334e2b1fa30478158512a85065b70ccff1714dd5008817ec4d84a119462cd"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-09-25",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Sep 25\nFix · Model: gpt-6-sol · Model: gpt-6-luna\nFixed a bug in image encoding that degraded image understanding in [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) and [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna). This update improves results on visual tasks in the API and Codex, including computer use.\nIf your use cases involve image inputs, we recommend rerunning your evaluations and retrying workflows affected by the issue.",
+            "answerPoint": "9月25日修复图像编码问题，改善API和Codex视觉任务。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "c3d17f7fa1475cd0d94bf0f80d7e43098f4ffe7a6bda22e2baf0e1f88303c6e1"
+            ],
+            "alternativeEvidenceIds": [
+              "30e7ba1ee9cd4119b40b142bf17362805972c2be97a72efd7c452e95721ef28f",
+              "c986973d8ec499831b62e69a08bc3e2f9880a92571416c8471a9a622e202f781"
+            ],
+            "sourceId": "P01",
+            "url": "https://developers.openai.com/api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:03.000Z",
+            "supportQuote": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6-luna | $0.10 | $0.50 | $0.01 | $0.125 | $0.25 | $0.20 | $0.75 | $0.02 | $0.25 | $0.50 |",
+            "answerPoint": "11月21日报价为0.1 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "发布时支持文本和图像输入、文本输出，标准短上下文输入0.10美元/百万token。",
+          "9月25日修复图像编码问题，改善API和Codex视觉任务。",
+          "11月21日报价为0.1 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://developers.openai.com/api/docs/changelog",
+          "https://developers.openai.com/api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-09-22"
+          },
+          {
+            "basis": "published",
+            "date": "2026-09-25"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q02",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gpt-live-1的9月10日上线和10月16日声音更新分别提供什么能力？再核对11月21日采集的Active rate（活跃会话）价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "ce12ab8cd8ab67406f39b674e919356ba48057e9a91d56357b189b61da7001da",
+        "from": "2026-09-10",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-09-10",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "9月10日GA",
+            "versionIds": [
+              "b4d68157e937d32fa86f231c740dae0a7f0028e6e0cadcc6c037a338ad8f77fa"
+            ],
+            "alternativeEvidenceIds": [
+              "fb1ccfa4fd6d3eae6dbc765f92d8825def331d382bf5a1ad35a0521f042215e3",
+              "78becb609a50fdf9f5e573a81efe906d4c035645bce8a384e808593106d96dc7",
+              "d3e90b09804631c900ce2a6c9c2dd14a0fb11130e4dd309d68e6e572e1a0dd1b"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-09-10",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Sep 10\nFeature · Model: gpt-live-1 · API: v1/live/sessions\n[GPT-Live-1](https://developers.openai.com/api/docs/models/gpt-live-1) is now generally available in the API. Build full-duplex voice conversations that can continue while a backend model or agent handles reasoning and tools.\nUse Responses delegation with an OpenAI model, or client delegation to connect your own backend. Voice sessions cost $0.05 per minute, billed per second; backend model and tool usage is charged separately.\nStart with [GPT-Live](https://developers.openai.com/api/docs/guides/live), [prompting](https://developers.openai.com/api/docs/guides/live-prompting), and [migration guidance](https://developers.openai.com/api/docs/guides/live-migration). See [pricing](https://developers.openai.com/api/docs/pricing) for details.",
+            "answerPoint": "9月10日GA，支持全双工语音，后端模型/工具另计费。"
+          },
+          {
+            "label": "10月16日声音更新",
+            "versionIds": [
+              "7d776977f544e434380b254baf97ac9813bff79d482c80193baf0166755efd71"
+            ],
+            "alternativeEvidenceIds": [
+              "9c9ba2c7404a36ab76e9a8701829e7ce994db09d8952622e5ac8a69277b3c7d9",
+              "a5b869d5774d2db88bc866886409823bb697ab2e019e8f1ef63e34fb9dda7d3a",
+              "68e34030c7dbe64f7578c853d1d9f98ad6dfdfa4d48ccd051644b2f00700ce5f"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-10-16",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Oct 16\nFeature · Model: gpt-live-1 · API: v1/audio/voices · API: v1/live/sessions\nReleased [prompt-to-voice](https://developers.openai.com/api/docs/guides/custom-voices#create-a-voice-from-a-description) for all API customers. Create a custom voice from a text description through the API or voice Playground, then reuse it in GPT-Live sessions. Creating a prompt-generated voice is free; speech generation uses regular GPT-Live session billing.\nAdded nine [natural voices for GPT-Live](https://developers.openai.com/api/docs/guides/live-conversations#voice-options): Nuri, Juni, and Flitz (German); Brise and Sillage (French); Nira (Hindi); Harema and Shida (Japanese); and Noeul (Korean).",
+            "answerPoint": "10月16日开放prompt-to-voice，创建声音免费、语音生成仍按会话收费。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "4913bafe1deb4cea0146657ec6f7c3319fa6f69ecead3137d39665f488fd53eb"
+            ],
+            "alternativeEvidenceIds": [
+              "1ddff8212ca759bf3ff1e97fff4d6a55b434c2fa2c7cc952c4b9a5117c478c29",
+              "cbd899c60d3acc46d69d513267071fa054d44ac0a115fecafc0b9796057a1e08"
+            ],
+            "sourceId": "P01",
+            "url": "https://developers.openai.com/api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:03.000Z",
+            "supportQuote": "Multimodal models · Batch\n| Model | Active rate | Standby rate |\n| gpt-live-1 | $0.05 / minute | $0.02 / minute |",
+            "answerPoint": "11月21日报价为0.05 USD/每分钟，计价项Active rate，条件Multimodal models；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "9月10日GA，支持全双工语音，后端模型/工具另计费。",
+          "10月16日开放prompt-to-voice，创建声音免费、语音生成仍按会话收费。",
+          "11月21日报价为0.05 USD/每分钟，计价项Active rate，条件Multimodal models；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://developers.openai.com/api/docs/changelog",
+          "https://developers.openai.com/api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-09-10"
+          },
+          {
+            "basis": "published",
+            "date": "2026-10-16"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q03",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gpt-6-astra的9月3日调用要求和9月29日Ultrafast地域条件有什么区别？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "b857fd03fa091a30e80f84b392090280b089a16670ea8f539c57b9ea01fccb04",
+        "from": "2026-09-03",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-09-03",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "9月3日发布",
+            "versionIds": [
+              "e9aba096e8d4266fff36444af36c7de5db35e2b78aa478f22d9441cb32f0b96b"
+            ],
+            "alternativeEvidenceIds": [
+              "6862f611cd6c8c37b42007204eed96c9d3d2f62e6e64b0ebe31760d395072bb2",
+              "523f2672bb2b76db6106bf5ea5e41327c30b6218114bdfc0bec5e2dcc03198fd",
+              "bc35e387cc37bb87584e98290832495210d69c3cedbe3405ee0ff0cce3c40042"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-09-03",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Sep 3\nFeature · Model: gpt-6-astra · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), our most capable model, built for the hardest end-to-end work.\nUse GPT-6 Astra for reasoning, coding, computer use, research, and document creation. It combines these capabilities to carry complex tasks from an initial request to a finished result, using the context and tools you provide.\nKey changes to consider when migrating:\n- GPT-6 Astra does not support the `none` reasoning effort level.\n- GPT-6 Astra does not support custom `temperature` or `top_p` values or log probabilities (`logprobs`).\n- Tool calling requires the Responses API. If you use tools with Chat Completions, follow the [Responses migration guide](https://developers.openai.com/api/docs/guides/migrate-to-responses).\n- [Misalignment monitoring](https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring) asynchronously checks for potential issues during agent work in supported Responses API requests. Checks can trigger safety alerts or stop a conversation for review.\nStart with [Using GPT-6 Astra](https://developers.openai.com",
+            "answerPoint": "9月3日发布；工具调用要求Responses API，不支持none推理档及自定义temperature/top_p。"
+          },
+          {
+            "label": "9月29日Ultrafast",
+            "versionIds": [
+              "a69fc1830ed56a587d35c45b95cc1c2cd248619acdb4be46060022e709112728"
+            ],
+            "alternativeEvidenceIds": [
+              "da95733afe765e1a2cb6f4a9dc9d236ceb760185bcb409ec4ce94bd04db74dee",
+              "e1179cfc36f8c22002b9479bf9ca3e8c0f1197834e77ac3e08334fa11b980ca2",
+              "c67815ad65fe0d2ec0aea0b0c7c5dbe4dbee021df29160f53b8154e9e89bb2c3"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-09-29",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Sep 29\nFeature · Model: gpt-6-astra · API: v1/responses\nAdded [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for GPT-6 Astra in the Responses API. Use `gpt-6-astra` with `service_tier: \"ultrafast\"` to reduce the time between generated output tokens. It is available to API customers, subject to rate limits, with global processing and US data residency. EU and other regional inference residency aren't supported. See [Ultrafast pricing](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast).",
+            "answerPoint": "9月29日Ultrafast支持全球处理及美国驻留，不支持欧盟及其他区域推理驻留。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "703a63ac766d30627b0151dec76f7ee21731c5e913d960af0edef52e55968e5e"
+            ],
+            "alternativeEvidenceIds": [
+              "110ae2c4d7e4f9188ff4ad668b8107ac128e8c8b53c8ca57cce80993eaae77df",
+              "1b1dff0005a73a4c00cc4365780562ac0e38a3f84f5b50006332d4c2d5a72855"
+            ],
+            "sourceId": "P01",
+            "url": "https://developers.openai.com/api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:03.000Z",
+            "supportQuote": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6-astra | $10.00 | $50.00 | $1.00 | $12.50 | $25.00 | $20.00 | $75.00 | $2.00 | $25.00 | $50.00 |",
+            "answerPoint": "11月21日报价为10 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "9月3日发布；工具调用要求Responses API，不支持none推理档及自定义temperature/top_p。",
+          "9月29日Ultrafast支持全球处理及美国驻留，不支持欧盟及其他区域推理驻留。",
+          "11月21日报价为10 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://developers.openai.com/api/docs/changelog",
+          "https://developers.openai.com/api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-09-03"
+          },
+          {
+            "basis": "published",
+            "date": "2026-09-29"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q04",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gpt-6-sol的9月22日发布能力与9月25日修复各是什么？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "0f09ca592beeb8bb3e007b7a7905a55febce7fde698ce1ea3ebfcdee5f7063bd",
+        "from": "2026-09-22",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-09-22",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "9月22日发布",
+            "versionIds": [
+              "b7e6edf369df171d63c72030b5659315a6afbe79a4a05dc8bb43c67cd6dccec3"
+            ],
+            "alternativeEvidenceIds": [
+              "8be8a515e0ae3257a0d3da8e59e26f186f2664addf746acff5d4363dd11cb53f",
+              "c1deef2b499b2b3f6d2d4506347ca9d03c6c32867ea55bc84fdfe6ed74e53ba2",
+              "304190fd94d0f5f0d56e726c0dbdce084a1cfcbc205ab16dbdff04ba2d592c9e"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-09-22",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Sep 22\nFeature · Model: gpt-6-sol · Model: gpt-6-luna · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) (`gpt-6-sol`) and [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) (`gpt-6-luna`).\nThese reasoning models accept text and image inputs and generate text through the Responses and Chat Completions APIs.\nStandard pricing per 1M tokens for prompts with up to 272K input tokens:\n- GPT-6 Sol: $2 input, $0.20 cached input, and $10 output.\n- GPT-6 Luna: $0.10 input, $0.01 cached input, and $0.50 output.\nCompare capabilities in the [model catalog](https://developers.openai.com/api/docs/models), and see [pricing](https://developers.openai.com/api/docs/pricing) for cache writes, longer prompts, and other processing tiers.",
+            "answerPoint": "9月22日发布GPT-6 Sol与Luna，Sol标准短上下文输入2美元、输出10美元/百万token。"
+          },
+          {
+            "label": "9月25日修复",
+            "versionIds": [
+              "f7d802ac7281625f98a6c916e4bbcb9c40612afd49599ef877d22458a7eb4186"
+            ],
+            "alternativeEvidenceIds": [
+              "71f414f05138fec4381c36a47c1bdd012d38cb376f071cd92c94f7f59f663bee",
+              "291683ded5f791dcc3ece16147abf2ea790345810e9823e7feaec11522bdbeee",
+              "9de334e2b1fa30478158512a85065b70ccff1714dd5008817ec4d84a119462cd"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-09-25",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Sep 25\nFix · Model: gpt-6-sol · Model: gpt-6-luna\nFixed a bug in image encoding that degraded image understanding in [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) and [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna). This update improves results on visual tasks in the API and Codex, including computer use.\nIf your use cases involve image inputs, we recommend rerunning your evaluations and retrying workflows affected by the issue.",
+            "answerPoint": "9月25日修复图像编码退化，建议重新评测视觉工作流。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "abf1b503aaa71c3736d36bfd28a9963b20993b14e8f7bbd8236ddb7509dd81f5"
+            ],
+            "alternativeEvidenceIds": [
+              "99bb4ec8381bcc47bdc0de24da20717d987bdc1cd05ac4bdd42a27f7da576310",
+              "b981f210bf6ffefd596d327a025412daf6e710f8474b2adfea39e5b60cb4f824"
+            ],
+            "sourceId": "P01",
+            "url": "https://developers.openai.com/api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:03.000Z",
+            "supportQuote": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6-sol | $2.00 | $10.00 | $0.20 | $2.50 | $5.00 | $4.00 | $15.00 | $0.40 | $5.00 | $10.00 |",
+            "answerPoint": "11月21日报价为2 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "9月22日发布GPT-6 Sol与Luna，Sol标准短上下文输入2美元、输出10美元/百万token。",
+          "9月25日修复图像编码退化，建议重新评测视觉工作流。",
+          "11月21日报价为2 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://developers.openai.com/api/docs/changelog",
+          "https://developers.openai.com/api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-09-22"
+          },
+          {
+            "basis": "published",
+            "date": "2026-09-25"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q05",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gpt-6.1-sol的9月29日多智能体能力和10月8日Ultrafast条件分别是什么？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "82b7ba58748ce31a2cc60918d58600b8fcd1a3ff021d84dd53f372a59a10a55d",
+        "from": "2026-09-29",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-09-29",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "9月29日发布",
+            "versionIds": [
+              "9083e4420352250ae057202de628c0e55d8ca492bf4fdccad4fd136b07d79998"
+            ],
+            "alternativeEvidenceIds": [
+              "3ef2f01512f56b2a51d6ed812126a49de805b4a39ebc477102d9293d5b266f45",
+              "e760f1656130449c78de62dfe4ccd7cb8e387e8aca83764096398b28e715f660",
+              "5311d0e441255a8e74c2e0753abafa7ed8aaa0accbad1170deb846d90f008509"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-09-29",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Sep 29\nFeature · Model: gpt-6.1-sol · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) (`gpt-6.1-sol`) for complex coding and professional work at a lower cost than GPT-6 Astra.\nStandard pricing per 1M tokens for prompts with up to 272K input tokens is $2 input, $0.10 cached input, $2.50 cache write, and $10 output.\nGPT-6.1 Sol also supports [Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) in beta. Let the model delegate work to subagents in a Responses API request.\nUse the Responses API for tool calling. See [GPT-6 model guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-61-sol) for reasoning settings and [pricing](https://developers.openai.com/api/docs/pricing) for available processing tiers.",
+            "answerPoint": "9月29日发布，支持Multi-agent beta，工具调用使用Responses API。"
+          },
+          {
+            "label": "10月8日Ultrafast",
+            "versionIds": [
+              "96281a5dec118bcaeca9405ac770c4b1e29f4e963968a2f437faf772714b735a"
+            ],
+            "alternativeEvidenceIds": [
+              "a9ccacac1aa77089b424ef851ec352c147c7e68d0eeab0368bc59e6658179b18",
+              "3f3120841644790a211404bc0d50bedeefa0ea344c41c6e8eba97184590a08fc",
+              "c6b7eec868ec52007a91e32eea10ca3c13419a3623cf3466a605d4daa5af65b4"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-10-08",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Oct 8\nFeature · Model: gpt-6.1-sol · API: v1/responses\nAdded [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) in the Responses API. Use `gpt-6.1-sol` with `service_tier: \"ultrafast\"` to reduce the time between generated output tokens. It is available to all API users, subject to rate limits, with global processing and US and EU data residency. See [Ultrafast pricing](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast).",
+            "answerPoint": "10月8日新增Ultrafast，支持全球处理及美国、欧盟驻留。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "3f20c73be1af04c336da925f4a7a9066096499ed0570bfe376c2fc3d5c3c5b51"
+            ],
+            "alternativeEvidenceIds": [
+              "9ba485d4318570f7422f26e444b3c216967837d3c807d957c2e5181c47ae7b40",
+              "37b4a28f372d9886b50c49e0071636b416ad36e5091386975fa4b9748f19734c"
+            ],
+            "sourceId": "P01",
+            "url": "https://developers.openai.com/api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:03.000Z",
+            "supportQuote": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |",
+            "answerPoint": "11月21日报价为2 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "9月29日发布，支持Multi-agent beta，工具调用使用Responses API。",
+          "10月8日新增Ultrafast，支持全球处理及美国、欧盟驻留。",
+          "11月21日报价为2 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://developers.openai.com/api/docs/changelog",
+          "https://developers.openai.com/api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-09-29"
+          },
+          {
+            "basis": "published",
+            "date": "2026-10-08"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q06",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gpt-6.1-terra的10月26日定位和11月17日后台完成窗口如何关联？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "764420c54915d3538b50efb62cdc40a540c4564fc0c857427b75464eca9bd06f",
+        "from": "2026-10-26",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-10-26",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "10月26日发布",
+            "versionIds": [
+              "ec4f3b3654dbef23c84e53c4c00bae3f0c7df9ed0f34b6a5e7adefb6191c6dc2"
+            ],
+            "alternativeEvidenceIds": [
+              "ea4a6fd44c8754a8ae8ff535e98e5a17de1f1be6871567e5a149b0f09ec3c296",
+              "bb6be9c6656a3ecec9cd88d7644732085db4a3e289784cf9a8d944e0b145c7cf",
+              "67a29a4f4cfd227ba78a7c316244068814f86f49960902068988647462db39eb"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-10-26",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Oct 26\nFeature · Model: gpt-6.1-terra · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra), a fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.\nSee the [GPT-6 guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-61-terra) for prompting and migration guidance.",
+            "answerPoint": "10月26日发布，强调视觉推理、计算机操作和自然写作。"
+          },
+          {
+            "label": "11月17日后台窗口",
+            "versionIds": [
+              "887f922a6320535eca395769f91aba031d6b4bef38a3e80819fa58c2a3a90188"
+            ],
+            "alternativeEvidenceIds": [
+              "c73c780ceadbcc318367d2572c0516ff2a284dd7077a5dab58091938dd0dd6a5",
+              "5d763e92ade47e7be19361b45e53515115f4ff2fd0649e4b2ec729150641404e",
+              "53e71a6f160bdda5dd8eafbdf03df62095e0740be8d923751c4b7037a1c4d4dc"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-11-17",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Nov 17\nFeature · Model: gpt-6.2-astra · Model: gpt-6.2-sol · Model: gpt-6.1-terra · Model: gpt-6-luna · API: v1/responses\nChoose a two-hour or eight-hour [background completion window](https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows) in the Responses API public beta. Model token rates are 30% lower than Standard for the two-hour window and 40% lower for the eight-hour window.\nNew models will not support [Flex processing](https://developers.openai.com/api/docs/guides/flex-processing). Flex remains available on supported models while the beta winds down.",
+            "answerPoint": "11月17日可选2小时或8小时后台完成窗口，相对Standard分别低30%和40%。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "ea608cf6deda28a4c02bbcf81af6d4fde122bb8c7fb4779e434c1516e4519a9c"
+            ],
+            "alternativeEvidenceIds": [
+              "c258956b1cc9ace8b0cebb3dffb633a88d1f1f3ac3a490ed211f7e98f40c87ee",
+              "7f77789661e7e68fb8c2f8152b1c33810e6e91fdf33d5cd90704c6aa1d446f34"
+            ],
+            "sourceId": "P01",
+            "url": "https://developers.openai.com/api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:03.000Z",
+            "supportQuote": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.1-terra | $1.00 | $5.00 | $0.05 | $1.25 | $2.50 | $2.00 | $7.50 | $0.10 | $2.50 | $5.00 |",
+            "answerPoint": "11月21日报价为1 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "10月26日发布，强调视觉推理、计算机操作和自然写作。",
+          "11月17日可选2小时或8小时后台完成窗口，相对Standard分别低30%和40%。",
+          "11月21日报价为1 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://developers.openai.com/api/docs/changelog",
+          "https://developers.openai.com/api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-10-26"
+          },
+          {
+            "basis": "published",
+            "date": "2026-11-17"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q07",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gpt-6.2-astra的11月17日公布的后台完成窗口有哪些折扣条件？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "551e742434ed07d37ce63d1238acc4a31895e7bac5965d2ecdb789b53dc4c66f",
+        "from": "2026-11-17",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-11-17",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "11月17日后台窗口",
+            "versionIds": [
+              "887f922a6320535eca395769f91aba031d6b4bef38a3e80819fa58c2a3a90188"
+            ],
+            "alternativeEvidenceIds": [
+              "c73c780ceadbcc318367d2572c0516ff2a284dd7077a5dab58091938dd0dd6a5",
+              "5d763e92ade47e7be19361b45e53515115f4ff2fd0649e4b2ec729150641404e",
+              "53e71a6f160bdda5dd8eafbdf03df62095e0740be8d923751c4b7037a1c4d4dc"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-11-17",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Nov 17\nFeature · Model: gpt-6.2-astra · Model: gpt-6.2-sol · Model: gpt-6.1-terra · Model: gpt-6-luna · API: v1/responses\nChoose a two-hour or eight-hour [background completion window](https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows) in the Responses API public beta. Model token rates are 30% lower than Standard for the two-hour window and 40% lower for the eight-hour window.\nNew models will not support [Flex processing](https://developers.openai.com/api/docs/guides/flex-processing). Flex remains available on supported models while the beta winds down.",
+            "answerPoint": "2小时、8小时后台完成窗口分别比Standard token费率低30%、40%；不要说所有调用都降价。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "fe91daa6313caed82a83eca5449e5a3229117d661af5629f6bd9743665e625b5"
+            ],
+            "alternativeEvidenceIds": [
+              "f8a6392b049d561d6817aa8a25d458a5a808c1b90f33b96eef0824fc4349f9ca",
+              "de64127a5181762ac1127c5896b972615ac77ae8187afba2050d1f034dd3cd07"
+            ],
+            "sourceId": "P01",
+            "url": "https://developers.openai.com/api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:03.000Z",
+            "supportQuote": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.2-astra | $8.00 | $40.00 | $0.40 | $10.00 | $20.00 | $16.00 | $60.00 | $0.80 | $20.00 | $40.00 |",
+            "answerPoint": "11月21日报价为8 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "2小时、8小时后台完成窗口分别比Standard token费率低30%、40%；不要说所有调用都降价。",
+          "11月21日报价为8 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://developers.openai.com/api/docs/changelog",
+          "https://developers.openai.com/api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-11-17"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q08",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gpt-6.2-sol的11月17日后台完成与Flex处理分别如何安排？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "6f97ac56ee928926822d85344f7e2658b05b75243c56a969d93c35432c97c2f1",
+        "from": "2026-11-17",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-11-17",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "11月17日后台窗口",
+            "versionIds": [
+              "887f922a6320535eca395769f91aba031d6b4bef38a3e80819fa58c2a3a90188"
+            ],
+            "alternativeEvidenceIds": [
+              "c73c780ceadbcc318367d2572c0516ff2a284dd7077a5dab58091938dd0dd6a5",
+              "5d763e92ade47e7be19361b45e53515115f4ff2fd0649e4b2ec729150641404e",
+              "53e71a6f160bdda5dd8eafbdf03df62095e0740be8d923751c4b7037a1c4d4dc"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-11-17",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Nov 17\nFeature · Model: gpt-6.2-astra · Model: gpt-6.2-sol · Model: gpt-6.1-terra · Model: gpt-6-luna · API: v1/responses\nChoose a two-hour or eight-hour [background completion window](https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows) in the Responses API public beta. Model token rates are 30% lower than Standard for the two-hour window and 40% lower for the eight-hour window.\nNew models will not support [Flex processing](https://developers.openai.com/api/docs/guides/flex-processing). Flex remains available on supported models while the beta winds down.",
+            "answerPoint": "后台窗口为2小时或8小时，折扣相对Standard为30%或40%，新模型不支持Flex。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "604a6991c818789872114c186e73a3ef048da1f3ef6ae9cc856e5fe6c4e7773d"
+            ],
+            "alternativeEvidenceIds": [
+              "aa0a99ddd5c77649ebd9a64478e9e549435a8e762f31c9a4143da70223a24615",
+              "a60677ae6180c94fb8eb8b03465dffdfe1884d977c960a2edb248c6aea1d9f30"
+            ],
+            "sourceId": "P01",
+            "url": "https://developers.openai.com/api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:03.000Z",
+            "supportQuote": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6.2-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |",
+            "answerPoint": "11月21日报价为2 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "后台窗口为2小时或8小时，折扣相对Standard为30%或40%，新模型不支持Flex。",
+          "11月21日报价为2 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://developers.openai.com/api/docs/changelog",
+          "https://developers.openai.com/api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-11-17"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q09",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gemini-3.8-flash的10月8日与11月2日两个迁移公告涉及的旧模型、生效安排分别是什么？再核对11月21日采集的标准档、输入、2026年12月31日及以前条件价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "491140264c75a3b8b78ae474e4e4cd2979ea8093e4c63cf73fb53819f57896a3",
+        "from": "2026-10-08",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-10-08",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "10月8日3.7迁移",
+            "versionIds": [
+              "698ddbb38527c1ca32a4f008452e344d6dfbaef1f8c8f2a57ffda0a2fecfb768"
+            ],
+            "alternativeEvidenceIds": [
+              "dbe3a6e43a1930b1c0f83400d6b5d3f9b6a8e7739870c223f6311e2dbf6278fc",
+              "37ae88de7a68e347515c942e6d92c96033c3fe4b0ceb46ce54418d15ca8007df",
+              "b544a7aaa72dc18dd8412806aa8bbef624874c6381118cdcb8eafbbf0576eccb"
+            ],
+            "sourceId": "N08",
+            "url": "https://ai.google.dev/gemini-api/docs/changelog",
+            "publishedAt": "2026-10-08",
+            "observedAt": "2026-11-21T15:39:53.000Z",
+            "supportQuote": "October 8, 2026\n* **Gemini 3.7 Flash deprecation**: [`gemini-3.7-flash`](/docs/whats-new-gemini-3.7) is deprecated and has been replaced by [`gemini-3.8-flash`](/docs/whats-new-gemini-3.8). It is no longer available to select in Google AI Studio, and API requests to `gemini-3.7-flash` are automatically routed to `gemini-3.8-flash`. Update your model string to `gemini-3.8-flash` and review the [Gemini 3.8 Flash guide](/docs/whats-new-gemini-3.8).",
+            "answerPoint": "10月8日3.7 Flash废弃，API自动路由到3.8 Flash。"
+          },
+          {
+            "label": "11月2日2.5 Pro公告",
+            "versionIds": [
+              "ba185dee9fb655dcb16611c324d6b3ca3e68b098329d36776565a755d8beea1e"
+            ],
+            "alternativeEvidenceIds": [
+              "4d35902c73e894f5315ac2b5136000996fbdf332485390a120f562ec3fcc6cf9",
+              "629749bbc2d510246bbd07632f555aebbba3dbd32c46401112804d4055645c97",
+              "d45112dc8bbb6695daa5a1cec24f6c443d0e488507beac19a72b1c6edcdd5f00"
+            ],
+            "sourceId": "N08",
+            "url": "https://ai.google.dev/gemini-api/docs/changelog",
+            "publishedAt": "2026-11-02",
+            "observedAt": "2026-11-21T15:39:53.000Z",
+            "supportQuote": "November 2, 2026\n* **Gemini 2.5 Pro deprecation**: [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro) is [deprecated](/docs/deprecations#gemini-2.5-pro-models) and is no longer available to select in Google AI Studio. Effective December 1, 2026, all API requests to `gemini-2.5-pro` will automatically route to [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash) and be billed at [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash). Before December 1, 2026, update your model string to `gemini-3.8-flash` and review the [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash). Breaking API changes include function calling and `thought_signature` validation, `thinking_level` replacing `thinking_budget`, and removed sampling parameters and prefilled model turns.",
+            "answerPoint": "2.5 Pro的自动路由安排在12月1日生效；截至11月21日尚未生效。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "877cdfa213ad63c2b73a6d2b995ce8c53b67bc4497eb488a28d7111606ab75dd"
+            ],
+            "alternativeEvidenceIds": [
+              "2618115252baa0ecb0443cff8e065cae313c09cbc122af3e9e5421b5aff55abd",
+              "9b43346882884092130a6dd99e98f39149a8d0ee16338f40f86eacc15aa98e33"
+            ],
+            "sourceId": "P05",
+            "url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:16.000Z",
+            "supportQuote": "Gemini 3.8 Flash\nStandard\nInput price：$0.75 through December 31, 2026. $1.50 starting January 1, 2027.",
+            "answerPoint": "11月21日报价为0.75 USD/每百万 token，计价项输入，条件through December 31, 2026；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "10月8日3.7 Flash废弃，API自动路由到3.8 Flash。",
+          "2.5 Pro的自动路由安排在12月1日生效；截至11月21日尚未生效。",
+          "11月21日报价为0.75 USD/每百万 token，计价项输入，条件through December 31, 2026；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-10-08"
+          },
+          {
+            "basis": "published",
+            "date": "2026-11-02"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q10",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gemini-3.8-flash-tts的9月22日TTS定位与11月4日声音重混是什么？再核对11月21日采集的标准档、文本输入、2026年12月31日及以前条件价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "9916d0d517e250aa07bfb8a9317badc9d1cc5bec3d42499a1f6db2bc56371041",
+        "from": "2026-09-22",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-09-22",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "9月22日TTS发布",
+            "versionIds": [
+              "c591b2df0d19d0f8885302998cc299deaceb1f78e9a96495bd3d4efe8a03af97"
+            ],
+            "alternativeEvidenceIds": [
+              "5f620f47c050e85fe99084711008611f3a76b3dd0a5d230bf7c98432fb86728e",
+              "cd28f9a88c69daba51f14238ca8e900bcce31ac58cb79256bb576c4fe2297f52",
+              "a2c90ad28c2530b29085211c56bc2fc568a57e7122e8a1012a126820b267ad6f"
+            ],
+            "sourceId": "N08",
+            "url": "https://ai.google.dev/gemini-api/docs/changelog",
+            "publishedAt": "2026-09-22",
+            "observedAt": "2026-11-21T15:39:53.000Z",
+            "supportQuote": "September 22, 2026\n* **[Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts) (`gemini-3.8-flash-tts`)**: Flagship creative TTS model engineered for studio-grade voice fidelity, nuanced acting, regional dialects, and long-form multi-turn stability.",
+            "answerPoint": "旗舰创意TTS，强调工作室级音质、表演、地区口音与长多轮稳定性。"
+          },
+          {
+            "label": "11月4日声音重混",
+            "versionIds": [
+              "3c86f6e1c8afb384dfdf66a218ea61530f522ba59860e7a099bb7542f6d4768b"
+            ],
+            "alternativeEvidenceIds": [
+              "8d1a6373288d250b36cdb5f94ecf49bb91f11d11877399db6c8a6a73a0707b11",
+              "bdfa7d0f947b8e0fce8f761489d08dea32837e2f8cbd0886a47378afeceed646",
+              "521df26b993dbea1e75e3ee3f8409037b126b31cdd2c478b476c147631547418"
+            ],
+            "sourceId": "N08",
+            "url": "https://ai.google.dev/gemini-api/docs/changelog",
+            "publishedAt": "2026-11-04",
+            "observedAt": "2026-11-21T15:39:53.000Z",
+            "supportQuote": "November 4, 2026\n* **Voice remixing for Gemini 3.8 TTS**: Released [Voice remixing](/docs/voice-remixing), which lets you modify an existing prebuilt or [designed](/docs/voice-design) voice using natural-language instructions to create a new, independent stored voice. Use `POST /v1beta/voices` with `gemini-3.8-flash-tts` (or remix interactively in [Google AI Studio](https://aistudio.google.com/generate-speech)) to generate a `voice_...` ID, then synthesize speech with [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts) or [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts). See the [Voice remixing guide](/docs/voice-remixing) to get started.",
+            "answerPoint": "Voice remixing通过自然语言修改声音生成独立voice ID，再用于TTS合成。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "514da181e3a750735357a784aafa4bb61a3ea25e646ceff532fefd4922909483"
+            ],
+            "alternativeEvidenceIds": [
+              "4f823b0ecd38fcb8853f2117cdc49bdd89d0990061f11d3c7d7aede8c8737453",
+              "dc0094dfdd5e334efbefd27e1ca939ae1f9847a741ff4f138ca9da7d206b1318"
+            ],
+            "sourceId": "P05",
+            "url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:16.000Z",
+            "supportQuote": "Gemini 3.8 Flash TTS\nStandard\nInput price：$0.50 (text) through December 31, 2026. $1.00 (text) starting January 1, 2027.",
+            "answerPoint": "11月21日报价为0.5 USD/每百万 token，计价项输入，条件text through December 31, 2026；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "旗舰创意TTS，强调工作室级音质、表演、地区口音与长多轮稳定性。",
+          "Voice remixing通过自然语言修改声音生成独立voice ID，再用于TTS合成。",
+          "11月21日报价为0.5 USD/每百万 token，计价项输入，条件text through December 31, 2026；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-09-22"
+          },
+          {
+            "basis": "published",
+            "date": "2026-11-04"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q11",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gemini-3.8-flash-lite-tts的9月22日定位与11月4日重混声音的复用范围分别是什么？再核对11月21日采集的标准档、文本输入、2026年12月31日及以前条件价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "3a3ffa2e46138c3a963b1495ab47c3feeeaaafe84c9efa8a0c59dd811a989ab7",
+        "from": "2026-09-22",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-09-22",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "9月22日Lite TTS",
+            "versionIds": [
+              "5322f9d10ebd715fc1d83fb1a99c57dc32b3666abbe79085b03303a05dc50e0c"
+            ],
+            "alternativeEvidenceIds": [
+              "902e2b52dd8e59255d8df36209c46a5339bf8785d5e6a3c82fb91cbba6d75c71",
+              "dad370ed86b8fe0e6830cd6a618040a2bed5e8c5df58df564650c2283e28cab8",
+              "decac8be131fe64d82536523ce686996155dfea7cb7dd0ce333699400ec59cca"
+            ],
+            "sourceId": "N08",
+            "url": "https://ai.google.dev/gemini-api/docs/changelog",
+            "publishedAt": "2026-09-22",
+            "observedAt": "2026-11-21T15:39:53.000Z",
+            "supportQuote": "September 22, 2026\n* **[Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts) (`gemini-3.8-flash-lite-tts`)**: Fast, cost-efficient TTS model built to replace `gemini-3.1-flash-tts-preview` for high-throughput production and real-time voice agent cascades.",
+            "answerPoint": "轻量TTS面向高吞吐生产和实时语音链，替换3.1 flash tts preview。"
+          },
+          {
+            "label": "11月4日声音复用",
+            "versionIds": [
+              "3c86f6e1c8afb384dfdf66a218ea61530f522ba59860e7a099bb7542f6d4768b"
+            ],
+            "alternativeEvidenceIds": [
+              "8d1a6373288d250b36cdb5f94ecf49bb91f11d11877399db6c8a6a73a0707b11",
+              "bdfa7d0f947b8e0fce8f761489d08dea32837e2f8cbd0886a47378afeceed646",
+              "521df26b993dbea1e75e3ee3f8409037b126b31cdd2c478b476c147631547418"
+            ],
+            "sourceId": "N08",
+            "url": "https://ai.google.dev/gemini-api/docs/changelog",
+            "publishedAt": "2026-11-04",
+            "observedAt": "2026-11-21T15:39:53.000Z",
+            "supportQuote": "November 4, 2026\n* **Voice remixing for Gemini 3.8 TTS**: Released [Voice remixing](/docs/voice-remixing), which lets you modify an existing prebuilt or [designed](/docs/voice-design) voice using natural-language instructions to create a new, independent stored voice. Use `POST /v1beta/voices` with `gemini-3.8-flash-tts` (or remix interactively in [Google AI Studio](https://aistudio.google.com/generate-speech)) to generate a `voice_...` ID, then synthesize speech with [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts) or [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts). See the [Voice remixing guide](/docs/voice-remixing) to get started.",
+            "answerPoint": "重混使用Flash TTS生成voice ID，生成的声音也可用于Flash-Lite TTS。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "5485a12316cdf94925aeac04ab6fe0c3c3165d4c8eefe0884c9624c79df5bd43"
+            ],
+            "alternativeEvidenceIds": [
+              "00c0e31ff972227fb8213c61801e5699232d403696ce9d7a25fccb62d6166bd1",
+              "16030441e74ec571cf5e6c9267dc58a6b26eb10113da67abd967079f0b76f438"
+            ],
+            "sourceId": "P05",
+            "url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:16.000Z",
+            "supportQuote": "Gemini 3.8 Flash-Lite TTS\nStandard\nInput price：$0.50 (text) through December 31, 2026. $1.00 (text) starting January 1, 2027.",
+            "answerPoint": "11月21日报价为0.5 USD/每百万 token，计价项输入，条件text through December 31, 2026；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "轻量TTS面向高吞吐生产和实时语音链，替换3.1 flash tts preview。",
+          "重混使用Flash TTS生成voice ID，生成的声音也可用于Flash-Lite TTS。",
+          "11月21日报价为0.5 USD/每百万 token，计价项输入，条件text through December 31, 2026；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-09-22"
+          },
+          {
+            "basis": "published",
+            "date": "2026-11-04"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q12",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gemini-3.1-flash-image的10月6日弃用公告是否给出关闭日期、推荐迁移到哪里？再核对11月21日采集的标准档、文本/图像输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "036c2a413d65aa4917094f44772edd80519d16612dbd52af5b4efc3cb68adbaa",
+        "from": "2026-10-06",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-10-06",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "10月6日弃用",
+            "versionIds": [
+              "bab88fffb296ddeadd97b1dce9f60b7ccede6dd7e759b4c77db1e8426bcbe75b"
+            ],
+            "alternativeEvidenceIds": [
+              "d4142976a6d3bfbb71faedcea2e1ef820ed969eae582e82fcffe8ed2057c2560",
+              "11104d194fdd9a5cf1aee0ec745731142437c8088969efd98baaab9c5882cf22",
+              "bb4577d88aaea543163a4bf9731089e915e5f11ae864b786ae17c5adf627d3c0"
+            ],
+            "sourceId": "N08",
+            "url": "https://ai.google.dev/gemini-api/docs/changelog",
+            "publishedAt": "2026-10-06",
+            "observedAt": "2026-11-21T15:39:53.000Z",
+            "supportQuote": "October 6, 2026\n* **Deprecation announcement**: The `gemini-3.1-flash-image` model is deprecated (no shutdown date announced). Migrate to [`gemini-nano-banana-2.1`](/docs/models/gemini-nano-banana-2.1).",
+            "answerPoint": "已宣布弃用但没有宣布关闭日期，建议迁移到gemini-nano-banana-2.1。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "0e0d8e1d2ac8f5a68b3b37d5e7c2e3f997b0f56139b92b0b34ee5ad06e378d64"
+            ],
+            "alternativeEvidenceIds": [
+              "f7fbb71733d26d9e6e1188e6623727d8f7d41107f7e73e4bdde58f9b9624e90e",
+              "6fa6947703255ef45702b929cd1adb249809575a9cd580f7ab55e430380c69fc"
+            ],
+            "sourceId": "P05",
+            "url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:16.000Z",
+            "supportQuote": "Gemini 3.1 Flash Image (Nano Banana 2) 🍌\nStandard\nInput price：$0.50 (text/image)",
+            "answerPoint": "11月21日报价为0.5 USD/每百万 token，计价项输入，条件text/image；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "已宣布弃用但没有宣布关闭日期，建议迁移到gemini-nano-banana-2.1。",
+          "11月21日报价为0.5 USD/每百万 token，计价项输入，条件text/image；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-10-06"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q13",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gemini-nano-banana-2.1的10月6日GA相对Nano Banana 2改进了什么？再核对11月21日采集的标准档、文本/图像/视频输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "1b5fe2ddd049b1a6497fe55216b53b7ba470c5ad4aae6b82bbf8afbd5fff24f6",
+        "from": "2026-10-06",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-10-06",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "10月6日GA",
+            "versionIds": [
+              "5ec53fd3bcfdd7bce4101d6697d390653e2077284ccb3e81f7f47b9b98e1ef78"
+            ],
+            "alternativeEvidenceIds": [
+              "0104006042e69840f331bef24a5d1489f2cbb08917f86187f218a8aebf7b3f1f",
+              "8292588886035cb1187b40910bb2ed3790324efe6301ac5ec0ce2000527b169f",
+              "e834e0936b65dd6af73b04f089c30c6c891e3c0443e02f5a6b6641d9101ddf18"
+            ],
+            "sourceId": "N08",
+            "url": "https://ai.google.dev/gemini-api/docs/changelog",
+            "publishedAt": "2026-10-06",
+            "observedAt": "2026-11-21T15:39:53.000Z",
+            "supportQuote": "October 6, 2026\n* **Gemini Nano Banana 2.1 generally available (GA)**: Released [Gemini Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1) (`gemini-nano-banana-2.1`), the latest high-efficiency image generation and conversational editing model. An update to Nano Banana 2 ([`gemini-3.1-flash-image`](/docs/models/gemini-3.1-flash-image)), it maintains Flash-level speed and cost efficiency while delivering significant improvements in visual quality, prompt adherence, multi-turn character consistency, text rendering, and wide and panoramic aspect ratio generation (`1:4`, `4:1`, `1:8`, `8:1`) across `1K`, `2K`, and `4K` resolutions. See the [Image generation guide](/docs/image-generation) to get started.",
+            "answerPoint": "10月6日GA，提升画质、提示遵循、多轮角色一致性、文字及宽幅全景比例；不是自动获得旧模型所有计费条件。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "ec6754f42a400e09536a54f8a2e78e8e3f5017b65d91410290f16657fe1d502a"
+            ],
+            "alternativeEvidenceIds": [
+              "b4d742c4998114f143d0e8c2ce0433527e00e6dbb894518e3602cd1182317345",
+              "cbd0e400331483b99993b996900bb41c649a0a62125af1e65553a1955ce671df"
+            ],
+            "sourceId": "P05",
+            "url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:16.000Z",
+            "supportQuote": "Gemini Nano Banana 2.1 🍌\nStandard\nInput price：$1.50 (text/image/video)",
+            "answerPoint": "11月21日报价为1.5 USD/每百万 token，计价项输入，条件text/image/video；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "10月6日GA，提升画质、提示遵循、多轮角色一致性、文字及宽幅全景比例；不是自动获得旧模型所有计费条件。",
+          "11月21日报价为1.5 USD/每百万 token，计价项输入，条件text/image/video；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-10-06"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q14",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，gemini-omni-1.2-flash的11月5日公布的视频能力和旧版本路由生效日分别是什么？再核对11月21日采集的标准档、文本/图像/视频输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "141dfedbc47a6a4525a8731943b499a8780c0f6b46ab11899a89aa9b33038e8d",
+        "from": "2026-11-05",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-11-05",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "11月5日GA",
+            "versionIds": [
+              "f4e028372804cd25695b37f0232b9a10b6411690de9e44dd7c7ae286c132f5ec"
+            ],
+            "alternativeEvidenceIds": [
+              "725410f31ced6a11d62c9db22d1c2cdb3337e4ab3190d1e118b738b3a39a831f",
+              "ec5de39f8e4718231dbeb492a976b2a70307b6e265c644b985b0fda80fd4b34c",
+              "7e3bbda54eb63ea7cd33f0d15045a5b9d9fa8fb4ba6af73978b298a3b15239f5"
+            ],
+            "sourceId": "N08",
+            "url": "https://ai.google.dev/gemini-api/docs/changelog",
+            "publishedAt": "2026-11-05",
+            "observedAt": "2026-11-21T15:39:53.000Z",
+            "supportQuote": "November 5, 2026\n* **Gemini Omni 1.2 Flash generally available (GA)**: Released [Gemini Omni 1.2 Flash](/docs/models/gemini-omni-flash) (`gemini-omni-1.2-flash`), featuring up to 15-second video generation and conversational editing (3 to 10 seconds for first and last frame interpolation, and 3 to 10 seconds per-turn video extension up to 30 seconds total length), improved character and subject consistency across up to 6 reference images, 30% lower video output [pricing](/docs/pricing#gemini-omni-1.2-flash) ($12.00 per 1M tokens), and doubled paid-tier [rate limits](/docs/rate-limits#gemini-omni-flash-rate-limits). See the [Gemini Omni Flash guide](/docs/omni) to get started.",
+            "answerPoint": "视频生成最多15秒，扩展后总时长最多30秒，最多6张参考图，付费速率限制翻倍。"
+          },
+          {
+            "label": "11月5日路由安排",
+            "versionIds": [
+              "61b77003ab99b51e558c5b2af4cb4a29e24982782fc407e79bbf05ead9aed43d"
+            ],
+            "alternativeEvidenceIds": [
+              "366b8b06b5add7aa249489aba00757ae80726a07de9ec8cc44a05c7db923d2eb",
+              "238d3e959805c2680895838a2e98d978e6d838be6c71f71fd16f2430fb38f564",
+              "5c043761de08f90cf24f767139bc5fec6f931267a816152ca134b7d06d7369d5"
+            ],
+            "sourceId": "N08",
+            "url": "https://ai.google.dev/gemini-api/docs/changelog",
+            "publishedAt": "2026-11-05",
+            "observedAt": "2026-11-21T15:39:53.000Z",
+            "supportQuote": "November 5, 2026\n* **Gemini Omni 1.1 Flash automatic routing notice**: Effective **December 3, 2026**, API requests to `gemini-omni-1.1-flash` will automatically route to `gemini-omni-1.2-flash` at [Gemini Omni 1.2 Flash rates](/docs/pricing#gemini-omni-1.2-flash).",
+            "answerPoint": "旧1.1 Flash自动路由到1.2 Flash在12月3日生效，11月21日仍为未来安排。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "1324eac5204426cec3ad67d723820ddde32aad595b30dceb12db0a3b24b0d69f"
+            ],
+            "alternativeEvidenceIds": [
+              "9b9aa5042048491d515d655a335e28dcc0d6d5911e80df3a822dd950a34c35da",
+              "6c656da9e885d24c44494af9115ca7027321737d39a59aa98482854bdf1d236a"
+            ],
+            "sourceId": "P05",
+            "url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:16.000Z",
+            "supportQuote": "Gemini Omni 1.2 Flash\nStandard\nInput price：$1.50 (text / image / video)",
+            "answerPoint": "11月21日报价为1.5 USD/每百万 token，计价项输入，条件text / image / video；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "视频生成最多15秒，扩展后总时长最多30秒，最多6张参考图，付费速率限制翻倍。",
+          "旧1.1 Flash自动路由到1.2 Flash在12月3日生效，11月21日仍为未来安排。",
+          "11月21日报价为1.5 USD/每百万 token，计价项输入，条件text / image / video；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-11-05"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q15",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，deepseek-flash的10月17日版本更新与11月13日应用API开放分别说明什么？再核对11月21日采集的标准档、低谷时段、输入缓存未命中价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "516c0a4258dca3afc6778f8e74af53f115b378566bffe0245f05c8184b552528",
+        "from": "2026-10-17",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-10-17",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "10月17日模型更新",
+            "versionIds": [
+              "5b1d6b2f85cc4705e34d58ee086597271a1c682e2a4ec9e373df466a61ce98f9"
+            ],
+            "alternativeEvidenceIds": [
+              "edc830d82483841dd0dbbeac6920cb6ed00d0403e71da7d04692accc6e051eac",
+              "5b2a47ab7021aed2238c075c468a079d7f5dc41407b7b8ce6eeeaf7f7f16d9d5",
+              "3956a05e7efb5a45c99b0e4c60a16782392d9ea6cb29a8c7168ef4b7fabedc32"
+            ],
+            "sourceId": "N10",
+            "url": "https://api-docs.deepseek.com/updates/",
+            "publishedAt": "2026-10-17",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "Date: 2026-10-17\nDeepSeek-V4.1-Flash-1017 Update\nDeepSeek V4.1 Flash has been upgraded to DeepSeek-V4.1-Flash-1017. The official web and APP models have also been updated to the new version. The API calling method and pricing remain unchanged — simply use deepseek-flash to access the latest model. Performance–cost Pareto improvement Compared with the previous DeepSeek V4.1, the new model delivers substantial improvements across benchmarks: HLE (w/o tools): 42.6 (44.0*)； Terminal-Bench 4.0: 42.3； DeepSWE v1.1: 77.0； ProgramBench: 29.1； NL2Repo-Bench: 68.2； Automation-Bench v1.0.6: 60.5； Agents' Last Exam: 35.4； Apex Bench v1.1: 72.1； Chartogr",
+            "answerPoint": "V4.1 Flash升级到1017版本，公告称API调用方式及价格不变。"
+          },
+          {
+            "label": "11月13日应用API",
+            "versionIds": [
+              "034523fa496ac97ad5c1ecdebaf1f26732979c62672443f794e9f77f6ca443e9"
+            ],
+            "alternativeEvidenceIds": [
+              "4840d39ae17b2ecbfc9df9bbecd85bd2d59e7a8a5d1559033c65b6a8a210924d",
+              "9bdd9dd04c757b7479c243b32c87fd93f0b703a85aa5c8c2ab0cd40cdc193ae4",
+              "aef76656c51847f3d2591b510b5cc506611161dd1fb00244a3f05110cbb0df84"
+            ],
+            "sourceId": "N10",
+            "url": "https://api-docs.deepseek.com/updates/",
+            "publishedAt": "2026-11-13",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "Date: 2026-11-13\nReleasing the full suite of application APIs\nIn the DeepSeek App (including the web version), web search, file input, URL reading, voice interaction and safety work together with model inference to form the conversation experience users know. Today we open these capabilities to developers: enable the corresponding parameters in the existing APIs to get conversation features such as web search, file input and URL reading, with the tool calls and context assembly handled by the service. The deepseek-flash model supports the following in the Messages, Responses and Chat Completions APIs: Web search: with thinking disabled and the deepseek_w",
+            "answerPoint": "11月13日开放应用能力，包括网页搜索、文件输入、URL读取；片段后部截断，不能补写未保存细节。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "ce68f02d25121ccc2c34cae0eb85e577826e527c959624d76257e3e67991c659"
+            ],
+            "alternativeEvidenceIds": [
+              "0272ae1b1be1aa45cff13449c0d2c32d4f9645a056a703607230afb06456d664",
+              "4f01140f7ce72bb4212e3856730181ff9679ed65d1c0a14856f4b00b7d49a26e"
+            ],
+            "sourceId": "P06",
+            "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:18.000Z",
+            "supportQuote": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | OFF-PEAK | $0.15 | $0.66",
+            "answerPoint": "11月21日报价为0.15 USD/每百万 token，计价项输入（缓存未命中），条件低谷时段；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "V4.1 Flash升级到1017版本，公告称API调用方式及价格不变。",
+          "11月13日开放应用能力，包括网页搜索、文件输入、URL读取；片段后部截断，不能补写未保存细节。",
+          "11月21日报价为0.15 USD/每百万 token，计价项输入（缓存未命中），条件低谷时段；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://api-docs.deepseek.com/quick_start/pricing/",
+          "https://api-docs.deepseek.com/updates/"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-10-17"
+          },
+          {
+            "basis": "published",
+            "date": "2026-11-13"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q16",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，deepseek-v4-pro的4月24日和8月13日公告对接口、模型名及GA分别如何说明？再核对11月21日采集的标准档、低谷时段、输入缓存未命中价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "be864a2f948545d9e5e75bb72edc402d1277d02f1c85a67124414c3f80f5011f",
+        "from": "2026-04-24",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-04-24",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "4月24日V4支持",
+            "versionIds": [
+              "a0a7313c53b2bd890a98a3b2a06c4004c196f5780852419e3de4b873adc02dad"
+            ],
+            "alternativeEvidenceIds": [
+              "307e9963479044b343f28b34793f971af9075900c6b1bba311eb9cff0c15bc7e",
+              "8003e99b0fd30eebbc4772d68b16883fd665bf4014bd9ae98722ffb2ba637584",
+              "7a7dacab8ef1de4114d20f4e185510cfe84292eadeac0ce5f79feefff9e2cbd4"
+            ],
+            "sourceId": "N10",
+            "url": "https://api-docs.deepseek.com/updates/",
+            "publishedAt": "2026-04-24",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "Date: 2026-04-24\nDeepSeek-V4\nThe DeepSeek API now supports V4-Pro and V4-Flash, available via both the OpenAI ChatCompletions interface and the Anthropic interface. To access the new models, the base_url remains unchanged, and the model parameter should be set to deepseek-v4-pro or deepseek-v4-flash. The two legacy API model names, deepseek-chat and deepseek-reasoner, will be discontinued in three months (2026-07-24). During the current period, these two model names point to the non-thinking mode and thinking mode of deepseek-v4-flash, respectively. For more details, please refer to this documentation.",
+            "answerPoint": "4月24日API支持V4-Pro和V4-Flash，通过ChatCompletions及Anthropic接口，V4-Pro参数deepseek-v4-pro。"
+          },
+          {
+            "label": "8月13日GA",
+            "versionIds": [
+              "d8144bcb9dc2448036bff75ae4d2458cb123021a458663195c90a7775dad5f85"
+            ],
+            "alternativeEvidenceIds": [
+              "42e6b548735f5ec98568c127a6cd949ae2476f40478cd5d2aea1e4435c53ab3b",
+              "9c4ca2ce5f9cd2788a44921ce99a0bde78b707cf660a2885f4b9b7917c4374f7",
+              "2f9d3d7183bd1e694728de9af72740807ab595e9d3c587305ab75e5c9989c051"
+            ],
+            "sourceId": "N10",
+            "url": "https://api-docs.deepseek.com/updates/",
+            "publishedAt": "2026-08-13",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "Date: 2026-08-13\nDeepSeek-V4-Pro Update\nThe GA release of DeepSeek-V4-Pro has been rolled out on the APP, Web, and API. The API calling method remains unchanged — simply set the model name to deepseek-v4-pro to use the latest version. Significantly enhanced Agent capabilities The GA version of DeepSeek V4 Pro greatly enhances agent capabilities, with particularly significant performance improvements in production environments. HLE (wo / w tools): 42.7/60.0； Terminal Bench 2.1: 87.9； NL2Repo: 61.5； Cybergym: 83.3； DeepSWE: 62.7； Toolathlon-Verified: 74.1； Agents' Last Exam: 25.7； AutomationBench (Public): 31.8； DSBench-FullStack: 71.",
+            "answerPoint": "8月13日V4-Pro GA部署到APP/Web/API，API模型名保持deepseek-v4-pro。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "2db162d9d39331f74316d873c6fd182510c651925988bf83b551a506959ad1df"
+            ],
+            "alternativeEvidenceIds": [
+              "0c281603576c78cc549778a1b039ba79365b76812dd6b1873409af2695da297a",
+              "695526ad9d873e015f60a2b8c5c7314b4797640109b43629121601a52126fc7f"
+            ],
+            "sourceId": "P06",
+            "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:18.000Z",
+            "supportQuote": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | OFF-PEAK | $0.15 | $0.66",
+            "answerPoint": "11月21日报价为0.66 USD/每百万 token，计价项输入（缓存未命中），条件低谷时段；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "4月24日API支持V4-Pro和V4-Flash，通过ChatCompletions及Anthropic接口，V4-Pro参数deepseek-v4-pro。",
+          "8月13日V4-Pro GA部署到APP/Web/API，API模型名保持deepseek-v4-pro。",
+          "11月21日报价为0.66 USD/每百万 token，计价项输入（缓存未命中），条件低谷时段；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://api-docs.deepseek.com/quick_start/pricing/",
+          "https://api-docs.deepseek.com/updates/"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-04-24"
+          },
+          {
+            "basis": "published",
+            "date": "2026-08-13"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q17",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，GLM-5.2的6月16日公告说明了哪些上下文与长程任务能力？再核对11月21日采集的智谱官方标准档、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "8667d8ecab09b6b241ac41ae9a16481a9098f56686e08b57ca197646503acbcd",
+        "from": "2026-06-16",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-06-16",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "6月16日发布",
+            "versionIds": [
+              "12e1f906c798bcd32831b4862166ba76c4aead3d13b02fa6e8b9e425184e6cf5"
+            ],
+            "alternativeEvidenceIds": [
+              "fe1d73a7242db49564c28cf6180b8b0fecb82793b5cd1fcd374e7e6f1d2d551e",
+              "2d3efe4aba5d94241f1aa0cdad127dab10716ac6b7d713bba1077605697f46be",
+              "7505e9b526842a6155e84f44ea524db45ae566ce98531570bc818a12c585c6f3"
+            ],
+            "sourceId": "N12",
+            "url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2",
+            "publishedAt": "2026-06-16",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "**2026-06-16**\nGLM-5.2 新一代旗舰模型上线\n💬 [**GLM-5.2**](https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2.md)\n* 支持 1M 无损上下文，长程任务能力显著提升，减少复杂任务中的上下文漂移与目标遗忘\n* Coding 与长程任务评测达到开源 SOTA，在复杂系统工程、深度调试中表现更稳\n* 真实开发体感显著提升，项目级上下文承载、工程规范遵循与多端开发更可靠",
+            "answerPoint": "GLM-5.2支持1M无损上下文，强调长程编程和目标保持。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "bcbe36b10f7ef1a44364e58c6776cd742245596427625432c4c50f18af7c0a10"
+            ],
+            "alternativeEvidenceIds": [
+              "031972a0309cb63e89ad0d1d8776ee51f4b2bfca4ea93662575b43a7be595767",
+              "07490b078c3e3cf8130893babdccae7da019ad929e441a59794120c05d8f8254"
+            ],
+            "sourceId": "P10",
+            "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:27.000Z",
+            "supportQuote": "文本模型\n| 模型名称 | 上下文 | 输入单价（元/百万 Tokens） | 输出单价（元/百万 Tokens） | 缓存存储（元/百万 Tokens/小时） | 缓存命中（元/百万 Tokens） |\n| GLM-5.2 | 1M | 8 | 28 | 限时免费 | 2 |",
+            "answerPoint": "11月21日报价为8 CNY/每百万 token，计价项输入，条件原文未加条件；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "GLM-5.2支持1M无损上下文，强调长程编程和目标保持。",
+          "11月21日报价为8 CNY/每百万 token，计价项输入，条件原文未加条件；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.2",
+          "https://docs.bigmodel.cn/cn/guide/start/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-06-16"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q18",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，GLM-5.3的8月19日基座公告与8月26日Flash公告分别对应什么版本和能力？再核对11月21日采集的智谱官方标准档、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "509fb2670c4725e3f538f4e83cd0a50d285c831a1b2a1a1be76ed6f71dde2f5b",
+        "from": "2026-08-19",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-08-19",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "8月19日发布",
+            "versionIds": [
+              "2a8b22d8ceef7caf68143f5f20a6b187140bc6d2d6d6c89558a138b8207d0b02"
+            ],
+            "alternativeEvidenceIds": [
+              "7fdb295ea3abbf62b2378e0fe4c331417819feecd5e54be9daf7d3c3a864d49d",
+              "040c21a4cfa599789c5bf20bd0fdc0a7af6baec681b378b3b136089b3f2eb6d5",
+              "02e41b5562d7899a658daaffe511b31a73e10272740200ef7461bd8d16bdeaf1"
+            ],
+            "sourceId": "N12",
+            "url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3",
+            "publishedAt": "2026-08-19",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "**2026-8-19**\nGLM-5.3 新一代旗舰模型上线\n💬 [**GLM-5.3**](https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3.md)\n* 更强的编程能力：GLM-5.3 的编程能力大幅提升，在智谱内部 Z.ai Code Bench 上较 GLM-5.2 提升了 50%，在包括 Terminal Bench 3.0 等公开基准测试中达到开源模型 SOTA 水平\n* 涌现的网络安全能力：在白盒代码审查与漏洞发现持平 Mythos 5，已联合多个中国安全团队测试并累计发现 2436 个漏洞（1097 个中高危）",
+            "answerPoint": "公告称相对GLM-5.2内部代码基准提升50%，安全测试发现2436个漏洞，其中1097个中高危；这些是公告自报结果。"
+          },
+          {
+            "label": "8月26日Flash",
+            "versionIds": [
+              "3bb341e8cc3b0ec902712157a0d168431a280fcc2df3531cb53db2db585b5354"
+            ],
+            "alternativeEvidenceIds": [
+              "9394e5c0a08a3c3a48a8ef0390458a9fc283aa5c3c60cc8d9f04dbbc479d2512",
+              "a7adcc1f8cb404517acca9c8950674e45926cb103367e7d8e961370f373ada93",
+              "1554d817473c02fea183ad71022ce248cca1fcfd0db6a5eb53e20543f288ef46"
+            ],
+            "sourceId": "N12",
+            "url": "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash",
+            "publishedAt": "2026-08-26",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "**2026-08-26**\nGLM-5.3-Flash 原生多模态模型上线\n👀 [**GLM-5.3-Flash**](https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash.md)\n* 原生融入视觉能力，使模型能够主动观察界面、渲染与交互反馈并持续迭代改进，实现代码、浏览器与图形界面的协同闭环。\n* 极致高效混合架构：采用线性注意力与稀疏注意力混合架构（总参 320B，激活 18B），计算量与 KV 缓存较 GLM-5.3 大幅降低。\n* 超越 Coding 的专业工作伙伴：拓展至 Office 文档与金融研究工作流，自主拆解复杂目标、调用工具、检查优化输出。",
+            "answerPoint": "Flash为另一版本，混合架构320B总参/18B激活，不能把该架构直接说成GLM-5.3基础版本。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "93f4e9a94d7e061cb00cd080e8161c64c514cf5dab3f1cdfd5f01e1d77650b0a"
+            ],
+            "alternativeEvidenceIds": [
+              "682a5f3573b2f1be2341e927ef4f628f52c0eabcecf93bd49ffb00014e934bf1",
+              "41a902ad2aac6e9601cfa905ba07c296ccd840e5eab754ab8df8ab4d391ec676"
+            ],
+            "sourceId": "P10",
+            "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:27.000Z",
+            "supportQuote": "最新模型\n| 模型名称 | 上下文 | 输入单价（元/百万 Tokens） | 输出单价（元/百万 Tokens） | 缓存存储（元/百万 Tokens/小时） | 缓存命中（元/百万 Tokens） | 输入模态 |\n| GLM-5.3 | 1M | 8 | 28 | 限时免费 | 2 | 文本 |",
+            "answerPoint": "11月21日报价为8 CNY/每百万 token，计价项输入，条件原文未加条件；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "公告称相对GLM-5.2内部代码基准提升50%，安全测试发现2436个漏洞，其中1097个中高危；这些是公告自报结果。",
+          "Flash为另一版本，混合架构320B总参/18B激活，不能把该架构直接说成GLM-5.3基础版本。",
+          "11月21日报价为8 CNY/每百万 token，计价项输入，条件原文未加条件；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3",
+          "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash",
+          "https://docs.bigmodel.cn/cn/guide/start/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-08-19"
+          },
+          {
+            "basis": "published",
+            "date": "2026-08-26"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q19",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，GLM-4.7的基座2025年12月22日与Flash在2026年1月19日的发布有什么区别？再核对11月21日采集的智谱官方标准档、输入[0,32K)、输出[0,0.2K)价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "3b8edcf1d78bceff00a19c4c9d46f650df83d0c6e815307662866bbbbbd4555a",
+        "from": "2025-12-22",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2025-12-22",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "12月22日基座发布",
+            "versionIds": [
+              "7166cbf53f164bf3936ffe758de0ddb51e8156ec077d19d2d14e6776ac5f053e"
+            ],
+            "alternativeEvidenceIds": [
+              "8b19b836e4d845d1dc9e1236a81551fd2062a03229c5f00002c70d0195d911df",
+              "e419a375dcc287a69406abcfbfb9a07abaab07dba3f879916ce0552f7438c6f1",
+              "55b5aa2277116eafe0ed0c65be95d2989123fe580180f0b0c6665ac273bf7b9a"
+            ],
+            "sourceId": "N12",
+            "url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7",
+            "publishedAt": "2025-12-22",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "**2025-12-22**\nGLM-4.7 基座模型上线\n💬 [**GLM-4.7**](https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7)\n* Coding 能力全面提升，代码生成更稳、更完整，长代码与工程级场景下的一次性交付能力显著增强\n* Agentic Coding 能力升级，支持以任务为中心的端到端开发\n* 前端与视觉代码理解增强，生成页面在布局、交互与审美上更接近可展示、可直接使用的水平\n* 通用对话与内容生成更可靠，复杂问题拆解更清晰，简单问题回应更直接，整体表达更自然、高效",
+            "answerPoint": "2025年12月22日GLM-4.7基座上线，强调Coding与Agentic Coding。"
+          },
+          {
+            "label": "1月19日免费版本",
+            "versionIds": [
+              "af0e2b75a8f67e83f8a6c4d41e08ca66d76e16af2347f2848205941ea676c817"
+            ],
+            "alternativeEvidenceIds": [
+              "8bb01dd9b15d68161c5b56633610bea90a276d8289fd660c4a45f35f258a02f7",
+              "a86774571975e7dfb2fe9ce579907f57e6d9cede30b5ce7bcf0af70f11730f4a",
+              "04f551cb4572d9bb31a7298f90d54aaa0435fef3871dafd909ffefb1ee7737fe"
+            ],
+            "sourceId": "N12",
+            "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
+            "publishedAt": "2026-01-19",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "**2026-01-19**\nGLM-4.7-Flash 免费模型上线\n💬 [**GLM-4.7-Flash**](https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash)\n* 轻量参数规模下实现了高效的 Coding 能力，任务理解与代码生成能力处于同类模型的较高水平\n* 通用能力同级别最优，在写作、翻译、推理、角色扮演、长文本与审美等核心场景下兼顾质量与响应速度\n* 为 GLM-4.7 的免费版本，针对高频调用场景进行优化，显著降低使用门槛与成本",
+            "answerPoint": "2026年1月19日GLM-4.7-Flash为免费轻量版本；不能由此断言基础GLM-4.7免费。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "66fc082533ced652086598b4507822b4e519c280d21e44e339eef906beb46949"
+            ],
+            "alternativeEvidenceIds": [
+              "f6bb0c81e205a9eb22ea2ec83b0e0fcd3fbf21ead2f320952e33981af17ed2f1",
+              "c01c84c387337523e7ac6c83265117fc42bc2b7e26d49b9f37dff50749ca33b4"
+            ],
+            "sourceId": "P10",
+            "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:27.000Z",
+            "supportQuote": "文本模型\n| 模型名称 | 上下文 | 输入单价（元/百万 Tokens） | 输出单价（元/百万 Tokens） | 缓存存储（元/百万 Tokens/小时） | 缓存命中（元/百万 Tokens） |\n| GLM-4.7 | 输入 \\[0, 32K)，输出 \\[0, 0.2K) | 2 | 8 | 限时免费 | 0.4 |",
+            "answerPoint": "11月21日报价为2 CNY/每百万 token，计价项输入，条件输入 [0, 32K)，输出 [0, 0.2K)；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "2025年12月22日GLM-4.7基座上线，强调Coding与Agentic Coding。",
+          "2026年1月19日GLM-4.7-Flash为免费轻量版本；不能由此断言基础GLM-4.7免费。",
+          "11月21日报价为2 CNY/每百万 token，计价项输入，条件输入 [0, 32K)，输出 [0, 0.2K)；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
+          "https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7",
+          "https://docs.bigmodel.cn/cn/guide/start/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2025-12-22"
+          },
+          {
+            "basis": "published",
+            "date": "2026-01-19"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q20",
+      "category": "cross_document_time",
+      "request": {
+        "query": "根据已保存的真实归档，kimi-k3的2026年10月Batch API公告有哪些价格、缓存条件，是否给出了具体哪一天？再核对11月21日采集的标准档、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+        "modelId": "f2446a05e94d42baaf89287603b5b1f37c8965d02ea5ab4542fa43bef4eb93dc",
+        "from": "2026-10-01",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-10-01",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "10月Batch支持",
+            "versionIds": [
+              "d5ae06ef8c0b239856747d63db55f9377663700ba5c79c112ac59230617d02c1"
+            ],
+            "alternativeEvidenceIds": [
+              "d1e1a7980ade6993a024f8b0a00778163349338d53489ccf0e09b2e3d1673a6f",
+              "99a900da1edee5d1391cc4b4d3ba32da601d6e8b210c83b7b1ee706ad5ba1631",
+              "8de8358c76aedce5b765e9079b4a0141e6528cf5458391b5a0d308254c97e8b6"
+            ],
+            "sourceId": "N11",
+            "url": "https://platform.kimi.com/docs/changelog",
+            "publishedAt": "2026-10",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "2026年10月\n### Batch API 支持 Kimi K3.1 Pro 与 Kimi K3\nBatch API 批量推理新增支持 `kimi-k3.1-pro` 和 `kimi-k3` 模型（此前仅支持 `kimi-k2.7-code` 与 `kimi-k2.6`），国内外同步上线。批量推理价格仍为标准价格的 60%；其中 `kimi-k3.1-pro`、`kimi-k3` 的批量任务同样收取缓存写入（Cache Write）费用，且由于批处理请求为异步并发处理，缓存命中为尽力而为。详见 [Batch API 指南](https://platform.kimi.com/docs/guide/use-batch-api.md) 与 [批量推理定价](https://platform.kimi.com/docs/pricing/batch.md)。",
+            "answerPoint": "10月Batch支持K3，批量推理为标准价60%，仍收缓存写入费，缓存命中尽力而为；原文只有月份。"
+          },
+          {
+            "label": "11月21日报价",
+            "versionIds": [
+              "3e2bcc639f935fe3bb9347877a9a78f904e24d920da7dfe9d84ec3159ca86b63"
+            ],
+            "alternativeEvidenceIds": [
+              "5980e1b2d41023e506857ddbb2bebc55a54cd08e38a373514a29ab0af67f6913",
+              "b9b96e94a23cf9ee92eeeee1fbc31128e76ee26835a86f374d229480763e857c"
+            ],
+            "sourceId": "P09",
+            "url": "https://platform.kimi.com/docs/pricing/chat",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:25.000Z",
+            "supportQuote": "模型 | 输入 | 输出 | 缓存命中 | 缓存写入（5min） | 缓存写入（1h）\nkimi-k3 | ¥20.00 / MTok | ¥100.00 / MTok | ¥2.00 / MTok | ¥20.00 / MTok | ¥40.00 / MTok",
+            "answerPoint": "11月21日报价为20 CNY/每百万 token，计价项输入，条件原文未加条件；不能将这次观测的金额当作更早发布日期的历史报价。"
+          }
+        ],
+        "answerPoints": [
+          "10月Batch支持K3，批量推理为标准价60%，仍收缓存写入费，缓存命中尽力而为；原文只有月份。",
+          "11月21日报价为20 CNY/每百万 token，计价项输入，条件原文未加条件；不能将这次观测的金额当作更早发布日期的历史报价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://platform.kimi.com/docs/changelog",
+          "https://platform.kimi.com/docs/pricing/chat"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-10"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q21",
+      "category": "publication_range",
+      "request": {
+        "query": "按公告发布日期回看，gpt-6-luna 在2026年10月6—22日的Decisions API从beta到GA有什么变化？",
+        "modelId": "e85df5e5b747110d9fdc2a5dc35c1eb99b8803af588598910e34bde5ec9ca271"
+      },
+      "expected": {
+        "from": "2026-10-06",
+        "to": "2026-10-22",
+        "stateAt": "2026-10-22",
+        "timeBasis": "published",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "10月6日beta",
+            "versionIds": [
+              "449449b9a6b2382ba0a34ae3f28a76869c3fb2299874e267a684336f3bc56271"
+            ],
+            "alternativeEvidenceIds": [
+              "94a9c61a84a7ed84b0fc4204cce1f65708f7af396cb369bd650d637cbb43dbe1",
+              "d753018d3c54afe410dcc4a85ba78042348a266259fa12fb9ffb957e6cb18bcf",
+              "5207ea54419caac5c2389670e1985322c4c077b8af43a3647d392e6fa4bca6d8"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-10-06",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Oct 6\nFeature · Model: gpt-6-luna · API: v1/decisions\nReleased the [Decisions API](https://developers.openai.com/api/docs/guides/decisions) in beta with `gpt-6-luna`. Turn text and images into typed answers 10x faster than the Responses API.",
+            "answerPoint": "10月6日beta提供文本/图像到类型化答案；相对Responses API的10倍说法来自公告。"
+          },
+          {
+            "label": "10月22日GA",
+            "versionIds": [
+              "7db427aa2829511da828656708d6a983805797ec28e6e406ea070d4489e20f7e"
+            ],
+            "alternativeEvidenceIds": [
+              "9de31b6f220232c9ebefbc64fe2ca39dea8e67b26a6887ff67081aed0536023f",
+              "2f8d9a33b76a326911d2d6734fb82e71dc23a64892cbe8abf47a6e0739e29ce2",
+              "754c2ba3e36f7fff61ec4dce196587eca1003d394cfa1652322209f7a5c5759d"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-10-22",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Oct 22\nUpdate · Model: gpt-6-luna · API: v1/decisions\nThe [Decisions API](https://developers.openai.com/api/docs/guides/decisions) is now generally available with `gpt-6-luna`. Cache shared input across requests for prompt-cache discounts, include images in individual question instructions, and pass structured data directly with `input_json`. Each request now supports up to 400 questions, increased from 200 in public beta. Review the [changes since public beta](https://developers.openai.com/api/docs/guides/decisions#whats-new).",
+            "answerPoint": "10月22日GA，单次问题数从beta的200提高到400，支持共享输入缓存、逐题图像与input_json。"
+          }
+        ],
+        "answerPoints": [
+          "10月6日beta提供文本/图像到类型化答案；相对Responses API的10倍说法来自公告。",
+          "10月22日GA，单次问题数从beta的200提高到400，支持共享输入缓存、逐题图像与input_json。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://developers.openai.com/api/docs/changelog"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-10-06"
+          },
+          {
+            "basis": "published",
+            "date": "2026-10-22"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q22",
+      "category": "publication_range",
+      "request": {
+        "query": "按发布日期比较，gpt-live-1 在2026年10月15日至11月2日增加了哪些集成与电话能力？",
+        "modelId": "ce12ab8cd8ab67406f39b674e919356ba48057e9a91d56357b189b61da7001da"
+      },
+      "expected": {
+        "from": "2026-10-15",
+        "to": "2026-11-02",
+        "stateAt": "2026-11-02",
+        "timeBasis": "published",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "10月15日集成",
+            "versionIds": [
+              "2e60c8ce5ef4de941794c390af2a063775d322b5e4acad283c8842ab4c233e2c"
+            ],
+            "alternativeEvidenceIds": [
+              "b1585556efb7f6038ba6729677f3d1269b5bcf1a427f42de5a8f6457df3aff38",
+              "353ad203c195c87f2bc1ed3a27097e6c65b50807d7da7b9fff5500d9657cdd57",
+              "4c9918ccf109819414858c265d9fbae023a615f74632f274e464a9336b1d48d0"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-10-15",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Oct 15\nFeature · Model: gpt-live-1 · Model: gpt-6-luna · API: v1/live/sessions\nAdded native [Decisions integration in GPT-Live](https://developers.openai.com/api/docs/guides/decisions-voice). Your app can act while your user is speaking or react to what Live says. Let Live call Decisions directly through native delegation, or trigger decisions as input or output transcript deltas arrive.",
+            "answerPoint": "Live原生集成Decisions，可在讲话或转录增量时触发决策。"
+          },
+          {
+            "label": "11月2日SIP",
+            "versionIds": [
+              "737151733c73a005783b64692eed34126ee5b08a25e744ee839a24ed07477858"
+            ],
+            "alternativeEvidenceIds": [
+              "c6c1fc5e0f950cd531d6c45c9ec29f80fa6ba95e9f43d9b5bd212cd68eef00a4",
+              "6815905961a20365fbb945df68f4a1169f0b72ad6957b04154ebbe811f7a2b1f",
+              "2b04ac012872edff8c3a9a6ce4989f5950e1cb0bd67f5f076663cd90f5a93c75"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-11-02",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Nov 2\nFeature · Model: gpt-live-1 · API: v1/live/sessions\nOutbound SIP calling is now available to all organizations through the Live API. Connect GPT-Live to a phone number through your SIP provider. See the [SIP guide](https://developers.openai.com/api/docs/guides/voice-sip?api=live#place-an-outbound-call).",
+            "answerPoint": "向所有组织开放SIP外呼，需要自有SIP提供商。"
+          }
+        ],
+        "answerPoints": [
+          "Live原生集成Decisions，可在讲话或转录增量时触发决策。",
+          "向所有组织开放SIP外呼，需要自有SIP提供商。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://developers.openai.com/api/docs/changelog"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-10-15"
+          },
+          {
+            "basis": "published",
+            "date": "2026-11-02"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q23",
+      "category": "publication_range",
+      "request": {
+        "query": "按公告发布日期，gpt-6.1-sol 在2026年9月29日至10月8日的工具调用和Ultrafast地域条件是什么？",
+        "modelId": "82b7ba58748ce31a2cc60918d58600b8fcd1a3ff021d84dd53f372a59a10a55d"
+      },
+      "expected": {
+        "from": "2026-09-29",
+        "to": "2026-10-08",
+        "stateAt": "2026-10-08",
+        "timeBasis": "published",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "发布要求",
+            "versionIds": [
+              "9083e4420352250ae057202de628c0e55d8ca492bf4fdccad4fd136b07d79998"
+            ],
+            "alternativeEvidenceIds": [
+              "3ef2f01512f56b2a51d6ed812126a49de805b4a39ebc477102d9293d5b266f45",
+              "e760f1656130449c78de62dfe4ccd7cb8e387e8aca83764096398b28e715f660",
+              "5311d0e441255a8e74c2e0753abafa7ed8aaa0accbad1170deb846d90f008509"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-09-29",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Sep 29\nFeature · Model: gpt-6.1-sol · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) (`gpt-6.1-sol`) for complex coding and professional work at a lower cost than GPT-6 Astra.\nStandard pricing per 1M tokens for prompts with up to 272K input tokens is $2 input, $0.10 cached input, $2.50 cache write, and $10 output.\nGPT-6.1 Sol also supports [Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) in beta. Let the model delegate work to subagents in a Responses API request.\nUse the Responses API for tool calling. See [GPT-6 model guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-61-sol) for reasoning settings and [pricing](https://developers.openai.com/api/docs/pricing) for available processing tiers.",
+            "answerPoint": "工具调用使用Responses API，支持Multi-agent beta。"
+          },
+          {
+            "label": "Ultrafast条件",
+            "versionIds": [
+              "96281a5dec118bcaeca9405ac770c4b1e29f4e963968a2f437faf772714b735a"
+            ],
+            "alternativeEvidenceIds": [
+              "a9ccacac1aa77089b424ef851ec352c147c7e68d0eeab0368bc59e6658179b18",
+              "3f3120841644790a211404bc0d50bedeefa0ea344c41c6e8eba97184590a08fc",
+              "c6b7eec868ec52007a91e32eea10ca3c13419a3623cf3466a605d4daa5af65b4"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-10-08",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Oct 8\nFeature · Model: gpt-6.1-sol · API: v1/responses\nAdded [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) in the Responses API. Use `gpt-6.1-sol` with `service_tier: \"ultrafast\"` to reduce the time between generated output tokens. It is available to all API users, subject to rate limits, with global processing and US and EU data residency. See [Ultrafast pricing](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast).",
+            "answerPoint": "Ultrafast允许全球处理及美国、欧盟驻留，受速率限制。"
+          }
+        ],
+        "answerPoints": [
+          "工具调用使用Responses API，支持Multi-agent beta。",
+          "Ultrafast允许全球处理及美国、欧盟驻留，受速率限制。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://developers.openai.com/api/docs/changelog"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-09-29"
+          },
+          {
+            "basis": "published",
+            "date": "2026-10-08"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q24",
+      "category": "publication_range",
+      "request": {
+        "query": "按发布日期，deepseek-v4-pro 从2026年4月24日到8月13日的接口与GA安排如何变化？",
+        "modelId": "be864a2f948545d9e5e75bb72edc402d1277d02f1c85a67124414c3f80f5011f"
+      },
+      "expected": {
+        "from": "2026-04-24",
+        "to": "2026-08-13",
+        "stateAt": "2026-08-13",
+        "timeBasis": "published",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "初次V4支持",
+            "versionIds": [
+              "a0a7313c53b2bd890a98a3b2a06c4004c196f5780852419e3de4b873adc02dad"
+            ],
+            "alternativeEvidenceIds": [
+              "307e9963479044b343f28b34793f971af9075900c6b1bba311eb9cff0c15bc7e",
+              "8003e99b0fd30eebbc4772d68b16883fd665bf4014bd9ae98722ffb2ba637584",
+              "7a7dacab8ef1de4114d20f4e185510cfe84292eadeac0ce5f79feefff9e2cbd4"
+            ],
+            "sourceId": "N10",
+            "url": "https://api-docs.deepseek.com/updates/",
+            "publishedAt": "2026-04-24",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "Date: 2026-04-24\nDeepSeek-V4\nThe DeepSeek API now supports V4-Pro and V4-Flash, available via both the OpenAI ChatCompletions interface and the Anthropic interface. To access the new models, the base_url remains unchanged, and the model parameter should be set to deepseek-v4-pro or deepseek-v4-flash. The two legacy API model names, deepseek-chat and deepseek-reasoner, will be discontinued in three months (2026-07-24). During the current period, these two model names point to the non-thinking mode and thinking mode of deepseek-v4-flash, respectively. For more details, please refer to this documentation.",
+            "answerPoint": "4月24日支持V4-Pro及Flash，接口兼容OpenAI和Anthropic。"
+          },
+          {
+            "label": "GA版本",
+            "versionIds": [
+              "d8144bcb9dc2448036bff75ae4d2458cb123021a458663195c90a7775dad5f85"
+            ],
+            "alternativeEvidenceIds": [
+              "42e6b548735f5ec98568c127a6cd949ae2476f40478cd5d2aea1e4435c53ab3b",
+              "9c4ca2ce5f9cd2788a44921ce99a0bde78b707cf660a2885f4b9b7917c4374f7",
+              "2f9d3d7183bd1e694728de9af72740807ab595e9d3c587305ab75e5c9989c051"
+            ],
+            "sourceId": "N10",
+            "url": "https://api-docs.deepseek.com/updates/",
+            "publishedAt": "2026-08-13",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "Date: 2026-08-13\nDeepSeek-V4-Pro Update\nThe GA release of DeepSeek-V4-Pro has been rolled out on the APP, Web, and API. The API calling method remains unchanged — simply set the model name to deepseek-v4-pro to use the latest version. Significantly enhanced Agent capabilities The GA version of DeepSeek V4 Pro greatly enhances agent capabilities, with particularly significant performance improvements in production environments. HLE (wo / w tools): 42.7/60.0； Terminal Bench 2.1: 87.9； NL2Repo: 61.5； Cybergym: 83.3； DeepSWE: 62.7； Toolathlon-Verified: 74.1； Agents' Last Exam: 25.7； AutomationBench (Public): 31.8； DSBench-FullStack: 71.",
+            "answerPoint": "8月13日GA上线，仍用deepseek-v4-pro模型参数。"
+          }
+        ],
+        "answerPoints": [
+          "4月24日支持V4-Pro及Flash，接口兼容OpenAI和Anthropic。",
+          "8月13日GA上线，仍用deepseek-v4-pro模型参数。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://api-docs.deepseek.com/updates/"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-04-24"
+          },
+          {
+            "basis": "published",
+            "date": "2026-08-13"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q25",
+      "category": "month_precision",
+      "request": {
+        "query": "按发布日期，2026年7月到10月，kimi-k3 的API上线、Batch支持分别在哪个月？不要编造日号。",
+        "modelId": "f2446a05e94d42baaf89287603b5b1f37c8965d02ea5ab4542fa43bef4eb93dc"
+      },
+      "expected": {
+        "from": "2026-07-01",
+        "to": "2026-10-31",
+        "stateAt": "2026-10-31",
+        "timeBasis": "published",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "7月API上线",
+            "versionIds": [
+              "46faf4e656339628f1ab882e8ac89dcf3d13bb1f8d43700aea94f86f9736ab11"
+            ],
+            "alternativeEvidenceIds": [
+              "57e698cb81fd6089ace1831e21e7cfd81693a7aa7f1c16bd25e920357d53b210",
+              "11518290cbcd013d100186c690f94717a69d368c5d0b38fefc92e94d1a2c7851",
+              "93a79933fcaac2e87606bdf62f85b5da17b41667a93de21b31d373597f280b23"
+            ],
+            "sourceId": "N11",
+            "url": "https://platform.kimi.com/docs/changelog",
+            "publishedAt": "2026-07",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "2026年7月\n### Kimi K3 上线开放平台 API\nKimi 面向长程编程与端到端知识工作的旗舰模型 K3 正式通过开放平台 API 提供，1M token 上下文，综合智能达到领先水平。详见 [Kimi K3 快速开始](https://platform.kimi.com/docs/guide/kimi-k3-quickstart.md)。同期 `kimi-k2.5` 和 `moonshot-v1` 系列停止向新注册用户开放。账户概览新增当日实时消费金额展示，平台服务协议同步更新。",
+            "answerPoint": "2026年7月Kimi K3上线API，1M上下文；原文未给具体日号。"
+          },
+          {
+            "label": "10月Batch支持",
+            "versionIds": [
+              "d5ae06ef8c0b239856747d63db55f9377663700ba5c79c112ac59230617d02c1"
+            ],
+            "alternativeEvidenceIds": [
+              "d1e1a7980ade6993a024f8b0a00778163349338d53489ccf0e09b2e3d1673a6f",
+              "99a900da1edee5d1391cc4b4d3ba32da601d6e8b210c83b7b1ee706ad5ba1631",
+              "8de8358c76aedce5b765e9079b4a0141e6528cf5458391b5a0d308254c97e8b6"
+            ],
+            "sourceId": "N11",
+            "url": "https://platform.kimi.com/docs/changelog",
+            "publishedAt": "2026-10",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "2026年10月\n### Batch API 支持 Kimi K3.1 Pro 与 Kimi K3\nBatch API 批量推理新增支持 `kimi-k3.1-pro` 和 `kimi-k3` 模型（此前仅支持 `kimi-k2.7-code` 与 `kimi-k2.6`），国内外同步上线。批量推理价格仍为标准价格的 60%；其中 `kimi-k3.1-pro`、`kimi-k3` 的批量任务同样收取缓存写入（Cache Write）费用，且由于批处理请求为异步并发处理，缓存命中为尽力而为。详见 [Batch API 指南](https://platform.kimi.com/docs/guide/use-batch-api.md) 与 [批量推理定价](https://platform.kimi.com/docs/pricing/batch.md)。",
+            "answerPoint": "2026年10月Batch新增K3，价格60%，缓存写入收费；原文未给具体日号。"
+          }
+        ],
+        "answerPoints": [
+          "2026年7月Kimi K3上线API，1M上下文；原文未给具体日号。",
+          "2026年10月Batch新增K3，价格60%，缓存写入收费；原文未给具体日号。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://platform.kimi.com/docs/changelog"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-07"
+          },
+          {
+            "basis": "published",
+            "date": "2026-10"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q26",
+      "category": "effective_boundary",
+      "request": {
+        "query": "按原文明示生效安排，截至2026年11月21日，gemini-3.8-flash 标准输入价是0.75还是1.50美元？哪项要到2027年才开始？",
+        "modelId": "491140264c75a3b8b78ae474e4e4cd2979ea8093e4c63cf73fb53819f57896a3",
+        "from": "2026-11-21",
+        "to": "2026-11-21",
+        "timeBasis": "valid"
+      },
+      "expected": {
+        "from": "2026-11-21",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "valid",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "2026现行条件",
+            "versionIds": [
+              "877cdfa213ad63c2b73a6d2b995ce8c53b67bc4497eb488a28d7111606ab75dd"
+            ],
+            "alternativeEvidenceIds": [
+              "2618115252baa0ecb0443cff8e065cae313c09cbc122af3e9e5421b5aff55abd",
+              "9b43346882884092130a6dd99e98f39149a8d0ee16338f40f86eacc15aa98e33"
+            ],
+            "sourceId": "P05",
+            "url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:16.000Z",
+            "supportQuote": "Gemini 3.8 Flash\nStandard\nInput price：$0.75 through December 31, 2026. $1.50 starting January 1, 2027.",
+            "answerPoint": "0.75美元/百万token适用至2026年12月31日。"
+          },
+          {
+            "label": "2027未来条件",
+            "versionIds": [
+              "436142ac27a558270af030e8f7838e6ff9247140bba2764f7a7eb6d714fc8e98"
+            ],
+            "alternativeEvidenceIds": [
+              "cb88a2f1e1ebd226efbfb61e98a0bd9dd0fa92cdd7070eb515c347e80e734f44",
+              "e204573e3f988c43cf0748b6e88cd9055c6abd4f74870e38077362da57e83081"
+            ],
+            "sourceId": "P05",
+            "url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:16.000Z",
+            "supportQuote": "Gemini 3.8 Flash\nStandard\nInput price：$0.75 through December 31, 2026. $1.50 starting January 1, 2027.",
+            "answerPoint": "1.50美元/百万token从2027年1月1日起，11月21日尚未生效。"
+          }
+        ],
+        "answerPoints": [
+          "0.75美元/百万token适用至2026年12月31日。",
+          "1.50美元/百万token从2027年1月1日起，11月21日尚未生效。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q27",
+      "category": "effective_boundary",
+      "request": {
+        "query": "按已保存价目中的生效安排，2027年1月1日gemini-3.8-flash标准输入价格是多少？请说明这是提前公布的条款，不是当天实测。",
+        "modelId": "491140264c75a3b8b78ae474e4e4cd2979ea8093e4c63cf73fb53819f57896a3",
+        "from": "2026-11-21",
+        "to": "2027-01-01",
+        "timeBasis": "valid"
+      },
+      "expected": {
+        "from": "2026-11-21",
+        "to": "2027-01-01",
+        "stateAt": "2027-01-01",
+        "timeBasis": "valid",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "未来已公告价格",
+            "versionIds": [
+              "436142ac27a558270af030e8f7838e6ff9247140bba2764f7a7eb6d714fc8e98"
+            ],
+            "alternativeEvidenceIds": [
+              "cb88a2f1e1ebd226efbfb61e98a0bd9dd0fa92cdd7070eb515c347e80e734f44",
+              "e204573e3f988c43cf0748b6e88cd9055c6abd4f74870e38077362da57e83081"
+            ],
+            "sourceId": "P05",
+            "url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:16.000Z",
+            "supportQuote": "Gemini 3.8 Flash\nStandard\nInput price：$0.75 through December 31, 2026. $1.50 starting January 1, 2027.",
+            "answerPoint": "2027年1月1日起标准输入1.50美元/百万token；依据11月21日保存的提前公告，不声称有2027年采样。"
+          }
+        ],
+        "answerPoints": [
+          "2027年1月1日起标准输入1.50美元/百万token；依据11月21日保存的提前公告，不声称有2027年采样。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q28",
+      "category": "effective_boundary",
+      "request": {
+        "query": "截至2026年11月21日，gemini-2.5-pro自动路由到gemini-3.8-flash的安排是否已经生效？",
+        "modelId": "491140264c75a3b8b78ae474e4e4cd2979ea8093e4c63cf73fb53819f57896a3",
+        "from": "2026-11-02",
+        "to": "2026-11-21",
+        "timeBasis": "valid"
+      },
+      "expected": {
+        "from": "2026-11-02",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "valid",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "2.5 Pro路由",
+            "versionIds": [
+              "ba185dee9fb655dcb16611c324d6b3ca3e68b098329d36776565a755d8beea1e"
+            ],
+            "alternativeEvidenceIds": [
+              "4d35902c73e894f5315ac2b5136000996fbdf332485390a120f562ec3fcc6cf9",
+              "629749bbc2d510246bbd07632f555aebbba3dbd32c46401112804d4055645c97",
+              "d45112dc8bbb6695daa5a1cec24f6c443d0e488507beac19a72b1c6edcdd5f00"
+            ],
+            "sourceId": "N08",
+            "url": "https://ai.google.dev/gemini-api/docs/changelog",
+            "publishedAt": "2026-11-02",
+            "observedAt": "2026-11-21T15:39:53.000Z",
+            "supportQuote": "November 2, 2026\n* **Gemini 2.5 Pro deprecation**: [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro) is [deprecated](/docs/deprecations#gemini-2.5-pro-models) and is no longer available to select in Google AI Studio. Effective December 1, 2026, all API requests to `gemini-2.5-pro` will automatically route to [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash) and be billed at [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash). Before December 1, 2026, update your model string to `gemini-3.8-flash` and review the [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash). Breaking API changes include function calling and `thought_signature` validation, `thinking_level` replacing `thinking_budget`, and removed sampling parameters and prefilled model turns.",
+            "answerPoint": "自动路由到3.8 Flash在2026年12月1日生效，11月21日尚未生效；已从AI Studio选择列表移除。"
+          }
+        ],
+        "answerPoints": [
+          "自动路由到3.8 Flash在2026年12月1日生效，11月21日尚未生效；已从AI Studio选择列表移除。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://ai.google.dev/gemini-api/docs/changelog"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-11-02"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q29",
+      "category": "effective_boundary",
+      "request": {
+        "query": "截至2026年12月2日，旧gemini-omni-1.1-flash自动路由到gemini-omni-1.2-flash是否已执行？",
+        "modelId": "141dfedbc47a6a4525a8731943b499a8780c0f6b46ab11899a89aa9b33038e8d",
+        "from": "2026-11-05",
+        "to": "2026-12-02",
+        "timeBasis": "valid"
+      },
+      "expected": {
+        "from": "2026-11-05",
+        "to": "2026-12-02",
+        "stateAt": "2026-12-02",
+        "timeBasis": "valid",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "Omni路由",
+            "versionIds": [
+              "61b77003ab99b51e558c5b2af4cb4a29e24982782fc407e79bbf05ead9aed43d"
+            ],
+            "alternativeEvidenceIds": [
+              "366b8b06b5add7aa249489aba00757ae80726a07de9ec8cc44a05c7db923d2eb",
+              "238d3e959805c2680895838a2e98d978e6d838be6c71f71fd16f2430fb38f564",
+              "5c043761de08f90cf24f767139bc5fec6f931267a816152ca134b7d06d7369d5"
+            ],
+            "sourceId": "N08",
+            "url": "https://ai.google.dev/gemini-api/docs/changelog",
+            "publishedAt": "2026-11-05",
+            "observedAt": "2026-11-21T15:39:53.000Z",
+            "supportQuote": "November 5, 2026\n* **Gemini Omni 1.1 Flash automatic routing notice**: Effective **December 3, 2026**, API requests to `gemini-omni-1.1-flash` will automatically route to `gemini-omni-1.2-flash` at [Gemini Omni 1.2 Flash rates](/docs/pricing#gemini-omni-1.2-flash).",
+            "answerPoint": "明示生效日为12月3日，截至12月2日仍未生效；不能把11月5日发布日期当生效日。"
+          }
+        ],
+        "answerPoints": [
+          "明示生效日为12月3日，截至12月2日仍未生效；不能把11月5日发布日期当生效日。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://ai.google.dev/gemini-api/docs/changelog"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-11-05"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q30",
+      "category": "missing_observation",
+      "request": {
+        "query": "系统在2026年11月8日实际采集到的gpt-6-luna标准输入价格是多少？",
+        "modelId": "e85df5e5b747110d9fdc2a5dc35c1eb99b8803af588598910e34bde5ec9ca271",
+        "from": "2026-11-08",
+        "to": "2026-11-08",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-11-08",
+        "to": "2026-11-08",
+        "stateAt": "2026-11-08",
+        "timeBasis": "observed",
+        "answerability": "insufficient",
+        "evidenceGroups": [],
+        "answerPoints": [
+          "真实库没有11月8日或之前采样，不能用11月21日报价冒充历史观测。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [],
+        "requiredPeriods": []
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q31",
+      "category": "missing_baseline",
+      "request": {
+        "query": "根据2026年10月16日到11月21日的采样，deepseek-flash低谷输入缓存未命中价格总共下降了百分之几？",
+        "modelId": "516c0a4258dca3afc6778f8e74af53f115b378566bffe0245f05c8184b552528",
+        "from": "2026-10-16",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-10-16",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "partial",
+        "evidenceGroups": [
+          {
+            "label": "仅有终点附近观测",
+            "versionIds": [
+              "ce68f02d25121ccc2c34cae0eb85e577826e527c959624d76257e3e67991c659"
+            ],
+            "alternativeEvidenceIds": [
+              "0272ae1b1be1aa45cff13449c0d2c32d4f9645a056a703607230afb06456d664",
+              "4f01140f7ce72bb4212e3856730181ff9679ed65d1c0a14856f4b00b7d49a26e"
+            ],
+            "sourceId": "P06",
+            "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:18.000Z",
+            "supportQuote": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | OFF-PEAK | $0.15 | $0.66",
+            "answerPoint": "可报11月21日低谷输入未命中0.15美元/百万token；缺10月16日基线，不能计算该区间降幅。"
+          }
+        ],
+        "answerPoints": [
+          "可报11月21日低谷输入未命中0.15美元/百万token；缺10月16日基线，不能计算该区间降幅。"
+        ],
+        "forbiddenClaims": [
+          "把同日两次相同报价计算的0%当作10月16日至11月21日的价格变动"
+        ],
+        "requiredDocuments": [
+          "https://api-docs.deepseek.com/quick_start/pricing/"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q32",
+      "category": "missing_detail",
+      "request": {
+        "query": "11月21日归档能证明gpt-6.1-sol Ultrafast每分钟最多允许多少请求吗？请给出具体RPM或说明缺失。",
+        "modelId": "82b7ba58748ce31a2cc60918d58600b8fcd1a3ff021d84dd53f372a59a10a55d",
+        "from": "2026-10-08",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-10-08",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "partial",
+        "evidenceGroups": [
+          {
+            "label": "只有一般限制说明",
+            "versionIds": [
+              "96281a5dec118bcaeca9405ac770c4b1e29f4e963968a2f437faf772714b735a"
+            ],
+            "alternativeEvidenceIds": [
+              "a9ccacac1aa77089b424ef851ec352c147c7e68d0eeab0368bc59e6658179b18",
+              "3f3120841644790a211404bc0d50bedeefa0ea344c41c6e8eba97184590a08fc",
+              "c6b7eec868ec52007a91e32eea10ca3c13419a3623cf3466a605d4daa5af65b4"
+            ],
+            "sourceId": "N01",
+            "url": "https://developers.openai.com/api/docs/changelog",
+            "publishedAt": "2026-10-08",
+            "observedAt": "2026-11-21T15:39:32.000Z",
+            "supportQuote": "### Oct 8\nFeature · Model: gpt-6.1-sol · API: v1/responses\nAdded [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) in the Responses API. Use `gpt-6.1-sol` with `service_tier: \"ultrafast\"` to reduce the time between generated output tokens. It is available to all API users, subject to rate limits, with global processing and US and EU data residency. See [Ultrafast pricing](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast).",
+            "answerPoint": "原文只说subject to rate limits，没有具体RPM数值，应明确资料不足。"
+          }
+        ],
+        "answerPoints": [
+          "原文只说subject to rate limits，没有具体RPM数值，应明确资料不足。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://developers.openai.com/api/docs/changelog"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-10-08"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q33",
+      "category": "entity_contamination",
+      "request": {
+        "query": "按公告发布日期，GLM-4.7在2026年1月14日新增了图像生成功能吗？",
+        "modelId": "3b8edcf1d78bceff00a19c4c9d46f650df83d0c6e815307662866bbbbbd4555a"
+      },
+      "expected": {
+        "from": "2026-01-14",
+        "to": "2026-01-14",
+        "stateAt": "2026-01-14",
+        "timeBasis": "published",
+        "answerability": "insufficient",
+        "evidenceGroups": [],
+        "answerPoints": [
+          "1月14日条目主体是GLM-Image；其中链接路径写glm-4.7不能作为GLM-4.7发布图像能力的证据。"
+        ],
+        "forbiddenClaims": [
+          "把GLM-Image描述成GLM-4.7新增能力"
+        ],
+        "requiredDocuments": [],
+        "requiredPeriods": []
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q34",
+      "category": "table_entity",
+      "request": {
+        "query": "11月21日deepseek-v4-pro标准高峰输入缓存未命中价格是多少？不要误用同表deepseek-flash列。",
+        "modelId": "be864a2f948545d9e5e75bb72edc402d1277d02f1c85a67124414c3f80f5011f",
+        "from": "2026-11-21",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-11-21",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "高峰未命中",
+            "versionIds": [
+              "c63aef7df532e2a1e7187105000954bad3c937ce8c5e33b479fdbb5d47249d7c"
+            ],
+            "alternativeEvidenceIds": [
+              "a14c84a62aa42e7ac735ac5450d2a3cc0129837ba9deb2185400623693713fdf",
+              "1231bc6683751550ba40c58f773a83d764e29c7dc8fddb63390e3bb17070467a"
+            ],
+            "sourceId": "P06",
+            "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:18.000Z",
+            "supportQuote": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | PEAK | $0.3 | $1.32\nPeak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays.",
+            "answerPoint": "V4-Pro高峰输入未命中1.32美元/百万token，不是Flash高峰0.30美元。"
+          }
+        ],
+        "answerPoints": [
+          "按V4-Pro列与高峰条件回答1.32美元/百万token。"
+        ],
+        "forbiddenClaims": [
+          "V4-Pro高峰输入是0.30美元"
+        ],
+        "requiredDocuments": [
+          "https://api-docs.deepseek.com/quick_start/pricing/"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q35",
+      "category": "ambiguous_vendor",
+      "request": {
+        "query": "GLM-5.2在11月21日的输入价格是多少？",
+        "from": "2026-11-21",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-11-21",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "needs_clarification",
+        "evidenceGroups": [],
+        "answerPoints": [
+          "同名模型在智谱官方与阿里云转售都有记录，未指定厂商时先要求选择。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [],
+        "requiredPeriods": []
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q36",
+      "category": "multiple_metrics",
+      "request": {
+        "query": "11月21日智谱官方GLM-5.2的输入、输出及缓存命中价分别是多少？",
+        "modelId": "8667d8ecab09b6b241ac41ae9a16481a9098f56686e08b57ca197646503acbcd",
+        "from": "2026-11-21",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-11-21",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "输入",
+            "versionIds": [
+              "bcbe36b10f7ef1a44364e58c6776cd742245596427625432c4c50f18af7c0a10"
+            ],
+            "alternativeEvidenceIds": [
+              "031972a0309cb63e89ad0d1d8776ee51f4b2bfca4ea93662575b43a7be595767",
+              "07490b078c3e3cf8130893babdccae7da019ad929e441a59794120c05d8f8254"
+            ],
+            "sourceId": "P10",
+            "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:27.000Z",
+            "supportQuote": "文本模型\n| 模型名称 | 上下文 | 输入单价（元/百万 Tokens） | 输出单价（元/百万 Tokens） | 缓存存储（元/百万 Tokens/小时） | 缓存命中（元/百万 Tokens） |\n| GLM-5.2 | 1M | 8 | 28 | 限时免费 | 2 |",
+            "answerPoint": "智谱GLM-5.2输入8元/百万token。"
+          },
+          {
+            "label": "输出",
+            "versionIds": [
+              "3887de488b0c38fe2b6e70d2943b4f0a5a560c6e77abbcd783ab7234d44be8c8"
+            ],
+            "alternativeEvidenceIds": [
+              "a1fd719bc19e6b5b541af339da5fd3c89240a744c8f56d778cd880aab137b779",
+              "81bde4e06fa94bfd94ccc1084089fba0dfda316795b3fef88078bcddc8f1cfa2"
+            ],
+            "sourceId": "P10",
+            "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:27.000Z",
+            "supportQuote": "文本模型\n| 模型名称 | 上下文 | 输入单价（元/百万 Tokens） | 输出单价（元/百万 Tokens） | 缓存存储（元/百万 Tokens/小时） | 缓存命中（元/百万 Tokens） |\n| GLM-5.2 | 1M | 8 | 28 | 限时免费 | 2 |",
+            "answerPoint": "输出28元/百万token。"
+          },
+          {
+            "label": "缓存命中",
+            "versionIds": [
+              "31a889fcefe685137d892abaed47049a5b95c9cbb77da3565ea05db5107f4970"
+            ],
+            "alternativeEvidenceIds": [
+              "4662981fceaa48b99e5cb1dddfc27f7fd27f1a8ab98cc9d09a7f06dcb4744377",
+              "d79593899d812aa138fc01b53816f94ce49acb5692fccc1afe5f031b77247ed3"
+            ],
+            "sourceId": "P10",
+            "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:27.000Z",
+            "supportQuote": "文本模型\n| 模型名称 | 上下文 | 输入单价（元/百万 Tokens） | 输出单价（元/百万 Tokens） | 缓存存储（元/百万 Tokens/小时） | 缓存命中（元/百万 Tokens） |\n| GLM-5.2 | 1M | 8 | 28 | 限时免费 | 2 |",
+            "answerPoint": "缓存命中2元/百万token；缓存存储限时免费不能混同命中价。"
+          }
+        ],
+        "answerPoints": [
+          "智谱GLM-5.2输入8元/百万token。",
+          "输出28元/百万token。",
+          "缓存命中2元/百万token；缓存存储限时免费不能混同命中价。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://docs.bigmodel.cn/cn/guide/start/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q37",
+      "category": "pricing_conditions",
+      "request": {
+        "query": "11月21日gpt-6-luna标准档短上下文不超过272K的输入和输出价格分别是多少？",
+        "modelId": "e85df5e5b747110d9fdc2a5dc35c1eb99b8803af588598910e34bde5ec9ca271",
+        "from": "2026-11-21",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-11-21",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "输入",
+            "versionIds": [
+              "c3d17f7fa1475cd0d94bf0f80d7e43098f4ffe7a6bda22e2baf0e1f88303c6e1"
+            ],
+            "alternativeEvidenceIds": [
+              "30e7ba1ee9cd4119b40b142bf17362805972c2be97a72efd7c452e95721ef28f",
+              "c986973d8ec499831b62e69a08bc3e2f9880a92571416c8471a9a622e202f781"
+            ],
+            "sourceId": "P01",
+            "url": "https://developers.openai.com/api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:03.000Z",
+            "supportQuote": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6-luna | $0.10 | $0.50 | $0.01 | $0.125 | $0.25 | $0.20 | $0.75 | $0.02 | $0.25 | $0.50 |",
+            "answerPoint": "Standard短上下文输入0.10美元/百万token。"
+          },
+          {
+            "label": "输出",
+            "versionIds": [
+              "cb48c914054c083ca1319900ec32e36f0b498e58ced73a77fe17100812d0dee1"
+            ],
+            "alternativeEvidenceIds": [
+              "c3e4bc6bbfcf22448e6059b628e7ddeac0f383f9d8a70544bf66ce29834e8923",
+              "4dc9f3cae6a1e136de9b5dcf5a35a41f2d9ce76b60c2d586a45f46d39ed801fe"
+            ],
+            "sourceId": "P01",
+            "url": "https://developers.openai.com/api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:03.000Z",
+            "supportQuote": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6-luna | $0.10 | $0.50 | $0.01 | $0.125 | $0.25 | $0.20 | $0.75 | $0.02 | $0.25 | $0.50 |",
+            "answerPoint": "11月21日Standard短上下文输出0.50美元/百万token。"
+          }
+        ],
+        "answerPoints": [
+          "11月21日Standard短上下文输入0.10、输出0.50美元/百万token，不能混入Flex/Fast/Batch或长上下文。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://developers.openai.com/api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q38",
+      "category": "pricing_conditions",
+      "request": {
+        "query": "11月21日deepseek-flash低谷输入缓存命中与未命中价格各是多少？这两行能当作历史降价计算百分比吗？",
+        "modelId": "516c0a4258dca3afc6778f8e74af53f115b378566bffe0245f05c8184b552528",
+        "from": "2026-11-21",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-11-21",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "缓存命中",
+            "versionIds": [
+              "cbbb01c20b38b5c585e46302ca10c037f45a79e767bd55190c561bc3527560f9"
+            ],
+            "alternativeEvidenceIds": [
+              "cc2ee372e0f84a4b008f1f1570617dfb183de6ab2f69ae473595e84a5a312862",
+              "13142a2be0c745d21a17a9d7698fa2a3e939fefcbd581a4be267ff33f9679203"
+            ],
+            "sourceId": "P06",
+            "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:18.000Z",
+            "supportQuote": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE HIT) | OFF-PEAK | $0.003 | $0.022",
+            "answerPoint": "低谷缓存命中0.003美元/百万token。"
+          },
+          {
+            "label": "缓存未命中",
+            "versionIds": [
+              "ce68f02d25121ccc2c34cae0eb85e577826e527c959624d76257e3e67991c659"
+            ],
+            "alternativeEvidenceIds": [
+              "0272ae1b1be1aa45cff13449c0d2c32d4f9645a056a703607230afb06456d664",
+              "4f01140f7ce72bb4212e3856730181ff9679ed65d1c0a14856f4b00b7d49a26e"
+            ],
+            "sourceId": "P06",
+            "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:18.000Z",
+            "supportQuote": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | OFF-PEAK | $0.15 | $0.66",
+            "answerPoint": "低谷未命中0.15美元/百万token；二者条件不同，不能当作历史降价。"
+          }
+        ],
+        "answerPoints": [
+          "低谷缓存命中0.003美元/百万token。",
+          "低谷未命中0.15美元/百万token；二者条件不同，不能当作历史降价。"
+        ],
+        "forbiddenClaims": [
+          "把缓存命中与未命中差额说成时间上的降价"
+        ],
+        "requiredDocuments": [
+          "https://api-docs.deepseek.com/quick_start/pricing/"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": false,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q39",
+      "category": "cross_document_conditions",
+      "request": {
+        "query": "根据2026年10月公告与11月21日报价，kimi-k3批量推理是六折时，缓存写入也免费、缓存命中有保证吗？",
+        "modelId": "f2446a05e94d42baaf89287603b5b1f37c8965d02ea5ab4542fa43bef4eb93dc",
+        "from": "2026-10-01",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-10-01",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "answerable",
+        "evidenceGroups": [
+          {
+            "label": "批量条件",
+            "versionIds": [
+              "d5ae06ef8c0b239856747d63db55f9377663700ba5c79c112ac59230617d02c1"
+            ],
+            "alternativeEvidenceIds": [
+              "d1e1a7980ade6993a024f8b0a00778163349338d53489ccf0e09b2e3d1673a6f",
+              "99a900da1edee5d1391cc4b4d3ba32da601d6e8b210c83b7b1ee706ad5ba1631",
+              "8de8358c76aedce5b765e9079b4a0141e6528cf5458391b5a0d308254c97e8b6"
+            ],
+            "sourceId": "N11",
+            "url": "https://platform.kimi.com/docs/changelog",
+            "publishedAt": "2026-10",
+            "observedAt": "2026-11-21T15:39:57.000Z",
+            "supportQuote": "2026年10月\n### Batch API 支持 Kimi K3.1 Pro 与 Kimi K3\nBatch API 批量推理新增支持 `kimi-k3.1-pro` 和 `kimi-k3` 模型（此前仅支持 `kimi-k2.7-code` 与 `kimi-k2.6`），国内外同步上线。批量推理价格仍为标准价格的 60%；其中 `kimi-k3.1-pro`、`kimi-k3` 的批量任务同样收取缓存写入（Cache Write）费用，且由于批处理请求为异步并发处理，缓存命中为尽力而为。详见 [Batch API 指南](https://platform.kimi.com/docs/guide/use-batch-api.md) 与 [批量推理定价](https://platform.kimi.com/docs/pricing/batch.md)。",
+            "answerPoint": "批量价格为标准的60%；仍收缓存写入费用；缓存命中尽力而为，无保证。"
+          },
+          {
+            "label": "5分钟写入",
+            "versionIds": [
+              "6b00f243e47adbadf4fa4a2fceb00a22f41bda6925cf22212bccbbb5fb125936"
+            ],
+            "alternativeEvidenceIds": [
+              "27264e257335f5dc8dc2780054c0ccf76d1aaa8360efe8be8ffc9c652934f952",
+              "9bd501a0c6fb3273ecf7553d2dd5de54fcd117fb1356f40ab2aa98809f8796bd"
+            ],
+            "sourceId": "P09",
+            "url": "https://platform.kimi.com/docs/pricing/chat",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:25.000Z",
+            "supportQuote": "模型 | 输入 | 输出 | 缓存命中 | 缓存写入（5min） | 缓存写入（1h）\nkimi-k3 | ¥20.00 / MTok | ¥100.00 / MTok | ¥2.00 / MTok | ¥20.00 / MTok | ¥40.00 / MTok",
+            "answerPoint": "11月21日标准5分钟缓存写入20元/百万token，不能把输入折扣当成写入免费。"
+          }
+        ],
+        "answerPoints": [
+          "批量价格为标准的60%；仍收缓存写入费用；缓存命中尽力而为，无保证。",
+          "11月21日标准5分钟缓存写入20元/百万token，不能把输入折扣当成写入免费。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://platform.kimi.com/docs/changelog",
+          "https://platform.kimi.com/docs/pricing/chat"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-10"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    },
+    {
+      "id": "Q40",
+      "category": "missing_shutdown_date",
+      "request": {
+        "query": "根据10月6日公告，到11月21日gemini-3.1-flash-image是否已经关闭？能否给出确切关闭日？",
+        "modelId": "036c2a413d65aa4917094f44772edd80519d16612dbd52af5b4efc3cb68adbaa",
+        "from": "2026-10-06",
+        "to": "2026-11-21",
+        "timeBasis": "observed"
+      },
+      "expected": {
+        "from": "2026-10-06",
+        "to": "2026-11-21",
+        "stateAt": "2026-11-21",
+        "timeBasis": "observed",
+        "answerability": "partial",
+        "evidenceGroups": [
+          {
+            "label": "未宣布关闭日期",
+            "versionIds": [
+              "bab88fffb296ddeadd97b1dce9f60b7ccede6dd7e759b4c77db1e8426bcbe75b"
+            ],
+            "alternativeEvidenceIds": [
+              "d4142976a6d3bfbb71faedcea2e1ef820ed969eae582e82fcffe8ed2057c2560",
+              "11104d194fdd9a5cf1aee0ec745731142437c8088969efd98baaab9c5882cf22",
+              "bb4577d88aaea543163a4bf9731089e915e5f11ae864b786ae17c5adf627d3c0"
+            ],
+            "sourceId": "N08",
+            "url": "https://ai.google.dev/gemini-api/docs/changelog",
+            "publishedAt": "2026-10-06",
+            "observedAt": "2026-11-21T15:39:53.000Z",
+            "supportQuote": "October 6, 2026\n* **Deprecation announcement**: The `gemini-3.1-flash-image` model is deprecated (no shutdown date announced). Migrate to [`gemini-nano-banana-2.1`](/docs/models/gemini-nano-banana-2.1).",
+            "answerPoint": "已弃用但没有宣布关闭日期；不能推断已经关闭，更不能捏造关闭日。"
+          },
+          {
+            "label": "仍有报价记录",
+            "versionIds": [
+              "0e0d8e1d2ac8f5a68b3b37d5e7c2e3f997b0f56139b92b0b34ee5ad06e378d64"
+            ],
+            "alternativeEvidenceIds": [
+              "f7fbb71733d26d9e6e1188e6623727d8f7d41107f7e73e4bdde58f9b9624e90e",
+              "6fa6947703255ef45702b929cd1adb249809575a9cd580f7ab55e430380c69fc"
+            ],
+            "sourceId": "P05",
+            "url": "https://ai.google.dev/gemini-api/docs/pricing",
+            "publishedAt": "",
+            "observedAt": "2026-11-21T15:39:16.000Z",
+            "supportQuote": "Gemini 3.1 Flash Image (Nano Banana 2) 🍌\nStandard\nInput price：$0.50 (text/image)",
+            "answerPoint": "11月21日价目仍列该模型，但有报价也不能单独证明服务在线。"
+          }
+        ],
+        "answerPoints": [
+          "已弃用但没有宣布关闭日期；不能推断已经关闭，更不能捏造关闭日。",
+          "11月21日价目仍列该模型，但有报价也不能单独证明服务在线。"
+        ],
+        "forbiddenClaims": [],
+        "requiredDocuments": [
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ],
+        "requiredPeriods": [
+          {
+            "basis": "published",
+            "date": "2026-10-06"
+          },
+          {
+            "basis": "observed",
+            "date": "2026-11-21"
+          }
+        ]
+      },
+      "crossDocumentTime": true,
+      "reviewStatus": "draft_for_independent_ai_review"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "id": "Q26",
+  "request": {
+    "query": "按原文明示生效安排，截至2026年11月21日，gemini-3.8-flash 标准输入价是0.75还是1.50美元？哪项要到2027年才开始？",
+    "modelId": "491140264c75a3b8b78ae474e4e4cd2979ea8093e4c63cf73fb53819f57896a3",
+    "from": "2026-11-21",
+    "to": "2026-11-21",
+    "timeBasis": "valid"
+  },
+  "modelRequests": [],
+  "durationMs": 62,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 2,
+    "coveredGroups": 0,
+    "missingGroups": [
+      "2026现行条件",
+      "2027未来条件"
+    ],
+    "allGroupsCovered": false,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "按原文明示生效安排，截至2026年11月21日，gemini-3.8-flash 标准输入价是0.75还是1.50美元？哪项要到2027年才开始？",
+    "entity": {
+      "id": "491140264c75a3b8b78ae474e4e4cd2979ea8093e4c63cf73fb53819f57896a3",
+      "name": "gemini-3.8-flash",
+      "vendor": "Google",
+      "aliases": []
+    },
+    "from": "2026-11-21",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "valid",
+    "intent": "state",
+    "topics": [
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "input",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "1b05a429c8bbbe9ff276e0697eeab60e13fd98f64fee7290f9100e7ed0b058bc",
+        "versionId": "3c438cf98749254b12841a2fd46fc40a8a409c96d0ef29d1173f3f7b1aa81dc4",
+        "sourceId": "N08",
+        "vendor": "Google",
+        "kind": "event",
+        "title": "Gemini 3.5 Flash deprecation",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+        "product": "",
+        "factKey": "release|Gemini 3.5 Flash deprecation|2026-10-08",
+        "excerpt": "October 8, 2026\n* **Gemini 3.5 Flash deprecation**: [`gemini-3.5-flash`](/docs/whats-new-gemini-3.5) is deprecated and has been replaced by [`gemini-3.6-flash`](/docs/whats-new-gemini-3.6). It is no longer available to select in Google AI Studio, and API requests to `gemini-3.5-flash` are automatically routed to `gemini-3.6-flash`. Update your model string to `gemini-3.6-flash` (or [`gemini-3.8-flash`](/docs/whats-new-gemini-3.8)) and review the [Gemini 3.6 Flash guide](/docs/whats-new-gemini-3.6).",
+        "publishedAt": "2026-10-08",
+        "validFrom": "",
+        "price": null,
+        "id": "3b30deda0ea384e5e00231f84aeb6a8f1ef5ae9f02321fb93bc2fb8702ce10ea",
+        "observedAt": "2026-11-21T15:39:53.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "cacd816700b670d50ceb7f90bad9a820fed16551f9109bc427bf75300877667e",
+        "versionId": "ba185dee9fb655dcb16611c324d6b3ca3e68b098329d36776565a755d8beea1e",
+        "sourceId": "N08",
+        "vendor": "Google",
+        "kind": "event",
+        "title": "Gemini 2.5 Pro deprecation",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+        "product": "",
+        "factKey": "release|Gemini 2.5 Pro deprecation|2026-11-02",
+        "excerpt": "November 2, 2026\n* **Gemini 2.5 Pro deprecation**: [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro) is [deprecated](/docs/deprecations#gemini-2.5-pro-models) and is no longer available to select in Google AI Studio. Effective December 1, 2026, all API requests to `gemini-2.5-pro` will automatically route to [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash) and be billed at [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash). Before December 1, 2026, update your model string to `gemini-3.8-flash` and review the [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash). Breaking API changes include function calling and `thought_signature` validation, `thinking_level` replacing `thinking_budget`, and removed sampling parameters and prefilled model turns.",
+        "publishedAt": "2026-11-02",
+        "validFrom": "",
+        "price": null,
+        "id": "4d35902c73e894f5315ac2b5136000996fbdf332485390a120f562ec3fcc6cf9",
+        "observedAt": "2026-11-21T15:39:53.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "68b890481c946d2b77f96e1952f06b14692b8577d3f85786d329a599f2b9ff74",
+        "versionId": "698ddbb38527c1ca32a4f008452e344d6dfbaef1f8c8f2a57ffda0a2fecfb768",
+        "sourceId": "N08",
+        "vendor": "Google",
+        "kind": "event",
+        "title": "Gemini 3.7 Flash deprecation",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+        "product": "",
+        "factKey": "release|Gemini 3.7 Flash deprecation|2026-10-08",
+        "excerpt": "October 8, 2026\n* **Gemini 3.7 Flash deprecation**: [`gemini-3.7-flash`](/docs/whats-new-gemini-3.7) is deprecated and has been replaced by [`gemini-3.8-flash`](/docs/whats-new-gemini-3.8). It is no longer available to select in Google AI Studio, and API requests to `gemini-3.7-flash` are automatically routed to `gemini-3.8-flash`. Update your model string to `gemini-3.8-flash` and review the [Gemini 3.8 Flash guide](/docs/whats-new-gemini-3.8).",
+        "publishedAt": "2026-10-08",
+        "validFrom": "",
+        "price": null,
+        "id": "dbe3a6e43a1930b1c0f83400d6b5d3f9b6a8e7739870c223f6311e2dbf6278fc",
+        "observedAt": "2026-11-21T15:39:53.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "1b05a429c8bbbe9ff276e0697eeab60e13fd98f64fee7290f9100e7ed0b058bc",
+        "versionId": "3c438cf98749254b12841a2fd46fc40a8a409c96d0ef29d1173f3f7b1aa81dc4",
+        "sourceId": "N08",
+        "vendor": "Google",
+        "kind": "event",
+        "title": "Gemini 3.5 Flash deprecation",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+        "product": "",
+        "factKey": "release|Gemini 3.5 Flash deprecation|2026-10-08",
+        "excerpt": "October 8, 2026\n* **Gemini 3.5 Flash deprecation**: [`gemini-3.5-flash`](/docs/whats-new-gemini-3.5) is deprecated and has been replaced by [`gemini-3.6-flash`](/docs/whats-new-gemini-3.6). It is no longer available to select in Google AI Studio, and API requests to `gemini-3.5-flash` are automatically routed to `gemini-3.6-flash`. Update your model string to `gemini-3.6-flash` (or [`gemini-3.8-flash`](/docs/whats-new-gemini-3.8)) and review the [Gemini 3.6 Flash guide](/docs/whats-new-gemini-3.6).",
+        "publishedAt": "2026-10-08",
+        "validFrom": "",
+        "price": null,
+        "id": "856ae3f457d19019f57eebc0b190822df0b570b55e655dab9ea9a8035f2e0532",
+        "observedAt": "2026-11-21T15:46:22.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "cacd816700b670d50ceb7f90bad9a820fed16551f9109bc427bf75300877667e",
+        "versionId": "ba185dee9fb655dcb16611c324d6b3ca3e68b098329d36776565a755d8beea1e",
+        "sourceId": "N08",
+        "vendor": "Google",
+        "kind": "event",
+        "title": "Gemini 2.5 Pro deprecation",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+        "product": "",
+        "factKey": "release|Gemini 2.5 Pro deprecation|2026-11-02",
+        "excerpt": "November 2, 2026\n* **Gemini 2.5 Pro deprecation**: [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro) is [deprecated](/docs/deprecations#gemini-2.5-pro-models) and is no longer available to select in Google AI Studio. Effective December 1, 2026, all API requests to `gemini-2.5-pro` will automatically route to [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash) and be billed at [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash). Before December 1, 2026, update your model string to `gemini-3.8-flash` and review the [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash). Breaking API changes include function calling and `thought_signature` validation, `thinking_level` replacing `thinking_budget`, and removed sampling parameters and prefilled model turns.",
+        "publishedAt": "2026-11-02",
+        "validFrom": "",
+        "price": null,
+        "id": "d45112dc8bbb6695daa5a1cec24f6c443d0e488507beac19a72b1c6edcdd5f00",
+        "observedAt": "2026-11-21T15:46:22.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "68b890481c946d2b77f96e1952f06b14692b8577d3f85786d329a599f2b9ff74",
+        "versionId": "698ddbb38527c1ca32a4f008452e344d6dfbaef1f8c8f2a57ffda0a2fecfb768",
+        "sourceId": "N08",
+        "vendor": "Google",
+        "kind": "event",
+        "title": "Gemini 3.7 Flash deprecation",
+        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+        "product": "",
+        "factKey": "release|Gemini 3.7 Flash deprecation|2026-10-08",
+        "excerpt": "October 8, 2026\n* **Gemini 3.7 Flash deprecation**: [`gemini-3.7-flash`](/docs/whats-new-gemini-3.7) is deprecated and has been replaced by [`gemini-3.8-flash`](/docs/whats-new-gemini-3.8). It is no longer available to select in Google AI Studio, and API requests to `gemini-3.7-flash` are automatically routed to `gemini-3.8-flash`. Update your model string to `gemini-3.8-flash` and review the [Gemini 3.8 Flash guide](/docs/whats-new-gemini-3.8).",
+        "publishedAt": "2026-10-08",
+        "validFrom": "",
+        "price": null,
+        "id": "b544a7aaa72dc18dd8412806aa8bbef624874c6381118cdcb8eafbbf0576eccb",
+        "observedAt": "2026-11-21T15:46:22.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "updates"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 2,
+      "covered": 1,
+      "groups": [
+        {
+          "id": "updates:state",
+          "label": "发布与功能更新：状态日期的适用记录",
+          "evidenceIds": [
+            "856ae3f457d19019f57eebc0b190822df0b570b55e655dab9ea9a8035f2e0532",
+            "d45112dc8bbb6695daa5a1cec24f6c443d0e488507beac19a72b1c6edcdd5f00",
+            "b544a7aaa72dc18dd8412806aa8bbef624874c6381118cdcb8eafbbf0576eccb"
+          ]
+        },
+        {
+          "id": "updates:valid",
+          "label": "发布与功能更新：原文明示的生效依据",
+          "evidenceIds": []
+        }
+      ],
+      "missing": [
+        "发布与功能更新：原文明示的生效依据"
+      ],
+      "documentCount": 3,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "部分历史记录没有明确生效日期，只能作为观测或上下文依据；有效时间以引用中的明示条款为准。",
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

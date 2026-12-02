@@ -13,6 +13,7 @@ import { ModelsPage } from "./pages/ModelsPage";
 import { ModelDetailPage } from "./pages/ModelDetailPage";
 import { ReviewsPage } from "./pages/ReviewsPage";
 import { EventLibraryPage } from "./pages/EventLibraryPage";
+import { TemporalAskPage } from "./pages/TemporalAskPage";
 import "./styles.css";
 
 createRoot(document.getElementById("root")!).render(
@@ -31,6 +32,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/models/:id" element={<ModelDetailPage />} />
         <Route path="/reviews" element={<ReviewsPage />} />
         <Route path="/library" element={<EventLibraryPage />} />
+        <Route path="/ask" element={<TemporalAskPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

@@ -1,0 +1,736 @@
+{
+  "id": "Q34",
+  "request": {
+    "query": "11月21日deepseek-v4-pro标准高峰输入缓存未命中价格是多少？不要误用同表deepseek-flash列。",
+    "modelId": "be864a2f948545d9e5e75bb72edc402d1277d02f1c85a67124414c3f80f5011f",
+    "from": "2026-11-21",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 66,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 1,
+    "coveredGroups": 1,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "11月21日deepseek-v4-pro标准高峰输入缓存未命中价格是多少？不要误用同表deepseek-flash列。",
+    "entity": {
+      "id": "be864a2f948545d9e5e75bb72edc402d1277d02f1c85a67124414c3f80f5011f",
+      "name": "deepseek-v4-pro",
+      "vendor": "DeepSeek",
+      "aliases": []
+    },
+    "from": "2026-11-21",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "state",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      }
+    ],
+    "metric": "cache",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "ce68f02d25121ccc2c34cae0eb85e577826e527c959624d76257e3e67991c659",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-flash · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-flash",
+        "factKey": "deepseek-flash|标准|输入（缓存未命中）|低谷时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | OFF-PEAK | $0.15 | $0.66",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.15,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存未命中）",
+          "tier": "标准",
+          "condition": "低谷时段",
+          "quota": ""
+        },
+        "id": "0272ae1b1be1aa45cff13449c0d2c32d4f9645a056a703607230afb06456d664",
+        "observedAt": "2026-11-21T15:39:18.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "ce68f02d25121ccc2c34cae0eb85e577826e527c959624d76257e3e67991c659",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-flash · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-flash",
+        "factKey": "deepseek-flash|标准|输入（缓存未命中）|低谷时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | OFF-PEAK | $0.15 | $0.66",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.15,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存未命中）",
+          "tier": "标准",
+          "condition": "低谷时段",
+          "quota": ""
+        },
+        "id": "4f01140f7ce72bb4212e3856730181ff9679ed65d1c0a14856f4b00b7d49a26e",
+        "observedAt": "2026-11-21T15:42:06.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "2db162d9d39331f74316d873c6fd182510c651925988bf83b551a506959ad1df",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-v4-pro · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-v4-pro",
+        "factKey": "deepseek-v4-pro|标准|输入（缓存未命中）|低谷时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | OFF-PEAK | $0.15 | $0.66",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.66,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存未命中）",
+          "tier": "标准",
+          "condition": "低谷时段",
+          "quota": ""
+        },
+        "id": "0c281603576c78cc549778a1b039ba79365b76812dd6b1873409af2695da297a",
+        "observedAt": "2026-11-21T15:39:18.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "2db162d9d39331f74316d873c6fd182510c651925988bf83b551a506959ad1df",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-v4-pro · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-v4-pro",
+        "factKey": "deepseek-v4-pro|标准|输入（缓存未命中）|低谷时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | OFF-PEAK | $0.15 | $0.66",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.66,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存未命中）",
+          "tier": "标准",
+          "condition": "低谷时段",
+          "quota": ""
+        },
+        "id": "695526ad9d873e015f60a2b8c5c7314b4797640109b43629121601a52126fc7f",
+        "observedAt": "2026-11-21T15:42:06.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "498ce215b47e6e9b74715774369a0c06750f97895526705729c7ef064cce8e39",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-flash · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-flash",
+        "factKey": "deepseek-flash|标准|输入（缓存未命中）|高峰时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | PEAK | $0.3 | $1.32\nPeak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.3,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存未命中）",
+          "tier": "标准",
+          "condition": "高峰时段",
+          "quota": ""
+        },
+        "id": "345b3609a60a5330a48899e0731ddfcd78f7f0ab07098477fc0c066116dc82da",
+        "observedAt": "2026-11-21T15:39:18.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "498ce215b47e6e9b74715774369a0c06750f97895526705729c7ef064cce8e39",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-flash · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-flash",
+        "factKey": "deepseek-flash|标准|输入（缓存未命中）|高峰时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | PEAK | $0.3 | $1.32\nPeak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.3,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存未命中）",
+          "tier": "标准",
+          "condition": "高峰时段",
+          "quota": ""
+        },
+        "id": "e6a0585574871b09784bb95a871ea37d455426d7cef89edbce92c8f4d223b175",
+        "observedAt": "2026-11-21T15:42:06.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "a0abeeecd260494374d93b685070bcf841ec46207252451344d2f9039e22b624",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-flash · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-flash",
+        "factKey": "deepseek-flash|标准|输入（缓存命中）|高峰时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE HIT) | PEAK | $0.006 | $0.044\nPeak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.006,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存命中）",
+          "tier": "标准",
+          "condition": "高峰时段",
+          "quota": ""
+        },
+        "id": "35aeac67cd2a3b5425740d8e1fa3445cdcd1e01cbd3b3096c04480da101b8b73",
+        "observedAt": "2026-11-21T15:39:18.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "a0abeeecd260494374d93b685070bcf841ec46207252451344d2f9039e22b624",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-flash · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-flash",
+        "factKey": "deepseek-flash|标准|输入（缓存命中）|高峰时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE HIT) | PEAK | $0.006 | $0.044\nPeak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.006,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存命中）",
+          "tier": "标准",
+          "condition": "高峰时段",
+          "quota": ""
+        },
+        "id": "8aedaf4135daa825206fda594ad25b9b562300e4b4560114aad3110b5a3cc1e0",
+        "observedAt": "2026-11-21T15:42:06.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "f1c93750305ddba4db2b86e8abd3253c82250470e79edc694647f58b726279a3",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-v4-pro · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-v4-pro",
+        "factKey": "deepseek-v4-pro|标准|输入（缓存命中）|高峰时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE HIT) | PEAK | $0.006 | $0.044\nPeak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.044,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存命中）",
+          "tier": "标准",
+          "condition": "高峰时段",
+          "quota": ""
+        },
+        "id": "93663e40e00f741d430a3c0ecdc8c940f9c194b0e358a7a41ccb09e17a7bf2f8",
+        "observedAt": "2026-11-21T15:39:18.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "f1c93750305ddba4db2b86e8abd3253c82250470e79edc694647f58b726279a3",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-v4-pro · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-v4-pro",
+        "factKey": "deepseek-v4-pro|标准|输入（缓存命中）|高峰时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE HIT) | PEAK | $0.006 | $0.044\nPeak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.044,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存命中）",
+          "tier": "标准",
+          "condition": "高峰时段",
+          "quota": ""
+        },
+        "id": "0535127b44fea2c96f773dc9d51834ea6dcc4e0fdc608b96a8475c6642d04e8d",
+        "observedAt": "2026-11-21T15:42:06.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "c63aef7df532e2a1e7187105000954bad3c937ce8c5e33b479fdbb5d47249d7c",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-v4-pro · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-v4-pro",
+        "factKey": "deepseek-v4-pro|标准|输入（缓存未命中）|高峰时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | PEAK | $0.3 | $1.32\nPeak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 1.32,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存未命中）",
+          "tier": "标准",
+          "condition": "高峰时段",
+          "quota": ""
+        },
+        "id": "a14c84a62aa42e7ac735ac5450d2a3cc0129837ba9deb2185400623693713fdf",
+        "observedAt": "2026-11-21T15:39:18.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "c63aef7df532e2a1e7187105000954bad3c937ce8c5e33b479fdbb5d47249d7c",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-v4-pro · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-v4-pro",
+        "factKey": "deepseek-v4-pro|标准|输入（缓存未命中）|高峰时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE MISS) | PEAK | $0.3 | $1.32\nPeak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays.",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 1.32,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存未命中）",
+          "tier": "标准",
+          "condition": "高峰时段",
+          "quota": ""
+        },
+        "id": "1231bc6683751550ba40c58f773a83d764e29c7dc8fddb63390e3bb17070467a",
+        "observedAt": "2026-11-21T15:42:06.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "af9d0a2d34f6bd7ae07c3ed639412e4ada08805423c4d363929ddd7047c7b2f8",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-v4-pro · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-v4-pro",
+        "factKey": "deepseek-v4-pro|标准|输入（缓存命中）|低谷时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE HIT) | OFF-PEAK | $0.003 | $0.022",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.022,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存命中）",
+          "tier": "标准",
+          "condition": "低谷时段",
+          "quota": ""
+        },
+        "id": "af0fc788973d14630b2177717c5034cf86bb323d5736c8f16dc0ea8c284ee32b",
+        "observedAt": "2026-11-21T15:39:18.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "af9d0a2d34f6bd7ae07c3ed639412e4ada08805423c4d363929ddd7047c7b2f8",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-v4-pro · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-v4-pro",
+        "factKey": "deepseek-v4-pro|标准|输入（缓存命中）|低谷时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE HIT) | OFF-PEAK | $0.003 | $0.022",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.022,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存命中）",
+          "tier": "标准",
+          "condition": "低谷时段",
+          "quota": ""
+        },
+        "id": "6676f313a4c3d455f391617c9fd50b3700d35772bd1bef43918e8ce3c8c3bb03",
+        "observedAt": "2026-11-21T15:42:06.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "cbbb01c20b38b5c585e46302ca10c037f45a79e767bd55190c561bc3527560f9",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-flash · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-flash",
+        "factKey": "deepseek-flash|标准|输入（缓存命中）|低谷时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE HIT) | OFF-PEAK | $0.003 | $0.022",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.003,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存命中）",
+          "tier": "标准",
+          "condition": "低谷时段",
+          "quota": ""
+        },
+        "id": "cc2ee372e0f84a4b008f1f1570617dfb183de6ab2f69ae473595e84a5a312862",
+        "observedAt": "2026-11-21T15:39:18.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "baseline"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "06373db2ab3fce76483d3915e7df79e4f7b9726f52d71ed0b8b031b321170379",
+        "versionId": "cbbb01c20b38b5c585e46302ca10c037f45a79e767bd55190c561bc3527560f9",
+        "sourceId": "P06",
+        "vendor": "DeepSeek",
+        "kind": "price",
+        "title": "deepseek-flash · 模型与价格",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "product": "deepseek-flash",
+        "factKey": "deepseek-flash|标准|输入（缓存命中）|低谷时段",
+        "excerpt": "MODEL | deepseek-flash | deepseek-v4-pro\nPRICING | 1M INPUT TOKENS (CACHE HIT) | OFF-PEAK | $0.003 | $0.022",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 0.003,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入（缓存命中）",
+          "tier": "标准",
+          "condition": "低谷时段",
+          "quota": ""
+        },
+        "id": "13142a2be0c745d21a17a9d7698fa2a3e939fefcbd581a4be267ff33f9679203",
+        "observedAt": "2026-11-21T15:42:06.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      }
+    ],
+    "calculations": [
+      {
+        "id": "e989295be3036d31",
+        "label": "deepseek-flash · 标准 · 输入（缓存未命中） · 低谷时段",
+        "before": 0.15,
+        "after": 0.15,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "0272ae1b1be1aa45cff13449c0d2c32d4f9645a056a703607230afb06456d664",
+          "4f01140f7ce72bb4212e3856730181ff9679ed65d1c0a14856f4b00b7d49a26e"
+        ]
+      },
+      {
+        "id": "c525245e181ba4a8",
+        "label": "deepseek-v4-pro · 标准 · 输入（缓存未命中） · 低谷时段",
+        "before": 0.66,
+        "after": 0.66,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "0c281603576c78cc549778a1b039ba79365b76812dd6b1873409af2695da297a",
+          "695526ad9d873e015f60a2b8c5c7314b4797640109b43629121601a52126fc7f"
+        ]
+      },
+      {
+        "id": "338ce9f4177d6e68",
+        "label": "deepseek-flash · 标准 · 输入（缓存未命中） · 高峰时段",
+        "before": 0.3,
+        "after": 0.3,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "345b3609a60a5330a48899e0731ddfcd78f7f0ab07098477fc0c066116dc82da",
+          "e6a0585574871b09784bb95a871ea37d455426d7cef89edbce92c8f4d223b175"
+        ]
+      },
+      {
+        "id": "700c99b1240f386d",
+        "label": "deepseek-flash · 标准 · 输入（缓存命中） · 高峰时段",
+        "before": 0.006,
+        "after": 0.006,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "35aeac67cd2a3b5425740d8e1fa3445cdcd1e01cbd3b3096c04480da101b8b73",
+          "8aedaf4135daa825206fda594ad25b9b562300e4b4560114aad3110b5a3cc1e0"
+        ]
+      },
+      {
+        "id": "a1d14742685e1b76",
+        "label": "deepseek-v4-pro · 标准 · 输入（缓存命中） · 高峰时段",
+        "before": 0.044,
+        "after": 0.044,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "93663e40e00f741d430a3c0ecdc8c940f9c194b0e358a7a41ccb09e17a7bf2f8",
+          "0535127b44fea2c96f773dc9d51834ea6dcc4e0fdc608b96a8475c6642d04e8d"
+        ]
+      },
+      {
+        "id": "d0f17c84d4fd2fbb",
+        "label": "deepseek-v4-pro · 标准 · 输入（缓存未命中） · 高峰时段",
+        "before": 1.32,
+        "after": 1.32,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "a14c84a62aa42e7ac735ac5450d2a3cc0129837ba9deb2185400623693713fdf",
+          "1231bc6683751550ba40c58f773a83d764e29c7dc8fddb63390e3bb17070467a"
+        ]
+      },
+      {
+        "id": "e02a2776fe821493",
+        "label": "deepseek-v4-pro · 标准 · 输入（缓存命中） · 低谷时段",
+        "before": 0.022,
+        "after": 0.022,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "af0fc788973d14630b2177717c5034cf86bb323d5736c8f16dc0ea8c284ee32b",
+          "6676f313a4c3d455f391617c9fd50b3700d35772bd1bef43918e8ce3c8c3bb03"
+        ]
+      },
+      {
+        "id": "182ebe971317e3c6",
+        "label": "deepseek-flash · 标准 · 输入（缓存命中） · 低谷时段",
+        "before": 0.003,
+        "after": 0.003,
+        "delta": 0,
+        "percent": 0,
+        "currency": "USD",
+        "unit": "每百万 token",
+        "evidenceIds": [
+          "cc2ee372e0f84a4b008f1f1570617dfb183de6ab2f69ae473595e84a5a312862",
+          "13142a2be0c745d21a17a9d7698fa2a3e939fefcbd581a4be267ff33f9679203"
+        ]
+      }
+    ],
+    "coverage": {
+      "required": 1,
+      "covered": 1,
+      "groups": [
+        {
+          "id": "price:state",
+          "label": "价格变化：状态日期的适用记录",
+          "evidenceIds": [
+            "4f01140f7ce72bb4212e3856730181ff9679ed65d1c0a14856f4b00b7d49a26e",
+            "695526ad9d873e015f60a2b8c5c7314b4797640109b43629121601a52126fc7f",
+            "e6a0585574871b09784bb95a871ea37d455426d7cef89edbce92c8f4d223b175",
+            "8aedaf4135daa825206fda594ad25b9b562300e4b4560114aad3110b5a3cc1e0",
+            "0535127b44fea2c96f773dc9d51834ea6dcc4e0fdc608b96a8475c6642d04e8d",
+            "1231bc6683751550ba40c58f773a83d764e29c7dc8fddb63390e3bb17070467a",
+            "6676f313a4c3d455f391617c9fd50b3700d35772bd1bef43918e8ce3c8c3bb03",
+            "13142a2be0c745d21a17a9d7698fa2a3e939fefcbd581a4be267ff33f9679203"
+          ]
+        }
+      ],
+      "missing": [],
+      "documentCount": 1,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "Q36",
+  "request": {
+    "query": "11月21日智谱官方GLM-5.2的输入、输出及缓存命中价分别是多少？",
+    "modelId": "8667d8ecab09b6b241ac41ae9a16481a9098f56686e08b57ca197646503acbcd",
+    "from": "2026-11-21",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 74,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 3,
+    "coveredGroups": 2,
+    "missingGroups": [
+      "缓存命中"
+    ],
+    "allGroupsCovered": false,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "11月21日智谱官方GLM-5.2的输入、输出及缓存命中价分别是多少？",
+    "entity": {
+      "id": "8667d8ecab09b6b241ac41ae9a16481a9098f56686e08b57ca197646503acbcd",
+      "name": "GLM-5.2",
+      "vendor": "智谱",
+      "aliases": []
+    },
+    "from": "2026-11-21",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "state",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      }
+    ],
+    "metric": "cache",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "1cc13a82bc677d4dfb499d39db0e0a0194448c7447613069ec0b27a8cc41bc3c",
+        "versionId": "bcbe36b10f7ef1a44364e58c6776cd742245596427625432c4c50f18af7c0a10",
+        "sourceId": "P10",
+        "vendor": "智谱",
+        "kind": "price",
+        "title": "GLM-5.2 · API 定价",
+        "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "product": "GLM-5.2",
+        "factKey": "GLM-5.2|标准|输入|",
+        "excerpt": "文本模型\n| 模型名称 | 上下文 | 输入单价（元/百万 Tokens） | 输出单价（元/百万 Tokens） | 缓存存储（元/百万 Tokens/小时） | 缓存命中（元/百万 Tokens） |\n| GLM-5.2 | 1M | 8 | 28 | 限时免费 | 2 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 8,
+          "currency": "CNY",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "标准",
+          "condition": "",
+          "quota": ""
+        },
+        "id": "031972a0309cb63e89ad0d1d8776ee51f4b2bfca4ea93662575b43a7be595767",
+        "observedAt": "2026-11-21T15:39:27.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "baseline",
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "1cc13a82bc677d4dfb499d39db0e0a0194448c7447613069ec0b27a8cc41bc3c",
+        "versionId": "3887de488b0c38fe2b6e70d2943b4f0a5a560c6e77abbcd783ab7234d44be8c8",
+        "sourceId": "P10",
+        "vendor": "智谱",
+        "kind": "price",
+        "title": "GLM-5.2 · API 定价",
+        "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "product": "GLM-5.2",
+        "factKey": "GLM-5.2|标准|输出|",
+        "excerpt": "文本模型\n| 模型名称 | 上下文 | 输入单价（元/百万 Tokens） | 输出单价（元/百万 Tokens） | 缓存存储（元/百万 Tokens/小时） | 缓存命中（元/百万 Tokens） |\n| GLM-5.2 | 1M | 8 | 28 | 限时免费 | 2 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 28,
+          "currency": "CNY",
+          "unit": "每百万 token",
+          "metric": "输出",
+          "tier": "标准",
+          "condition": "",
+          "quota": ""
+        },
+        "id": "a1fd719bc19e6b5b541af339da5fd3c89240a744c8f56d778cd880aab137b779",
+        "observedAt": "2026-11-21T15:39:27.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "baseline",
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 1,
+      "covered": 1,
+      "groups": [
+        {
+          "id": "price:state",
+          "label": "价格变化：状态日期的适用记录",
+          "evidenceIds": [
+            "031972a0309cb63e89ad0d1d8776ee51f4b2bfca4ea93662575b43a7be595767",
+            "a1fd719bc19e6b5b541af339da5fd3c89240a744c8f56d778cd880aab137b779"
+          ]
+        }
+      ],
+      "missing": [],
+      "documentCount": 1,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

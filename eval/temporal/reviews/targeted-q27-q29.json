@@ -1,0 +1,8 @@
+{
+  "reviewer": "independent_ai_agent_real_history_map",
+  "datasetId": "real-history-pilot40-v1.2",
+  "items": [
+    {"id":"Q27","sourceRun":"targeted-repair","answeredPoints":1,"totalPoints":1,"supportedClaims":3,"totalClaims":3,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true,"issues":[],"notes":"定点复测移除了不改变标准输入价的无依据关系推断。"},
+    {"id":"Q29","sourceRun":"delivery-results (targeted-repair原始响应重放)","answeredPoints":1,"totalPoints":1,"supportedClaims":3,"totalClaims":3,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true,"issues":[],"notes":"1M=100万单位换写误拒修复后原响应通过。仅说明12月2日早于12月3日计划日、实际执行未核验；RSS与GA旁支事实也有支持，没有不影响关系推断。"}
+  ]
+}

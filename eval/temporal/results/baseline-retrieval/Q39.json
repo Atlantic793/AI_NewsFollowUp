@@ -1,0 +1,377 @@
+{
+  "id": "Q39",
+  "request": {
+    "query": "根据2026年10月公告与11月21日报价，kimi-k3批量推理是六折时，缓存写入也免费、缓存命中有保证吗？",
+    "modelId": "f2446a05e94d42baaf89287603b5b1f37c8965d02ea5ab4542fa43bef4eb93dc",
+    "from": "2026-10-01",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 61,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 2,
+    "coveredGroups": 2,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "根据2026年10月公告与11月21日报价，kimi-k3批量推理是六折时，缓存写入也免费、缓存命中有保证吗？",
+    "entity": {
+      "id": "f2446a05e94d42baaf89287603b5b1f37c8965d02ea5ab4542fa43bef4eb93dc",
+      "name": "kimi-k3",
+      "vendor": "月之暗面",
+      "aliases": []
+    },
+    "from": "2026-10-01",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "changes",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      },
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "cache",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "0961c597d742c7b997dabc4ea9606b08e692ce448ddd8216cd966ab2c0d70dfb",
+        "versionId": "bcac39d5c93c9feb72836c81b0cdce5e2009bdbf9708b1aa604709c26e84054c",
+        "sourceId": "P09",
+        "vendor": "月之暗面",
+        "kind": "price",
+        "title": "kimi-k3 · Kimi 模型推理定价",
+        "url": "https://platform.kimi.com/docs/pricing/chat",
+        "product": "kimi-k3",
+        "factKey": "kimi-k3|标准|缓存读取|",
+        "excerpt": "模型 | 输入 | 输出 | 缓存命中 | 缓存写入（5min） | 缓存写入（1h）\nkimi-k3 | ¥20.00 / MTok | ¥100.00 / MTok | ¥2.00 / MTok | ¥20.00 / MTok | ¥40.00 / MTok",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 2,
+          "currency": "CNY",
+          "unit": "每百万 token",
+          "metric": "缓存读取",
+          "tier": "标准",
+          "condition": "",
+          "quota": ""
+        },
+        "id": "3b1847e1ef5f1ed64502e730f090eea69f69e349fbd86d920871a083d00ef2ae",
+        "observedAt": "2026-11-21T15:42:21.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "ab6488c2883777fdaacbb94219330ac9b2ca427c317396a291371156dc50c6e6",
+        "versionId": "d5ae06ef8c0b239856747d63db55f9377663700ba5c79c112ac59230617d02c1",
+        "sourceId": "N11",
+        "vendor": "月之暗面",
+        "kind": "event",
+        "title": "Batch API 支持 Kimi K3.1 Pro 与 Kimi K3",
+        "url": "https://platform.kimi.com/docs/changelog",
+        "product": "",
+        "factKey": "release|Batch API 支持 Kimi K3.1 Pro 与 Kimi K3|2026-10",
+        "excerpt": "2026年10月\n### Batch API 支持 Kimi K3.1 Pro 与 Kimi K3\nBatch API 批量推理新增支持 `kimi-k3.1-pro` 和 `kimi-k3` 模型（此前仅支持 `kimi-k2.7-code` 与 `kimi-k2.6`），国内外同步上线。批量推理价格仍为标准价格的 60%；其中 `kimi-k3.1-pro`、`kimi-k3` 的批量任务同样收取缓存写入（Cache Write）费用，且由于批处理请求为异步并发处理，缓存命中为尽力而为。详见 [Batch API 指南](https://platform.kimi.com/docs/guide/use-batch-api.md) 与 [批量推理定价](https://platform.kimi.com/docs/pricing/batch.md)。",
+        "publishedAt": "2026-10",
+        "validFrom": "",
+        "price": null,
+        "id": "8de8358c76aedce5b765e9079b4a0141e6528cf5458391b5a0d308254c97e8b6",
+        "observedAt": "2026-11-21T15:46:55.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price",
+          "updates"
+        ]
+      },
+      {
+        "documentId": "ab6488c2883777fdaacbb94219330ac9b2ca427c317396a291371156dc50c6e6",
+        "versionId": "d5ae06ef8c0b239856747d63db55f9377663700ba5c79c112ac59230617d02c1",
+        "sourceId": "N11",
+        "vendor": "月之暗面",
+        "kind": "event",
+        "title": "Batch API 支持 Kimi K3.1 Pro 与 Kimi K3",
+        "url": "https://platform.kimi.com/docs/changelog",
+        "product": "",
+        "factKey": "release|Batch API 支持 Kimi K3.1 Pro 与 Kimi K3|2026-10",
+        "excerpt": "2026年10月\n### Batch API 支持 Kimi K3.1 Pro 与 Kimi K3\nBatch API 批量推理新增支持 `kimi-k3.1-pro` 和 `kimi-k3` 模型（此前仅支持 `kimi-k2.7-code` 与 `kimi-k2.6`），国内外同步上线。批量推理价格仍为标准价格的 60%；其中 `kimi-k3.1-pro`、`kimi-k3` 的批量任务同样收取缓存写入（Cache Write）费用，且由于批处理请求为异步并发处理，缓存命中为尽力而为。详见 [Batch API 指南](https://platform.kimi.com/docs/guide/use-batch-api.md) 与 [批量推理定价](https://platform.kimi.com/docs/pricing/batch.md)。",
+        "publishedAt": "2026-10",
+        "validFrom": "",
+        "price": null,
+        "id": "d1e1a7980ade6993a024f8b0a00778163349338d53489ccf0e09b2e3d1673a6f",
+        "observedAt": "2026-11-21T15:39:57.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "context"
+        ],
+        "topics": [
+          "price",
+          "updates"
+        ]
+      },
+      {
+        "documentId": "0961c597d742c7b997dabc4ea9606b08e692ce448ddd8216cd966ab2c0d70dfb",
+        "versionId": "bcac39d5c93c9feb72836c81b0cdce5e2009bdbf9708b1aa604709c26e84054c",
+        "sourceId": "P09",
+        "vendor": "月之暗面",
+        "kind": "price",
+        "title": "kimi-k3 · Kimi 模型推理定价",
+        "url": "https://platform.kimi.com/docs/pricing/chat",
+        "product": "kimi-k3",
+        "factKey": "kimi-k3|标准|缓存读取|",
+        "excerpt": "模型 | 输入 | 输出 | 缓存命中 | 缓存写入（5min） | 缓存写入（1h）\nkimi-k3 | ¥20.00 / MTok | ¥100.00 / MTok | ¥2.00 / MTok | ¥20.00 / MTok | ¥40.00 / MTok",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 2,
+          "currency": "CNY",
+          "unit": "每百万 token",
+          "metric": "缓存读取",
+          "tier": "标准",
+          "condition": "",
+          "quota": ""
+        },
+        "id": "0919e0866f13849beaa17af13d62b78e2ec3e490260ba8320397ffb1dd7c3a59",
+        "observedAt": "2026-11-21T15:39:25.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "change"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "0961c597d742c7b997dabc4ea9606b08e692ce448ddd8216cd966ab2c0d70dfb",
+        "versionId": "6b00f243e47adbadf4fa4a2fceb00a22f41bda6925cf22212bccbbb5fb125936",
+        "sourceId": "P09",
+        "vendor": "月之暗面",
+        "kind": "price",
+        "title": "kimi-k3 · Kimi 模型推理定价",
+        "url": "https://platform.kimi.com/docs/pricing/chat",
+        "product": "kimi-k3",
+        "factKey": "kimi-k3|标准|缓存写入（5min）|",
+        "excerpt": "模型 | 输入 | 输出 | 缓存命中 | 缓存写入（5min） | 缓存写入（1h）\nkimi-k3 | ¥20.00 / MTok | ¥100.00 / MTok | ¥2.00 / MTok | ¥20.00 / MTok | ¥40.00 / MTok",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 20,
+          "currency": "CNY",
+          "unit": "每百万 token",
+          "metric": "缓存写入（5min）",
+          "tier": "标准",
+          "condition": "",
+          "quota": ""
+        },
+        "id": "9bd501a0c6fb3273ecf7553d2dd5de54fcd117fb1356f40ab2aa98809f8796bd",
+        "observedAt": "2026-11-21T15:42:21.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "0961c597d742c7b997dabc4ea9606b08e692ce448ddd8216cd966ab2c0d70dfb",
+        "versionId": "6b00f243e47adbadf4fa4a2fceb00a22f41bda6925cf22212bccbbb5fb125936",
+        "sourceId": "P09",
+        "vendor": "月之暗面",
+        "kind": "price",
+        "title": "kimi-k3 · Kimi 模型推理定价",
+        "url": "https://platform.kimi.com/docs/pricing/chat",
+        "product": "kimi-k3",
+        "factKey": "kimi-k3|标准|缓存写入（5min）|",
+        "excerpt": "模型 | 输入 | 输出 | 缓存命中 | 缓存写入（5min） | 缓存写入（1h）\nkimi-k3 | ¥20.00 / MTok | ¥100.00 / MTok | ¥2.00 / MTok | ¥20.00 / MTok | ¥40.00 / MTok",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 20,
+          "currency": "CNY",
+          "unit": "每百万 token",
+          "metric": "缓存写入（5min）",
+          "tier": "标准",
+          "condition": "",
+          "quota": ""
+        },
+        "id": "27264e257335f5dc8dc2780054c0ccf76d1aaa8360efe8be8ffc9c652934f952",
+        "observedAt": "2026-11-21T15:39:25.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "change"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "0961c597d742c7b997dabc4ea9606b08e692ce448ddd8216cd966ab2c0d70dfb",
+        "versionId": "0b1bafab9416c2c4bd3f3257f684a15f0bc0d2b0c65e71127d26850985bd5d4b",
+        "sourceId": "P09",
+        "vendor": "月之暗面",
+        "kind": "price",
+        "title": "kimi-k3 · Kimi 模型推理定价",
+        "url": "https://platform.kimi.com/docs/pricing/chat",
+        "product": "kimi-k3",
+        "factKey": "kimi-k3|标准|缓存写入（1h）|",
+        "excerpt": "模型 | 输入 | 输出 | 缓存命中 | 缓存写入（5min） | 缓存写入（1h）\nkimi-k3 | ¥20.00 / MTok | ¥100.00 / MTok | ¥2.00 / MTok | ¥20.00 / MTok | ¥40.00 / MTok",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 40,
+          "currency": "CNY",
+          "unit": "每百万 token",
+          "metric": "缓存写入（1h）",
+          "tier": "标准",
+          "condition": "",
+          "quota": ""
+        },
+        "id": "a21045acc7b95cf09b905a99c65dec6110e9fdb822433e48d3080856e18e4a39",
+        "observedAt": "2026-11-21T15:42:21.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "end"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "0961c597d742c7b997dabc4ea9606b08e692ce448ddd8216cd966ab2c0d70dfb",
+        "versionId": "0b1bafab9416c2c4bd3f3257f684a15f0bc0d2b0c65e71127d26850985bd5d4b",
+        "sourceId": "P09",
+        "vendor": "月之暗面",
+        "kind": "price",
+        "title": "kimi-k3 · Kimi 模型推理定价",
+        "url": "https://platform.kimi.com/docs/pricing/chat",
+        "product": "kimi-k3",
+        "factKey": "kimi-k3|标准|缓存写入（1h）|",
+        "excerpt": "模型 | 输入 | 输出 | 缓存命中 | 缓存写入（5min） | 缓存写入（1h）\nkimi-k3 | ¥20.00 / MTok | ¥100.00 / MTok | ¥2.00 / MTok | ¥20.00 / MTok | ¥40.00 / MTok",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 40,
+          "currency": "CNY",
+          "unit": "每百万 token",
+          "metric": "缓存写入（1h）",
+          "tier": "标准",
+          "condition": "",
+          "quota": ""
+        },
+        "id": "4c722e55023574e6758ac5fd3b5b07ad4322fdbfa05ce1fc2cbf6bec1f1f5c0a",
+        "observedAt": "2026-11-21T15:39:25.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "roles": [
+          "change"
+        ],
+        "topics": [
+          "price"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 4,
+      "covered": 2,
+      "groups": [
+        {
+          "id": "price:before",
+          "label": "价格变化：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "price:after",
+          "label": "价格变化：较后的记录或生效条款",
+          "evidenceIds": [
+            "3b1847e1ef5f1ed64502e730f090eea69f69e349fbd86d920871a083d00ef2ae",
+            "9bd501a0c6fb3273ecf7553d2dd5de54fcd117fb1356f40ab2aa98809f8796bd",
+            "a21045acc7b95cf09b905a99c65dec6110e9fdb822433e48d3080856e18e4a39",
+            "8de8358c76aedce5b765e9079b4a0141e6528cf5458391b5a0d308254c97e8b6"
+          ]
+        },
+        {
+          "id": "updates:before",
+          "label": "发布与功能更新：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "updates:after",
+          "label": "发布与功能更新：较后的记录或生效条款",
+          "evidenceIds": [
+            "8de8358c76aedce5b765e9079b4a0141e6528cf5458391b5a0d308254c97e8b6"
+          ]
+        }
+      ],
+      "missing": [
+        "价格变化：变化前记录",
+        "发布与功能更新：变化前记录"
+      ],
+      "documentCount": 2,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

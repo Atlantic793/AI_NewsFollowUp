@@ -1,0 +1,214 @@
+{
+  "id": "Q18",
+  "request": {
+    "query": "根据已保存的真实归档，GLM-5.3的8月19日基座公告与8月26日Flash公告分别对应什么版本和能力？再核对11月21日采集的智谱官方标准档、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "modelId": "509fb2670c4725e3f538f4e83cd0a50d285c831a1b2a1a1be76ed6f71dde2f5b",
+    "from": "2026-08-19",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 79,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 3,
+    "coveredGroups": 3,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "根据已保存的真实归档，GLM-5.3的8月19日基座公告与8月26日Flash公告分别对应什么版本和能力？再核对11月21日采集的智谱官方标准档、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "entity": {
+      "id": "509fb2670c4725e3f538f4e83cd0a50d285c831a1b2a1a1be76ed6f71dde2f5b",
+      "name": "GLM-5.3",
+      "vendor": "智谱",
+      "aliases": []
+    },
+    "from": "2026-08-19",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "changes",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      },
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "input",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "1cc13a82bc677d4dfb499d39db0e0a0194448c7447613069ec0b27a8cc41bc3c",
+        "versionId": "93f4e9a94d7e061cb00cd080e8161c64c514cf5dab3f1cdfd5f01e1d77650b0a",
+        "sourceId": "P10",
+        "vendor": "智谱",
+        "kind": "price",
+        "title": "GLM-5.3 · API 定价",
+        "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "product": "GLM-5.3",
+        "factKey": "GLM-5.3|标准|输入|",
+        "excerpt": "最新模型\n| 模型名称 | 上下文 | 输入单价（元/百万 Tokens） | 输出单价（元/百万 Tokens） | 缓存存储（元/百万 Tokens/小时） | 缓存命中（元/百万 Tokens） | 输入模态 |\n| GLM-5.3 | 1M | 8 | 28 | 限时免费 | 2 | 文本 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 8,
+          "currency": "CNY",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "标准",
+          "condition": "",
+          "quota": ""
+        },
+        "id": "41a902ad2aac6e9601cfa905ba07c296ccd840e5eab754ab8df8ab4d391ec676",
+        "observedAt": "2026-11-21T15:42:25.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "change"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "4dd6772e38ebbe479b6d4a7f2875c669a1d7821f4bbeda837dc2b4c6a971b1cb",
+        "versionId": "2a8b22d8ceef7caf68143f5f20a6b187140bc6d2d6d6c89558a138b8207d0b02",
+        "sourceId": "N12",
+        "vendor": "智谱",
+        "kind": "event",
+        "title": "GLM-5.3 新一代旗舰模型上线",
+        "url": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3",
+        "product": "",
+        "factKey": "release|GLM-5.3 新一代旗舰模型上线|2026-08-19",
+        "excerpt": "**2026-8-19**\nGLM-5.3 新一代旗舰模型上线\n💬 [**GLM-5.3**](https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3.md)\n* 更强的编程能力：GLM-5.3 的编程能力大幅提升，在智谱内部 Z.ai Code Bench 上较 GLM-5.2 提升了 50%，在包括 Terminal Bench 3.0 等公开基准测试中达到开源模型 SOTA 水平\n* 涌现的网络安全能力：在白盒代码审查与漏洞发现持平 Mythos 5，已联合多个中国安全团队测试并累计发现 2436 个漏洞（1097 个中高危）",
+        "publishedAt": "2026-08-19",
+        "validFrom": "",
+        "price": null,
+        "id": "02e41b5562d7899a658daaffe511b31a73e10272740200ef7461bd8d16bdeaf1",
+        "observedAt": "2026-11-21T15:47:04.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      },
+      {
+        "documentId": "ec8874591a77e891536f9edc2e5ed18a99e38db8a1abba03a3536ac3e0adc843",
+        "versionId": "3bb341e8cc3b0ec902712157a0d168431a280fcc2df3531cb53db2db585b5354",
+        "sourceId": "N12",
+        "vendor": "智谱",
+        "kind": "event",
+        "title": "GLM-5.3-Flash 原生多模态模型上线",
+        "url": "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash",
+        "product": "",
+        "factKey": "release|GLM-5.3-Flash 原生多模态模型上线|2026-08-26",
+        "excerpt": "**2026-08-26**\nGLM-5.3-Flash 原生多模态模型上线\n👀 [**GLM-5.3-Flash**](https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash.md)\n* 原生融入视觉能力，使模型能够主动观察界面、渲染与交互反馈并持续迭代改进，实现代码、浏览器与图形界面的协同闭环。\n* 极致高效混合架构：采用线性注意力与稀疏注意力混合架构（总参 320B，激活 18B），计算量与 KV 缓存较 GLM-5.3 大幅降低。\n* 超越 Coding 的专业工作伙伴：拓展至 Office 文档与金融研究工作流，自主拆解复杂目标、调用工具、检查优化输出。",
+        "publishedAt": "2026-08-26",
+        "validFrom": "",
+        "price": null,
+        "id": "1554d817473c02fea183ad71022ce248cca1fcfd0db6a5eb53e20543f288ef46",
+        "observedAt": "2026-11-21T15:47:04.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "updates"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 4,
+      "covered": 2,
+      "groups": [
+        {
+          "id": "price:before",
+          "label": "价格变化：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "price:after",
+          "label": "价格变化：较后的记录或生效条款",
+          "evidenceIds": [
+            "41a902ad2aac6e9601cfa905ba07c296ccd840e5eab754ab8df8ab4d391ec676"
+          ]
+        },
+        {
+          "id": "updates:before",
+          "label": "发布与功能更新：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "updates:after",
+          "label": "发布与功能更新：较后的记录或生效条款",
+          "evidenceIds": [
+            "02e41b5562d7899a658daaffe511b31a73e10272740200ef7461bd8d16bdeaf1",
+            "1554d817473c02fea183ad71022ce248cca1fcfd0db6a5eb53e20543f288ef46"
+          ]
+        }
+      ],
+      "missing": [
+        "价格变化：变化前记录",
+        "发布与功能更新：变化前记录"
+      ],
+      "documentCount": 3,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

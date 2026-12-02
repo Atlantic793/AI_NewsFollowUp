@@ -1,0 +1,218 @@
+{
+  "id": "Q04",
+  "request": {
+    "query": "根据已保存的真实归档，gpt-6-sol的9月22日发布能力与9月25日修复各是什么？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "modelId": "0f09ca592beeb8bb3e007b7a7905a55febce7fde698ce1ea3ebfcdee5f7063bd",
+    "from": "2026-09-22",
+    "to": "2026-11-21",
+    "timeBasis": "observed"
+  },
+  "modelRequests": [],
+  "durationMs": 196,
+  "automatic": {
+    "planCorrect": true,
+    "requiredGroups": 3,
+    "coveredGroups": 3,
+    "missingGroups": [],
+    "allGroupsCovered": true,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "根据已保存的真实归档，gpt-6-sol的9月22日发布能力与9月25日修复各是什么？再核对11月21日采集的标准档、短上下文≤272K、输入价格。请分别引用公告与价目页，区分发布日期和采集日。",
+    "entity": {
+      "id": "0f09ca592beeb8bb3e007b7a7905a55febce7fde698ce1ea3ebfcdee5f7063bd",
+      "name": "gpt-6-sol",
+      "vendor": "OpenAI",
+      "aliases": []
+    },
+    "from": "2026-09-22",
+    "to": "2026-11-21",
+    "stateAt": "2026-11-21",
+    "timeBasis": "observed",
+    "intent": "changes",
+    "topics": [
+      {
+        "id": "price",
+        "label": "价格变化",
+        "terms": [
+          "价格",
+          "定价",
+          "报价",
+          "降价",
+          "涨价",
+          "费用",
+          "price",
+          "pricing",
+          "cost",
+          "input",
+          "output",
+          "token"
+        ]
+      },
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "input",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [
+      {
+        "documentId": "c8318d485c65d16976f168a331404e81f973c20a0a9b6275ce254144385609d7",
+        "versionId": "abf1b503aaa71c3736d36bfd28a9963b20993b14e8f7bbd8236ddb7509dd81f5",
+        "sourceId": "P01",
+        "vendor": "OpenAI",
+        "kind": "price",
+        "title": "gpt-6-sol · API 定价",
+        "url": "https://developers.openai.com/api/docs/pricing",
+        "product": "gpt-6-sol",
+        "factKey": "gpt-6-sol|标准|输入|Flagship models · 短上下文 ≤272K",
+        "excerpt": "Flagship models · Standard\n| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |\n| gpt-6-sol | $2.00 | $10.00 | $0.20 | $2.50 | $5.00 | $4.00 | $15.00 | $0.40 | $5.00 | $10.00 |",
+        "publishedAt": "",
+        "validFrom": "",
+        "price": {
+          "amount": 2,
+          "currency": "USD",
+          "unit": "每百万 token",
+          "metric": "输入",
+          "tier": "标准",
+          "condition": "Flagship models · 短上下文 ≤272K",
+          "quota": ""
+        },
+        "id": "b981f210bf6ffefd596d327a025412daf6e710f8474b2adfea39e5b60cb4f824",
+        "observedAt": "2026-11-21T15:41:49.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "change"
+        ],
+        "topics": [
+          "price"
+        ]
+      },
+      {
+        "documentId": "36c90c4ef3ebaaf53f39787472adefa641a508a26bec77656a7cffff3dfdbdfc",
+        "versionId": "f7d802ac7281625f98a6c916e4bbcb9c40612afd49599ef877d22458a7eb4186",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Fixed a bug in image encoding that degraded image understanding in GPT-6 Sol and GPT-6 Luna.",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Fixed a bug in image encoding that degraded image understanding in GPT-6 Sol and GPT-6 Luna.|2026-09-25",
+        "excerpt": "### Sep 25\nFix · Model: gpt-6-sol · Model: gpt-6-luna\nFixed a bug in image encoding that degraded image understanding in [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) and [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna). This update improves results on visual tasks in the API and Codex, including computer use.\nIf your use cases involve image inputs, we recommend rerunning your evaluations and retrying workflows affected by the issue.",
+        "publishedAt": "2026-09-25",
+        "validFrom": "",
+        "price": null,
+        "id": "9de334e2b1fa30478158512a85065b70ccff1714dd5008817ec4d84a119462cd",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "price",
+          "updates"
+        ]
+      },
+      {
+        "documentId": "de2cdce8e1da5612329240ff6589adb34346508229e5e1a97c20cf4b35d15f61",
+        "versionId": "b7e6edf369df171d63c72030b5659315a6afbe79a4a05dc8bb43c67cd6dccec3",
+        "sourceId": "N01",
+        "vendor": "OpenAI",
+        "kind": "event",
+        "title": "Released GPT-6 Sol (gpt-6-sol) and GPT-6 Luna (gpt-6-luna).",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "product": "",
+        "factKey": "release|Released GPT-6 Sol (gpt-6-sol) and GPT-6 Luna (gpt-6-luna).|2026-09-22",
+        "excerpt": "### Sep 22\nFeature · Model: gpt-6-sol · Model: gpt-6-luna · API: v1/responses · API: v1/chat/completions\nReleased [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) (`gpt-6-sol`) and [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) (`gpt-6-luna`).\nThese reasoning models accept text and image inputs and generate text through the Responses and Chat Completions APIs.\nStandard pricing per 1M tokens for prompts with up to 272K input tokens:\n- GPT-6 Sol: $2 input, $0.20 cached input, and $10 output.\n- GPT-6 Luna: $0.10 input, $0.01 cached input, and $0.50 output.\nCompare capabilities in the [model catalog](https://developers.openai.com/api/docs/models), and see [pricing](https://developers.openai.com/api/docs/pricing) for cache writes, longer prompts, and other processing tiers.",
+        "publishedAt": "2026-09-22",
+        "validFrom": "",
+        "price": null,
+        "id": "304190fd94d0f5f0d56e726c0dbdce084a1cfcbc205ab16dbdff04ba2d592c9e",
+        "observedAt": "2026-11-21T15:45:28.000Z",
+        "availableAt": "",
+        "origin": "backfill",
+        "validUntil": "",
+        "roles": [
+          "end",
+          "context"
+        ],
+        "topics": [
+          "price",
+          "updates"
+        ]
+      }
+    ],
+    "calculations": [],
+    "coverage": {
+      "required": 4,
+      "covered": 2,
+      "groups": [
+        {
+          "id": "price:before",
+          "label": "价格变化：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "price:after",
+          "label": "价格变化：较后的记录或生效条款",
+          "evidenceIds": [
+            "b981f210bf6ffefd596d327a025412daf6e710f8474b2adfea39e5b60cb4f824",
+            "9de334e2b1fa30478158512a85065b70ccff1714dd5008817ec4d84a119462cd",
+            "304190fd94d0f5f0d56e726c0dbdce084a1cfcbc205ab16dbdff04ba2d592c9e"
+          ]
+        },
+        {
+          "id": "updates:before",
+          "label": "发布与功能更新：变化前记录",
+          "evidenceIds": []
+        },
+        {
+          "id": "updates:after",
+          "label": "发布与功能更新：较后的记录或生效条款",
+          "evidenceIds": [
+            "9de334e2b1fa30478158512a85065b70ccff1714dd5008817ec4d84a119462cd",
+            "304190fd94d0f5f0d56e726c0dbdce084a1cfcbc205ab16dbdff04ba2d592c9e"
+          ]
+        }
+      ],
+      "missing": [
+        "价格变化：变化前记录",
+        "发布与功能更新：变化前记录"
+      ],
+      "documentCount": 3,
+      "observationDays": [
+        "2026-11-21"
+      ],
+      "truncated": false
+    },
+    "warnings": [
+      "记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。"
+    ],
+    "corpusVersion": "57"
+  }
+}

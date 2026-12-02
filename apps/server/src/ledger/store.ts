@@ -5,6 +5,7 @@ import { bad } from "../http-error.js";
 import { HistoryStore, observedDay } from "./history-store.js";
 import { EventStore, type EventFilter } from "./event-store.js";
 import { ReviewStore, snapshotFingerprint, type ReviewStatus } from "./review-store.js";
+import { TemporalStore } from "./temporal/store.js";
 import {
   SOURCES,
   comparable,
@@ -21,7 +22,7 @@ import {
   type SourceDef,
 } from "@followup/core";
 
-const SCHEMA = 6;
+const SCHEMA = 7;
 const SAMPLES_PER_REASON = 3;
 
 export type RunStatus = "ok" | "没抽出" | "skipped" | "failed";
@@ -99,6 +100,7 @@ export class LedgerStore {
   private readonly historyStore: HistoryStore;
   private readonly eventStore: EventStore;
   private readonly reviewStore: ReviewStore;
+  readonly temporal: TemporalStore;
 
   constructor(file: string) {
     mkdirSync(path.dirname(file), { recursive: true });
@@ -167,10 +169,12 @@ export class LedgerStore {
     this.historyStore = new HistoryStore(this.db);
     this.eventStore = new EventStore(this.db);
     this.reviewStore = new ReviewStore(this.db);
+    this.temporal = new TemporalStore(this.db);
     this.db.exec("SAVEPOINT migrate_insights");
     try {
       this.historyStore.initialize(SOURCES.filter((source) => source.column === "price" || source.column === "rank").map((source) => ({ source, rows: source.column === "price" ? this.prices(source.id) : this.ranks(source.id) })));
       this.eventStore.initialize(this.events());
+      this.temporal.initialize(SOURCES.filter((source) => source.column !== "hot").map((source) => ({ source, set: this.cleanedOf(source) })));
       this.db.exec(`PRAGMA user_version = ${SCHEMA}`);
       this.db.exec("RELEASE migrate_insights");
     } catch (error) { this.db.exec("ROLLBACK TO migrate_insights; RELEASE migrate_insights"); this.db.close(); throw error; }
@@ -205,6 +209,7 @@ export class LedgerStore {
   }
 
   recordRun(run: RunRecord, rejected: readonly Rejected[]): void {
+    this.temporal.recordOutcome(run.sourceId, run.startedAt, run.status);
     this.db.prepare(`INSERT INTO runs (source_id, started_at, status, http_status, error, bytes, content_hash, raw_path,
       extracted, cleaned, stored, changed, rejected, reasons, llm_drafts, llm_kept, llm_dropped, duration_ms, failure_kind) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .run(run.sourceId, run.startedAt, run.status, run.httpStatus, run.error, run.bytes, run.hash, run.rawPath,
@@ -230,7 +235,7 @@ export class LedgerStore {
   }
 
   /** 把这个来源的旧行换成这一轮清洗后的行，返回记下的变化条数。第一次入库只当基线，不记变化。 */
-  replace(source: SourceDef, set: CleanedSet, fetchedAt: string, unchanged = false): number {
+  replace(source: SourceDef, set: CleanedSet, fetchedAt: string, unchanged = false, availableAt = fetchedAt): number {
     const before = this.cleanedOf(source);
     const removals = set.column === "price" || set.column === "rank";
     const diffs = unchanged || before.rows.length === 0 ? [] : diffRows(comparable(before), comparable(set), removals);
@@ -246,6 +251,7 @@ export class LedgerStore {
       this.insertRows(source.id, set, fetchedAt);
       if (source.column === "price" || source.column === "rank") this.historyStore.observe(source, source.column === "price" ? this.prices(source.id) : this.ranks(source.id));
       if (source.column === "event") this.eventStore.observe(source.id, this.events(source.id));
+      this.temporal.observe(source, set, fetchedAt, availableAt);
       const beforeRows = new Map(comparable(before).map((row, index) => [row.key, before.rows[index]]));
       const afterRows = new Map(comparable(set).map((row, index) => [row.key, set.rows[index]]));
       const insert = this.db.prepare(`INSERT INTO diffs (source_id, column_kind, row_key, label, field, old_value, new_value, fetched_at, before_json, after_json)
@@ -327,7 +333,7 @@ export class LedgerStore {
     this.db.exec("SAVEPOINT resolve_review");
     try {
       if (action === "accept") {
-        const changed = this.replace(source, item.after, item.review.createdAt);
+        const changed = this.replace(source, item.after, item.review.createdAt, false, at);
         this.recordRun({ sourceId: source.id, status: "ok", startedAt: item.review.createdAt, httpStatus: 200, error: "已人工确认该次采集结果", bytes: 0, hash: item.hash, rawPath: item.rawPath, extracted: item.after.rows.length, cleaned: item.after.rows.length, stored: item.after.rows.length, changed, rejected: item.after.rejected.length, reasons: {}, llmDrafts: 0, llmKept: 0, llmDropped: 0, durationMs: 0 }, item.after.rejected);
       }
       this.reviewStore.resolve(id, action === "accept" ? "accepted" : "ignored", at);

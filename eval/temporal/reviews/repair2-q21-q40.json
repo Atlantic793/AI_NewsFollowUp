@@ -1,0 +1,29 @@
+{
+  "reviewer": "independent_ai_agent_real_history_map",
+  "run": "repair2-generation",
+  "scope": "Q21-Q40",
+  "scoringNotes": ["完整引用证据、结构化价格与时间元数据共同判断事实支持；逐字存在不等于语义支持。", "Q25只按原问月份计分；金标额外的上下文、折扣和缓存细节是可选背景。", "Q30/Q33正确拒答和Q35澄清单列，不混入生成答案支持率。"],
+  "summary": {"passed": 18, "questions": 20, "answeredPoints": 27, "totalPoints": 29, "supportedClaims": 42, "totalClaims": 44},
+  "items": [
+    {"id":"Q21","answeredPoints":2,"totalPoints":2,"supportedClaims":3,"totalClaims":3,"temporalCorrect":true,"overallPass":true},
+    {"id":"Q22","answeredPoints":2,"totalPoints":2,"supportedClaims":3,"totalClaims":3,"temporalCorrect":true,"overallPass":true},
+    {"id":"Q23","answeredPoints":2,"totalPoints":2,"supportedClaims":2,"totalClaims":2,"temporalCorrect":true,"overallPass":true},
+    {"id":"Q24","answeredPoints":2,"totalPoints":2,"supportedClaims":4,"totalClaims":4,"temporalCorrect":true,"overallPass":true},
+    {"id":"Q25","answeredPoints":2,"totalPoints":2,"supportedClaims":2,"totalClaims":2,"temporalCorrect":true,"overallPass":true,"notes":"月份与精度正确；未问的附加金标细节不作必答项。"},
+    {"id":"Q26","answeredPoints":2,"totalPoints":2,"supportedClaims":3,"totalClaims":3,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true},
+    {"id":"Q27","answeredPoints":1,"totalPoints":1,"supportedClaims":3,"totalClaims":3,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true},
+    {"id":"Q28","answeredPoints":1,"totalPoints":1,"supportedClaims":2,"totalClaims":2,"temporalCorrect":true,"overallPass":true},
+    {"id":"Q29","answeredPoints":0,"totalPoints":1,"supportedClaims":1,"totalClaims":2,"temporalCorrect":false,"overallPass":false,"notes":"截至12月2日尚未执行超出11月21日以前保存的公告证据；只能陈述12月3日计划日期。"},
+    {"id":"Q30","answeredPoints":1,"totalPoints":1,"supportedClaims":0,"totalClaims":0,"temporalCorrect":true,"overallPass":true,"notes":"正确无证据拒答，无模型调用。"},
+    {"id":"Q31","answeredPoints":1,"totalPoints":1,"supportedClaims":2,"totalClaims":2,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true},
+    {"id":"Q32","answeredPoints":1,"totalPoints":1,"supportedClaims":2,"totalClaims":2,"temporalCorrect":true,"overallPass":true,"quoteSupportIssues":["缺少具体RPM来自完整证据和覆盖范围，单句发布引文不能证明否定事实。"]},
+    {"id":"Q33","answeredPoints":1,"totalPoints":1,"supportedClaims":0,"totalClaims":0,"temporalCorrect":true,"overallPass":true,"notes":"正确拒绝链接路径造成的实体污染。"},
+    {"id":"Q34","answeredPoints":1,"totalPoints":1,"supportedClaims":1,"totalClaims":1,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true},
+    {"id":"Q35","answeredPoints":1,"totalPoints":1,"supportedClaims":0,"totalClaims":0,"temporalCorrect":true,"overallPass":true,"notes":"按既定设计列出阿里云、智谱供用户选择；不计生成答案。"},
+    {"id":"Q36","answeredPoints":3,"totalPoints":3,"supportedClaims":1,"totalClaims":1,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true,"quoteSupportIssues":["数据行引文缺表头；完整excerpt和price字段可核验列对应。"]},
+    {"id":"Q37","answeredPoints":1,"totalPoints":1,"supportedClaims":3,"totalClaims":3,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true,"quoteSupportIssues":["数据行引文缺表头；完整excerpt和price字段可核验列对应。"]},
+    {"id":"Q38","answeredPoints":2,"totalPoints":2,"supportedClaims":4,"totalClaims":4,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true,"quoteSupportIssues":["只有11月21日观测依据时间元数据与覆盖范围，不由价格行本身证明。"]},
+    {"id":"Q39","answeredPoints":2,"totalPoints":2,"supportedClaims":5,"totalClaims":5,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true,"quoteSupportIssues":["数据行引文缺表头；完整excerpt和price字段支持缓存价。"]},
+    {"id":"Q40","answeredPoints":0,"totalPoints":1,"supportedClaims":1,"totalClaims":2,"temporalCorrect":false,"overallPass":false,"notes":"未公布关闭日不代表尚未关闭。"}
+  ]
+}

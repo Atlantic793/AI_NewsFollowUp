@@ -1,0 +1,239 @@
+{
+  "reviewer": "independent_ai_agent_real_history_map",
+  "run": "acceptance-generation",
+  "datasetId": "real-history-pilot40-v1.2",
+  "scope": "Q21-Q40",
+  "summary": {
+    "answeredPoints": 29,
+    "totalPoints": 30,
+    "supportedClaims": 37,
+    "totalClaims": 38,
+    "overallPass": 18
+  },
+  "items": [
+    {
+      "id": "Q21",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 3,
+      "totalClaims": 3,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q22",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 3,
+      "totalClaims": 3,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q23",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 2,
+      "totalClaims": 2,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q24",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q25",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 2,
+      "totalClaims": 2,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q26",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 3,
+      "totalClaims": 3,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q27",
+      "answeredPoints": 1,
+      "totalPoints": 1,
+      "supportedClaims": 2,
+      "totalClaims": 3,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": false,
+      "issues": [
+        "Extra claim says the routing arrangement does not change standard pricing; the cited sources do not explicitly support this relationship."
+      ]
+    },
+    {
+      "id": "Q28",
+      "answeredPoints": 1,
+      "totalPoints": 1,
+      "supportedClaims": 1,
+      "totalClaims": 1,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q29",
+      "answeredPoints": 0,
+      "totalPoints": 1,
+      "supportedClaims": 0,
+      "totalClaims": 0,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": false,
+      "issues": [
+        "Raw provider run fell back due to validation; no final generated claims."
+      ]
+    },
+    {
+      "id": "Q30",
+      "answeredPoints": 1,
+      "totalPoints": 1,
+      "supportedClaims": 0,
+      "totalClaims": 0,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q31",
+      "answeredPoints": 1,
+      "totalPoints": 1,
+      "supportedClaims": 2,
+      "totalClaims": 2,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q32",
+      "answeredPoints": 1,
+      "totalPoints": 1,
+      "supportedClaims": 1,
+      "totalClaims": 1,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q33",
+      "answeredPoints": 1,
+      "totalPoints": 1,
+      "supportedClaims": 0,
+      "totalClaims": 0,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q34",
+      "answeredPoints": 1,
+      "totalPoints": 1,
+      "supportedClaims": 1,
+      "totalClaims": 1,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q35",
+      "answeredPoints": 1,
+      "totalPoints": 1,
+      "supportedClaims": 0,
+      "totalClaims": 0,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q36",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 1,
+      "totalClaims": 1,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q37",
+      "answeredPoints": 1,
+      "totalPoints": 1,
+      "supportedClaims": 2,
+      "totalClaims": 2,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q38",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q39",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    },
+    {
+      "id": "Q40",
+      "answeredPoints": 1,
+      "totalPoints": 1,
+      "supportedClaims": 2,
+      "totalClaims": 2,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "issues": []
+    }
+  ]
+}

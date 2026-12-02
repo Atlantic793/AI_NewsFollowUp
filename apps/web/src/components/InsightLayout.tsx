@@ -6,6 +6,7 @@ export function InsightLayout({ title, intro, children }: { title: string; intro
     <header className="insight-header">
       <Link className="insight-brand" to="/">headline-chaser</Link>
       <nav aria-label="功能导航">
+        <NavLink to="/ask">历史问答</NavLink>
         <NavLink to="/costs">订阅体检与试算</NavLink>
         <NavLink to="/models">模型档案</NavLink>
         <NavLink to="/reviews">变化核验</NavLink>

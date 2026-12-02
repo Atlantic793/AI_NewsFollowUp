@@ -1,0 +1,1949 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>时序 RAG 调研与改进计划</title><style>
+:root{font-family:'Noto Sans SC','Microsoft YaHei UI','Segoe UI',sans-serif;color:#172938;background:#f2f5f8;line-height:1.85;font-synthesis:none}*{box-sizing:border-box}body{margin:0}a{color:#14667f;text-underline-offset:3px}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #14667f;outline-offset:3px}[hidden]{display:none!important}.topbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #d5dee6;padding:13px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-family:Georgia,serif;font-size:21px;color:#13293d;white-space:nowrap}.topbar nav{display:flex;align-items:center;gap:24px;font-size:14px}.topbar nav a{text-decoration:none}.switch{border:0;background:none;color:#5c6c7c;padding:7px 0;line-height:1.4;border-bottom:2px solid transparent}.switch[aria-selected=true]{color:#13293d;border-color:#14667f;font-weight:600}.print{border:1px solid #d5dee6;background:#fff;color:#13293d;border-radius:5px;padding:6px 12px;font-size:12px}.layout{max-width:1420px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px;padding:30px 32px 60px}.navigation{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;padding:0 18px 20px 0}.navigation h2{font-size:13px;color:#5c6c7c;margin:0 0 10px}.navigation .toc>ul{padding:0;list-style:none;margin:0}.navigation .toc>ul>li>a{display:none}.navigation ul ul{padding:0;list-style:none;margin:0}.navigation ul ul ul{padding-left:12px}.navigation li{margin:5px 0;font-size:12px;line-height:1.65}.navigation li li li{font-size:11px}.navigation a{text-decoration:none;color:#5c6c7c;display:block;padding:3px 0}.navigation a:hover{color:#14667f}.document{background:#fff;padding:42px 52px 64px;border:1px solid #d5dee6;border-radius:7px;min-width:0}.document h1{font-size:29px;line-height:1.4;color:#13293d;font-weight:650;margin:0 0 22px}.document h2{font-size:23px;line-height:1.55;margin:44px 0 18px;padding-top:12px;border-top:1px solid #d5dee6;color:#13293d}.document h3{font-size:18px;line-height:1.6;margin:28px 0 12px;color:#13293d}.document p{font-size:15px;margin:14px 0;overflow-wrap:anywhere}.document li{font-size:15px;margin:7px 0}.document strong{font-weight:650}.document ul,.document ol{padding-left:24px}.document code{font-family:Consolas,'Microsoft YaHei UI',monospace;font-size:.88em;background:#edf3f6;border-radius:3px;padding:2px 4px;overflow-wrap:anywhere}.document pre{background:#f2f5f8;border:1px solid #e0e7ed;border-radius:5px;padding:16px 18px;line-height:1.7;overflow:auto}.document pre code{padding:0;background:none;font-size:12px;white-space:pre}.table-scroll{overflow-x:auto;margin:22px 0}.document table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.7;min-width:580px}.document th{background:#eef4f6;color:#13293d;text-align:left;font-weight:600;border-bottom:1px solid #b8cbd3;padding:10px 12px}.document td{padding:11px 12px;border-bottom:1px solid #e0e7ed;vertical-align:top;overflow-wrap:anywhere}.document td p{font-size:13px;margin:0}.document tr:nth-child(even) td{background:#fafcfd}.document blockquote{border-left:3px solid #8fb8c5;padding-left:18px;color:#5c6c7c}.document [id]{scroll-margin-top:90px}.document-meta{font-size:11px;color:#5c6c7c;margin-bottom:18px;display:flex;gap:18px;flex-wrap:wrap}.document-meta a{text-decoration:none}.endnote{font-size:12px;color:#5c6c7c;border-top:1px solid #d5dee6;padding-top:20px;margin-top:40px}.mobile-toc{display:none}.preview-link{font-size:12px;background:#e8f2f5;padding:8px 12px;border-radius:5px;display:inline-block;margin-bottom:20px;text-decoration:none;color:#14667f}
+@media(max-width:1100px){.layout{grid-template-columns:210px minmax(0,1fr);padding:22px;gap:20px}.document{padding:32px}.navigation{padding-right:4px}.topbar{padding:12px 22px;gap:12px}.topbar nav{gap:16px}.document h1{font-size:26px}}
+@media(max-width:760px){.topbar{padding:12px 16px;display:block;position:static}.brand{font-size:19px}.topbar nav{margin-top:10px;gap:16px;flex-wrap:wrap;font-size:12px}.topbar .print{display:none}.layout{display:block;padding:14px 10px 30px}.navigation{display:none}.document{padding:24px 18px;border-radius:5px}.document h1{font-size:24px}.document h2{font-size:20px;margin-top:32px}.document h3{font-size:17px}.document p,.document li{font-size:14px}.document table{font-size:12px}.mobile-toc{display:block;border-bottom:1px solid #d5dee6;padding-bottom:16px;margin-bottom:22px;font-size:13px}.mobile-toc summary{color:#14667f;cursor:pointer}.mobile-toc li{font-size:12px}.mobile-toc .toc>ul{padding-left:17px}.mobile-toc .toc>ul>li>a{display:none}.document [id]{scroll-margin-top:15px}.document pre{padding:12px}.document-meta{font-size:10px}}
+@media print{@page{size:A4;margin:18mm 16mm}.topbar,.navigation,.mobile-toc,.preview-link,.document-meta{display:none!important}.layout{display:block;padding:0;max-width:none}.document{padding:0;border:0}.document p,.document li{font-size:10pt;line-height:1.65}.document h1{font-size:20pt}.document h2{font-size:16pt;break-after:avoid;margin-top:24px}.document h3{font-size:12pt;break-after:avoid}.document table{min-width:0;font-size:8.5pt}.document th,.document td{padding:7px}.table-scroll{overflow:visible}.document pre{white-space:pre-wrap;overflow:visible;break-inside:avoid}.document pre code{white-space:pre-wrap;font-size:8pt}.document a{color:inherit;text-decoration:none}.document tr{break-inside:avoid}.endnote{font-size:8pt}}
+</style></head><body>
+<header class="topbar"><div class="brand">headline-chaser</div><nav aria-label="文档切换"><button id="switch-research" class="switch" aria-selected="true">前沿技术调研</button><button id="switch-plan" class="switch" aria-selected="false">项目改进计划</button><a href="03-历史问答交互原型.html">交互原型</a><button class="print" id="print">打印当前文档</button></nav></header>
+<div class="layout"><aside class="navigation"><h2>本篇目录</h2><div id="nav-research" ><div class="toc">
+<ul>
+<li><a href="#research-rag">面向动态信息的时序 RAG 前沿技术调研报告</a><ul>
+<li><a href="#research-_1">摘要</a></li>
+<li><a href="#research-1">1 研究问题与应用价值</a><ul>
+<li><a href="#research-11">1.1 从最新信息到变化过程</a></li>
+<li><a href="#research-12">1.2 一个贯穿全文的例子</a></li>
+</ul>
+</li>
+<li><a href="#research-2-rag">2 时序 RAG 的概念边界</a><ul>
+<li><a href="#research-21">2.1 时间感知体现在哪些环节</a></li>
+<li><a href="#research-22">2.2 四种时间不能混用</a></li>
+<li><a href="#research-23">2.3 与相邻方向的关系</a></li>
+</ul>
+</li>
+<li><a href="#research-3">3 研究脉络与代表性工作</a></li>
+<li><a href="#research-4">4 关键技术路线分析</a><ul>
+<li><a href="#research-41">4.1 问题分解与时间约束检索</a></li>
+<li><a href="#research-42">4.2 版本感知的时间重排</a></li>
+<li><a href="#research-43">4.3 冲突事实与新旧版本裁决</a></li>
+<li><a href="#research-44">4.4 时序图与跨事件关联</a></li>
+<li><a href="#research-45">4.5 时间区间与边界不确定性</a></li>
+<li><a href="#research-46">4.6 时间表示学习与自适应策略</a></li>
+<li><a href="#research-47">4.7 持续更新与知识漂移</a></li>
+</ul>
+</li>
+<li><a href="#research-5">5 面向动态监测的技术框架</a><ul>
+<li><a href="#research-51">5.1 数据单元应同时携带内容与时间</a></li>
+<li><a href="#research-52">5.2 查询计划应能让用户看懂</a></li>
+<li><a href="#research-53">5.3 先满足约束，再比较相关性</a></li>
+<li><a href="#research-54">5.4 证据覆盖比单条高分更关键</a></li>
+<li><a href="#research-55">5.5 生成与校验各有职责</a></li>
+</ul>
+</li>
+<li><a href="#research-6">6 数据集与评测方法</a><ul>
+<li><a href="#research-61">6.1 公开基准怎样选</a></li>
+<li><a href="#research-62">6.2 项目评测应检验什么</a></li>
+<li><a href="#research-63">6.3 对照设置</a></li>
+<li><a href="#research-64">6.4 数据组织与时间泄漏控制</a></li>
+<li><a href="#research-65">6.5 指标要对应错误类型</a></li>
+</ul>
+</li>
+<li><a href="#research-7-headline-chaser">7 对 headline-chaser 的技术选择</a><ul>
+<li><a href="#research-71">7.1 选择轻量混合方案的依据</a></li>
+<li><a href="#research-72">7.2 适合作为课程探索成果的贡献</a></li>
+</ul>
+</li>
+<li><a href="#research-8">8 结论</a></li>
+<li><a href="#research-_2">参考文献与阅读入口</a></li>
+<li><a href="#research-_3">附录 检索范围与证据使用</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div><div id="nav-plan" hidden><div class="toc">
+<ul>
+<li><a href="#plan-headline-chaser-rag">headline-chaser 时序 RAG 项目改进计划</a><ul>
+<li><a href="#plan-1">1 改进目标</a></li>
+<li><a href="#plan-2">2 当前基础与实际增量</a><ul>
+<li><a href="#plan-21">2.1 已有能力</a></li>
+<li><a href="#plan-22">2.2 应优先补齐的数据能力</a></li>
+</ul>
+</li>
+<li><a href="#plan-3">3 功能范围与优先级</a><ul>
+<li><a href="#plan-31">3.1 首期必须形成的闭环</a></li>
+<li><a href="#plan-32">3.2 典型用户流程</a></li>
+</ul>
+</li>
+<li><a href="#plan-4">4 页面与交互设计</a><ul>
+<li><a href="#plan-41">4.1 信息架构</a></li>
+<li><a href="#plan-42">4.2 桌面布局</a></li>
+<li><a href="#plan-43">4.3 答案卡的结构</a></li>
+<li><a href="#plan-44">4.4 可视化如何体现时序能力</a></li>
+<li><a href="#plan-45">4.5 视觉规范与移动端</a></li>
+<li><a href="#plan-46">4.6 加载、空态与错误状态</a></li>
+</ul>
+</li>
+<li><a href="#plan-5">5 时间语义与数据设计</a><ul>
+<li><a href="#plan-51">5.1 两种基础查询与一种重放模式</a></li>
+<li><a href="#plan-52">5.2 日期与区间约定</a></li>
+<li><a href="#plan-53">5.3 最小数据模型</a></li>
+<li><a href="#plan-54">5.4 版本、修订与数据可用时间</a></li>
+<li><a href="#plan-55">5.5 价格与排名口径</a></li>
+</ul>
+</li>
+<li><a href="#plan-6-rag">6 跨文档、跨时间的时序 RAG 流程</a><ul>
+<li><a href="#plan-61">6.1 从历史资料到综合回答</a></li>
+<li><a href="#plan-62">6.2 构建可检索的历史证据</a></li>
+<li><a href="#plan-63">6.3 分解问题与所需时期</a></li>
+<li><a href="#plan-64">6.4 按子问题检索多个文档与版本</a></li>
+<li><a href="#plan-65">6.5 时间筛选与跨文档证据组织</a></li>
+<li><a href="#plan-66">6.6 组装上下文并由模型综合生成</a></li>
+<li><a href="#plan-67">6.7 一个跨文档、跨时间的完整案例</a></li>
+<li><a href="#plan-68">6.8 更新一致性、缓存与运行成本</a></li>
+</ul>
+</li>
+<li><a href="#plan-7">7 接口与代码落点</a><ul>
+<li><a href="#plan-71">7.1 拟议接口</a></li>
+<li><a href="#plan-72">7.2 模块划分</a></li>
+<li><a href="#plan-73">7.3 前端状态与图形实现</a></li>
+</ul>
+</li>
+<li><a href="#plan-8">8 数据回补、更新与回退</a><ul>
+<li><a href="#plan-81">8.1 历史回补</a></li>
+<li><a href="#plan-82">8.2 运行流程</a></li>
+<li><a href="#plan-83">8.3 迁移与回退验收</a></li>
+</ul>
+</li>
+<li><a href="#plan-9-rag">9 时序 RAG 场景验收与质量评测</a><ul>
+<li><a href="#plan-91">9.1 先验证不可出错的行为</a></li>
+<li><a href="#plan-92">9.2 固定问答集与质量目标</a></li>
+<li><a href="#plan-93">9.3 前端验收</a></li>
+</ul>
+</li>
+<li><a href="#plan-10">10 开发阶段、工作量与交付物</a></li>
+<li><a href="#plan-11">11 课程汇报与演示安排</a></li>
+<li><a href="#plan-12">12 关键决策与下一步</a></li>
+<li><a href="#plan-_1">附录 研究方法与功能的对应关系</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div></aside><main><article class="document" id="doc-research" aria-label="技术调研报告" >
+<div class="document-meta"><span>2026 年 12 月 2 日</span><a href="01-面向动态信息的时序RAG调研报告.md">Markdown 源文档</a><span>可离线阅读与打印</span></div>
+<details class="mobile-toc"><summary>展开本篇目录</summary><div class="toc">
+<ul>
+<li><a href="#research-rag">面向动态信息的时序 RAG 前沿技术调研报告</a><ul>
+<li><a href="#research-_1">摘要</a></li>
+<li><a href="#research-1">1 研究问题与应用价值</a><ul>
+<li><a href="#research-11">1.1 从最新信息到变化过程</a></li>
+<li><a href="#research-12">1.2 一个贯穿全文的例子</a></li>
+</ul>
+</li>
+<li><a href="#research-2-rag">2 时序 RAG 的概念边界</a><ul>
+<li><a href="#research-21">2.1 时间感知体现在哪些环节</a></li>
+<li><a href="#research-22">2.2 四种时间不能混用</a></li>
+<li><a href="#research-23">2.3 与相邻方向的关系</a></li>
+</ul>
+</li>
+<li><a href="#research-3">3 研究脉络与代表性工作</a></li>
+<li><a href="#research-4">4 关键技术路线分析</a><ul>
+<li><a href="#research-41">4.1 问题分解与时间约束检索</a></li>
+<li><a href="#research-42">4.2 版本感知的时间重排</a></li>
+<li><a href="#research-43">4.3 冲突事实与新旧版本裁决</a></li>
+<li><a href="#research-44">4.4 时序图与跨事件关联</a></li>
+<li><a href="#research-45">4.5 时间区间与边界不确定性</a></li>
+<li><a href="#research-46">4.6 时间表示学习与自适应策略</a></li>
+<li><a href="#research-47">4.7 持续更新与知识漂移</a></li>
+</ul>
+</li>
+<li><a href="#research-5">5 面向动态监测的技术框架</a><ul>
+<li><a href="#research-51">5.1 数据单元应同时携带内容与时间</a></li>
+<li><a href="#research-52">5.2 查询计划应能让用户看懂</a></li>
+<li><a href="#research-53">5.3 先满足约束，再比较相关性</a></li>
+<li><a href="#research-54">5.4 证据覆盖比单条高分更关键</a></li>
+<li><a href="#research-55">5.5 生成与校验各有职责</a></li>
+</ul>
+</li>
+<li><a href="#research-6">6 数据集与评测方法</a><ul>
+<li><a href="#research-61">6.1 公开基准怎样选</a></li>
+<li><a href="#research-62">6.2 项目评测应检验什么</a></li>
+<li><a href="#research-63">6.3 对照设置</a></li>
+<li><a href="#research-64">6.4 数据组织与时间泄漏控制</a></li>
+<li><a href="#research-65">6.5 指标要对应错误类型</a></li>
+</ul>
+</li>
+<li><a href="#research-7-headline-chaser">7 对 headline-chaser 的技术选择</a><ul>
+<li><a href="#research-71">7.1 选择轻量混合方案的依据</a></li>
+<li><a href="#research-72">7.2 适合作为课程探索成果的贡献</a></li>
+</ul>
+</li>
+<li><a href="#research-8">8 结论</a></li>
+<li><a href="#research-_2">参考文献与阅读入口</a></li>
+<li><a href="#research-_3">附录 检索范围与证据使用</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+
+<h1 id="research-rag">面向动态信息的时序 RAG 前沿技术调研报告</h1>
+<p>调研日期：2026 年 12 月 2 日<br />
+应用对象：headline-chaser「AI 模型与服务动态监测系统」</p>
+<h2 id="research-_1">摘要</h2>
+<p>AI 模型的价格、功能、套餐条件和榜单位置不断变化。对这类信息，回答正确不仅意味着找对产品和数值，还意味着找对时间、版本和适用条件。把历史网页全部放进知识库后，普通语义检索容易同时找到内容相似的新旧版本；直接优先最新资料，又无法回答历史状态和变化过程。</p>
+<p>时序 RAG 将时间纳入知识表示、检索、证据组织和答案生成，目标是用适用于问题时间范围的证据回答问题。本报告梳理 2020—2026 年的代表性研究，重点分析时间约束分解、版本感知重排、时序图、区间推理、持续更新和时间评测六条路线。研究进展表明，值得关注的能力已从“获取新信息”扩展到“区分何时有效、何时获知，以及变化过程是否有完整证据”。</p>
+<p>结合项目现有的历史快照、事件归档、模型别名和原文核验能力，建议首先建设<strong>结构化历史查询与文本检索结合的时序 RAG</strong>，通过时序问答、双时点对照和可点击证据呈现价值。时序图和专用时间编码器作为后续实验方向。项目的核心研究问题是：显式时间约束与跨时期证据组织，能否提高动态信息问答的时间正确性，并让用户更容易核对答案。</p>
+<p>关键词：时序 RAG；时间敏感问答；知识版本；双时态；证据追溯；动态信息监测</p>
+<h2 id="research-1">1 研究问题与应用价值</h2>
+<h3 id="research-11">1.1 从最新信息到变化过程</h3>
+<p>RAG 的基本思路是把检索得到的外部知识与语言模型结合，使回答能够利用模型参数之外的资料。经典研究建立了参数化记忆与非参数化检索结合的框架；今天工程中使用的 RAG 还包括关键词检索、数据库查询及混合检索等实现。<a href="https://papers.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html">RAG 原始论文</a></p>
+<p>动态监测系统面对的问题有更明确的时间要求：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>用户问题</th>
+<th>必须找到的证据</th>
+<th>时间处理重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>这个模型现在的输入价格是多少？</td>
+<td>最近一次可靠观测及完整计费条件</td>
+<td>最新状态与数据新鲜度</td>
+</tr>
+<tr>
+<td>11 月 10 日记录的价格是多少？</td>
+<td>当日或此前最近观测</td>
+<td>历史状态及观测间隔</td>
+</tr>
+<tr>
+<td>最近两周发生过哪些价格变化？</td>
+<td>区间起点基线、区间内各次变化</td>
+<td>变化过程与覆盖完整性</td>
+</tr>
+<tr>
+<td>某功能发布前后，套餐有什么不同？</td>
+<td>发布事件及前后两组套餐证据</td>
+<td>隐式时间锚点、多步检索</td>
+</tr>
+<tr>
+<td>按 11 月 10 日系统已掌握的信息，当时能得出什么结论？</td>
+<td>当时已入库、已可用的证据版本</td>
+<td>知识截止时间与未来信息隔离</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些问题共享同一份资料，却不能共用“相似度最高的若干段文字”这一种证据选择方式。系统需要先判断用户是在问状态、事件、区间变化还是当时已知情况，再决定检索哪些版本。</p>
+<h3 id="research-12">1.2 一个贯穿全文的例子</h3>
+<p>以下为说明时间语义而构造的示例，产品名、日期和数值均不是厂商事实。</p>
+<p>某模型 A 的官网在 11 月 1 日公布“输入价格为 2 元／百万 token”；11 月 10 日发布通知，宣布 11 月 15 日起降为 1.5 元；系统在 11 月 12 日才抓到这份通知。</p>
+<p>因此，问“11 月 13 日的生效价格”应查旧价格；问“11 月 13 日是否已公布降价计划”可以引用新通知；问“按系统 11 月 11 日已知信息是否有降价计划”，则不能使用 11 月 12 日才入库的通知。三个问题的主题完全一致，正确证据却不同。</p>
+<p>项目已有的采集时间可以支持“系统何时观察到变化”。只有原文明确说明生效日期，或存在其他足以确定有效期的证据时，系统才能进一步回答“变化何时生效”。这一区别应贯穿数据库、检索接口和前端文案。</p>
+<h2 id="research-2-rag">2 时序 RAG 的概念边界</h2>
+<h3 id="research-21">2.1 时间感知体现在哪些环节</h3>
+<p>“时序 RAG”不是一项固定算法，而是一组围绕时间正确性设计的 RAG 方法。2026 年的时序问答综述将语料的时间属性、问题中的时间需求和模型能力放在同一框架下讨论，涉及时间意图识别、表达归一化、事件排序与变化事实推理。<a href="https://aclanthology.org/2026.acl-long.1332/">时序问答综述</a></p>
+<p>对本项目，可以将完整能力划分为五层：</p>
+<ol>
+<li><strong>保留变化</strong>：原始网页、事实版本和每次观测可以回溯。</li>
+<li><strong>理解问题时间</strong>：识别具体日期、最近两周、发布之前等约束。</li>
+<li><strong>选择适用证据</strong>：同时满足产品、计费条件、时间和版本要求。</li>
+<li><strong>组织变化过程</strong>：提供起点、终点和中间节点，处理缺测与冲突。</li>
+<li><strong>给出可核对回答</strong>：结论关联证据、时间与确定性，用户能查看依据。</li>
+</ol>
+<p>只在提示词中加入当前日期，主要改善模型对“今天”的理解；定期更新向量库，主要改善新信息可得性。这两种方式都有用途，但还不能独立解决历史版本选择和跨时间比较。</p>
+<h3 id="research-22">2.2 四种时间不能混用</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>时间字段</th>
+<th>含义</th>
+<th>项目中的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>事件或生效时间 <code>valid_time</code></td>
+<td>事实在现实中发生或适用的时间</td>
+<td>新价格自 11 月 15 日实施</td>
+</tr>
+<tr>
+<td>来源发布时间 <code>published_at</code></td>
+<td>来源公开该内容的时间</td>
+<td>通知在 11 月 10 日发布</td>
+</tr>
+<tr>
+<td>系统观测时间 <code>observed_at</code></td>
+<td>系统实际抓到该版本的时间</td>
+<td>11 月 12 日的采集</td>
+</tr>
+<tr>
+<td>系统记录时间 <code>recorded_at</code></td>
+<td>事实或解释写入系统的时间</td>
+<td>人工在 11 月 13 日核验后接受</td>
+</tr>
+</tbody>
+</table></div>
+<p>双时态建模重点区分现实有效时间和系统记录时间。Zep／Graphiti 在事实边上分别保存有效与失效时间、系统创建与失效时间，为动态记忆保留历史关系。<a href="https://arxiv.org/html/2501.13956v1#S2.SS2.SSS3">Zep 论文第 2.2.3 节</a></p>
+<p>对项目的推导是：网页抓取、事实抽取和人工核验可以发生在不同时间，应分别保留；后续纠正某项事实时，也应保留纠正前系统曾经如何理解它。这样才能可靠地重放过去的答案。</p>
+<h3 id="research-23">2.3 与相邻方向的关系</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th>主要回答的问题</th>
+<th>与本课题的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实时 RAG</td>
+<td>最新数据怎样尽快可检索？</td>
+<td>解决更新速度，属于基础能力</td>
+</tr>
+<tr>
+<td>时序 RAG</td>
+<td>哪个版本适用于问题时间？变化怎样发生？</td>
+<td>本次调研主线</td>
+</tr>
+<tr>
+<td>GraphRAG</td>
+<td>分散信息之间怎样关联？</td>
+<td>图中的边带时间后可支持关系演化</td>
+</tr>
+<tr>
+<td>时间序列预测</td>
+<td>下一时刻的数值可能是多少？</td>
+<td>属于预测；本项目优先解释已观测事实</td>
+</tr>
+<tr>
+<td>Agent 记忆</td>
+<td>对话和业务事实怎样持续积累？</td>
+<td>可借鉴双时态与失效管理</td>
+</tr>
+<tr>
+<td>数据库时态查询</td>
+<td>按指定时间怎样精确查询状态？</td>
+<td>提供数值和版本事实，RAG 负责文本理解与证据综合</td>
+</tr>
+</tbody>
+</table></div>
+<p>自然语言问答与确定性数据库查询可以协作。价格差额、涨跌幅、名次差和事件数量适合由程序计算，模型负责解释用户问题、组织证据和撰写回答。</p>
+<h2 id="research-3">3 研究脉络与代表性工作</h2>
+<p>下表按研究问题组织代表性工作。会议论文以正式出版页为准；预印本单独标注。纳入的论文截至 2026 年 12 月 2 日可公开检索，表中贡献依据作者论文，项目用途是本报告的分析。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>年份</th>
+<th>工作与发表状态</th>
+<th>主要推进</th>
+<th>对项目的启发</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020</td>
+<td><a href="https://papers.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html">RAG，NeurIPS</a></td>
+<td>外部检索与语言生成结合</td>
+<td>回答与可更新知识分离</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://aclanthology.org/2024.findings-acl.813/">FreshLLMs，ACL Findings</a></td>
+<td>最新事实、错误前提与搜索增强</td>
+<td>检验“问题前提本身不成立”</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://papers.nips.cc/paper_files/paper/2024/hash/1435d2d0fca85a84d83ddcb754f58c29-Abstract-Datasets_and_Benchmarks_Track.html">CRAG，NeurIPS</a></td>
+<td>多领域、不同变化速度的 RAG 评测</td>
+<td>价格、排名、状态应分类型评估</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://aclanthology.org/2024.emnlp-main.394/">TimeR⁴，EMNLP</a></td>
+<td>检索、改写、再次检索和重排</td>
+<td>用事件证据解开隐式时间约束</td>
+</tr>
+<tr>
+<td>2025</td>
+<td><a href="https://aclanthology.org/2025.findings-emnlp.167/">MRAG，EMNLP Findings</a></td>
+<td>分解内容与时间约束，语义时间联合排序</td>
+<td>首期检索流程的主要参照</td>
+</tr>
+<tr>
+<td>2025</td>
+<td><a href="https://www.nature.com/articles/s41597-025-06098-y">ChronoQA，Scientific Data</a></td>
+<td>中文时间问题与多文档组合</td>
+<td>中文相对时间、聚合问法的测试设计</td>
+</tr>
+<tr>
+<td>2025</td>
+<td><a href="https://arxiv.org/abs/2510.13590">TG-RAG，arXiv 预印本</a></td>
+<td>双层时序图和增量更新</td>
+<td>后续跨模型事件链与周报</td>
+</tr>
+<tr>
+<td>2025</td>
+<td><a href="https://arxiv.org/abs/2501.13956">Zep，arXiv 预印本</a></td>
+<td>动态记忆、双时态事实和边失效</td>
+<td>事实版本与系统认知版本分离</td>
+</tr>
+<tr>
+<td>2026</td>
+<td><a href="https://aclanthology.org/2026.findings-acl.546/">Chronos，ACL Findings</a></td>
+<td>连续知识漂移与事件演化图</td>
+<td>按时间持续加入数据进行评测</td>
+</tr>
+<tr>
+<td>2026</td>
+<td><a href="https://aclanthology.org/2026.acl-long.1180/">Re³，ACL</a></td>
+<td>时间相关性编码与冲突版本过滤</td>
+<td>检索后明确处理相互冲突的事实</td>
+</tr>
+<tr>
+<td>2026</td>
+<td><a href="https://aclanthology.org/2026.emnlp-main.291/">TEMPO，EMNLP</a></td>
+<td>跨时期、分步骤检索及时间覆盖评测</td>
+<td>检验比较问题两端证据是否齐全</td>
+</tr>
+<tr>
+<td>2026</td>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.398/">TimelyRAG，EMNLP Findings</a></td>
+<td>高度相似版本中的时间有效性重排</td>
+<td>套餐条件和价格条款的版本选择</td>
+</tr>
+<tr>
+<td>2026</td>
+<td><a href="https://aclanthology.org/2026.emnlp-main.2657/">TEMPS，EMNLP</a></td>
+<td>独立于主题语义的时间表示分支</td>
+<td>后续时间检索编码器实验</td>
+</tr>
+<tr>
+<td>2026</td>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.817/">IA-RAG，EMNLP Findings</a></td>
+<td>区间代数和模糊时间边界约束</td>
+<td>限时优惠、有效期重叠与包含关系</td>
+</tr>
+<tr>
+<td>2026</td>
+<td><a href="https://arxiv.org/abs/2611.39979">TempoRAG，11 月预印本</a></td>
+<td>时间意图路由、自适应窗口和句子选择</td>
+<td>用简单基线检验复杂策略的实际收益</td>
+</tr>
+</tbody>
+</table></div>
+<p>从这些研究可以归纳出三次重心变化：首先是补充模型不知道的新事实；随后是按问题时间选择证据；现在进一步关注版本覆盖、复杂时间关系、持续更新，以及回答是否覆盖所需的全部时期。时序 RAG 的价值逐步从检索技巧扩展为整条信息处理链路的时间一致性。</p>
+<h2 id="research-4">4 关键技术路线分析</h2>
+<h3 id="research-41">4.1 问题分解与时间约束检索</h3>
+<p>MRAG 将问题拆成内容主体和时间约束，先检索内容相关资料，再在细粒度证据上结合语义和时间得分。它还区分原文句子与模型压缩的证据，以减少同一段落中无关日期造成的干扰。论文的 TempRAGEval-TimeQA 实验中，Llama3.1-8B 的答案 EM 从普通 RAG 的 44.0% 提升至 MRAG 的 49.2%，增加 5.2 个百分点。<a href="https://arxiv.org/html/2412.15540v2">MRAG 第 4—5 节及表 3，arXiv v2</a></p>
+<p>项目可以借鉴其分解思路：把“模型 A 发布之后两周有哪些价格变化”转换为实体、事件锚点、时间窗口和变化类型。随后由数据库完成精确时间筛选，再检索事件解释。对于已经存在于价格表中的数值，应使用原字段和原文，不必经过摘要重写后再作为证据。</p>
+<p>TimeR⁴ 则强调先获得背景事实，再把隐式时间改写成明确约束，随后检索和重排。它以时序知识图谱问答为对象，适合解释“某版本发布之前”“某次升级之后”这类需要先求出日期的问题。<a href="https://aclanthology.org/2024.emnlp-main.394/">TimeR⁴</a></p>
+<p><strong>适用判断：</strong>这是与项目最直接的结合点。第一版可将问法限制为明确日期、时间区间和已知事件锚点；对含糊的“最近”“新版”，在界面展示实际解释的日期与版本，允许用户修改。</p>
+<h3 id="research-42">4.2 版本感知的时间重排</h3>
+<p>TimelyRAG 面向内容高度重叠、局部条款不断修订的文档。其两阶段结构先形成语义候选集，再结合时间匹配重排；区分文档进入系统的时间与条款涉及的事件时间。该方法尤其适合“新版文档保留旧内容，只改少数字段”的场景。其 TimelyQABench 包含四类规则密集领域的 12,000 个合成问答，评测前提与真实厂商网页有所不同。<a href="https://arxiv.org/html/2609.11572v1">TimelyRAG 第 3—4 节</a></p>
+<p>项目的套餐页正有这种特点：套餐名可能一直相同，但月费、额度、地区或促销条件改变。若把每次整页快照视为互不相关的文档，近似内容会挤占检索结果。可将同一套餐、同一计价项的版本组织成文档族；先判定哪个版本在目标时间适用，再在该版本中找相关条款。</p>
+<p>时间重排还依赖前一阶段是否找到了正确版本。因此候选生成应包含按实体与时间直接召回的通道，避免正确旧版本先被纯语义 top-k 截掉。</p>
+<h3 id="research-43">4.3 冲突事实与新旧版本裁决</h3>
+<p>Re³ 将时间相关性表示与冲突感知过滤结合，在同主题但事实版本相互干扰的情况下选择证据。<a href="https://aclanthology.org/2026.acl-long.1180/">Re³</a></p>
+<p>本项目需要先区分三类现象：同一计费口径下先后变化的价格；不同地区、档位或缓存条件下同时成立的价格；同一范围内确实相互矛盾的记录。前两类不能都当作冲突，更不能简单删除较旧的一条。</p>
+<p>合理的裁决单位应是“产品版本＋来源＋地域＋服务档位＋计价项＋单位＋币种＋条件”。在这个单位内，查询当前状态可选择最新可靠观测；查询历史状态保留相应旧版；查询变化则同时选中前后证据。未解决的真实冲突应并列展示，并指出不同记录分别来自何处。</p>
+<h3 id="research-44">4.4 时序图与跨事件关联</h3>
+<p>TG-RAG 从文本中抽取带时间的关系，建立时序知识图和分层时间图；检索时选择相关时间范围内的子图，局部检索使用事实关系，全局检索使用时间节点摘要。增量更新只重建受影响时间节点及其上层摘要，并用 ECT-QA 评测时间问题与更新过程。<a href="https://arxiv.org/html/2510.13590v1">TG-RAG 第 III—V 节</a></p>
+<p>对项目的价值在于连接“模型发布—套餐开放—价格调整—榜单记录”等分散信息。现阶段可以先使用关系表表达有限关系，例如 <code>版本属于模型</code>、<code>通知涉及套餐</code>、<code>报价适用于版本</code>，将关系和证据一并保存。只有当复杂问题确实需要跨多个实体和事件跳转时，再评估图数据库和图检索的收益。</p>
+<p>图能够表达“事件先后发生”和“通知涉及同一产品”，但这些边本身不能证明某个事件导致了价格调整。生成答案时，因果判断需要来源中的明确解释，不能由时间邻近代替。</p>
+<h3 id="research-45">4.5 时间区间与边界不确定性</h3>
+<p>IA-RAG 将事实表示为时间区间，通过区间关系处理持续、重叠、包含等约束，并以连接子图中的逻辑约束细化不完整边界。<a href="https://aclanthology.org/2026.findings-emnlp.817/">IA-RAG</a></p>
+<p>对动态网页，边界不确定性十分常见。系统在 10 日观察到旧价、12 日观察到新价，可以说明新价首次被本系统发现于 12 日；若两次记录属于同一来源、同一口径且采集有效，变化可能发生在两次观测之间。没有生效通知时，不能将 12 日零点直接写成新价的真实生效起点。</p>
+<p>项目可以给时间加上“原文明示”“按日期解析”“观测边界”“未知”四种依据。对于未来生效公告、限时促销和历史查询，优先使用明确有效期；其他情况用观测点回答，并把缺测区间画出来。</p>
+<h3 id="research-46">4.6 时间表示学习与自适应策略</h3>
+<p>TEMPS 在冻结的语义检索器之外训练时间表示分支，用锚定后的时间表达构造监督，再融合时间和语义得分。这说明时间相关性可以成为独立学习目标，不必完全依赖通用语义向量。<a href="https://aclanthology.org/2026.emnlp-main.2657/">TEMPS</a></p>
+<p>2026 年 11 月的 TempoRAG 预印本探索时间意图路由、可调整窗口和句子选择。作者的消融实验将主要收益归于实体约束和句子选择，而额外的证据充分性循环在该设置下增加了延迟，没有增加正确答案。<a href="https://arxiv.org/abs/2611.39979">TempoRAG 摘要及作者实验报告</a></p>
+<p>这两条路线对应不同的工程投入。项目可以先检验规则化时间解析、实体限定和适用版本选择的效果，再考虑训练时间编码器或增加循环检索。新增模块应有明确的失败案例和消融证据支撑。</p>
+<h3 id="research-47">4.7 持续更新与知识漂移</h3>
+<p>Chronos 所在研究以时间戳证据组织真实事件的持续演化，评估模型在知识不断变化时如何保持时间一致性，并提出事件演化图基线。<a href="https://aclanthology.org/2026.findings-acl.546/">连续知识漂移研究</a></p>
+<p>项目由此应把更新视为可评测过程：一批新资料入库后，哪些答案应改变，哪些历史答案应保持不变？同一原文再次抓取时，事实内容不必重复索引，但本次观测和来源成功状态仍应保存。原文回滚到旧内容时，应出现新的观测，而不是因为内容哈希相同就丢掉这次回滚。</p>
+<h2 id="research-5">5 面向动态监测的技术框架</h2>
+<h3 id="research-51">5.1 数据单元应同时携带内容与时间</h3>
+<p>建议把用于回答的最小证据称为“证据单元”，包含产品身份、事实字段、原文片段、来源版本、相关时间及核验状态。价格证据要保留表头、币种、单位和条件；事件证据要保留标题、日期和完整事项。切块时应尽量保持这些语义单元完整。</p>
+<p>同一来源的每次采集记录与去重后的内容版本分开保存。一个内容版本可以被多次观察到；一次观测可以包含多个事实单元；一个事实也可以由多份来源共同支持。这样的表示既能压缩重复文本，又能保留时间顺序。</p>
+<h3 id="research-52">5.2 查询计划应能让用户看懂</h3>
+<p>用户输入后，系统生成可验证的查询计划：</p>
+<pre><code class="language-json">{
+  &quot;intent&quot;: &quot;changes&quot;,
+  &quot;entity&quot;: &quot;模型A&quot;,
+  &quot;scope&quot;: {&quot;metric&quot;: &quot;input&quot;, &quot;currency&quot;: &quot;CNY&quot;, &quot;unit&quot;: &quot;million_tokens&quot;},
+  &quot;timeBasis&quot;: &quot;observed&quot;,
+  &quot;from&quot;: &quot;2026-11-01&quot;,
+  &quot;to&quot;: &quot;2026-11-15&quot;,
+  &quot;knowledgeMode&quot;: &quot;retrospective&quot;,
+  &quot;requiredEvidence&quot;: [&quot;baseline&quot;, &quot;change_points&quot;, &quot;end_state&quot;]
+}
+</code></pre>
+<p>这是项目拟议的接口示例。日期在执行前转换为带时区的半开区间；界面则显示“11 月 1 日至 15 日，按系统观测时间”。实体或计价条件有歧义时，先提供选择项，不把某一种解释悄悄当作用户意图。</p>
+<h3 id="research-53">5.3 先满足约束，再比较相关性</h3>
+<p>对明确的实体、计费口径、知识截止时间和已确认有效期，使用硬约束。对关键词、语义相似度和不完全确定的时间关系，使用排序。一个可供项目实验的结构是：</p>
+<pre><code class="language-text">候选集合 = 结构化事实召回 ∪ 关键词召回 ∪ 可选语义召回
+可用集合 = 候选集合中满足实体、权限、版本、时间约束的证据
+排序得分 = 语义相关性 + 关键词相关性 + 时间匹配度
+最终证据 = 按问题所需时期与事实类型分组选择，再去除重复内容
+</code></pre>
+<p>该结构是本报告针对项目提出的组合方案，不是某篇论文公式的复现。权重需用开发集确定，不给所有查询统一套用“越新越好”。历史状态查询关注目标时点附近的适用版本；区间变化查询关注整个区间；最新状态查询才同时考虑资料新鲜度。</p>
+<h3 id="research-54">5.4 证据覆盖比单条高分更关键</h3>
+<p>“本月比上月有什么变化”至少需要两组时期证据。若 top-10 全部来自本月，即便每条都高度相关，答案仍缺少比较基线。因此应为基线、变化节点、终点和解释性事件分配证据位置。返回部分证据时，回答可以具体说明已经确认的变化，以及哪段时间缺少记录。</p>
+<p>TEMPO 专门把跨时期证据覆盖纳入检索评测，提示系统需要衡量是否覆盖问题要求的时间，而不只是相关文档排得多靠前。<a href="https://aclanthology.org/2026.emnlp-main.291/">TEMPO</a></p>
+<h3 id="research-55">5.5 生成与校验各有职责</h3>
+<p>语言模型接收查询计划、证据单元和程序计算结果，生成带证据编号的回答。程序校验每个编号是否存在，数值是否对应输入结果，日期和实体是否越过计划范围。对重要数值与时间结论，还应检查原文是否真正支持该断言；“有引用”与“引用支持结论”是两项不同要求。</p>
+<p>回答中可使用四种明确状态：完整回答、部分回答、需要澄清、证据不足。它们是可用的数据状态，前端分别提供补充筛选、扩大时间范围、查看已知记录等操作。</p>
+<h2 id="research-6">6 数据集与评测方法</h2>
+<h3 id="research-61">6.1 公开基准怎样选</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>基准</th>
+<th>适合评估的能力</th>
+<th>迁移到项目时的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://aclanthology.org/2024.findings-acl.813/">FreshQA</a></td>
+<td>最新事实、错误前提识别</td>
+<td>加入“实际上没有降价”等否定前提题</td>
+</tr>
+<tr>
+<td><a href="https://papers.nips.cc/paper_files/paper/2024/hash/1435d2d0fca85a84d83ddcb754f58c29-Abstract-Datasets_and_Benchmarks_Track.html">CRAG</a></td>
+<td>不同领域与变化速度</td>
+<td>分开评估价格、发布、排名和服务状态</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2025.findings-emnlp.167/">TempRAGEval</a></td>
+<td>时间扰动与证据召回</td>
+<td>只改问题日期、保持其他文字相同，检查答案是否随时间正确变化</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2508.12282">ChronoQA，中文新闻版</a></td>
+<td>中文绝对、相对与聚合时间问题</td>
+<td>用于问法分类与小规模迁移检查</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.13590">ECT-QA</a></td>
+<td>具体与综合时间问题、增量更新</td>
+<td>按批次增加新资料，观察历史与当前答案</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.291/">TEMPO</a></td>
+<td>多步检索和跨时期证据覆盖</td>
+<td>对比较题标出所有必须覆盖的时期</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2609.11572v1">TimelyQABench</a></td>
+<td>相似条款的有效版本选择</td>
+<td>构造只改日期、额度或适用群体的版本干扰</td>
+</tr>
+</tbody>
+</table></div>
+<p>中文新闻版 ChronoQA 有 5,176 个问题，基于 2019—2024 年逾 30 万篇新闻构建，支持单篇与多篇资料。这里使用 Chen 等人的数据集；它与其他论文中同名的 ChronoQA 需要按作者和链接区分。<a href="https://arxiv.org/abs/2508.12282">ChronoQA 原始说明</a></p>
+<p>TEMPO 正式出版页报告 1,730 个问题、3,976 个分解步骤，覆盖 13 个领域。其结果提供了检索与时间覆盖的观察窗口，但不能直接换算成本项目能获得的提升。<a href="https://aclanthology.org/2026.emnlp-main.291/">TEMPO 正式版</a></p>
+<h3 id="research-62">6.2 项目评测应检验什么</h3>
+<p>建议围绕三个研究假设组织实验：</p>
+<ul>
+<li><strong>H1：</strong>显式时间约束和版本选择，相比普通 RAG，能减少“内容正确但时期错误”的回答。</li>
+<li><strong>H2：</strong>按时期组织证据，相比统一 top-k，能提高变化与比较问题的证据完整性。</li>
+<li><strong>H3：</strong>答案、时间图和原文联动，相比只显示文字及链接，能缩短用户核对关键事实的时间。</li>
+</ul>
+<p>H1、H2 需要离线问答实验；H3 需要用户任务实验，不能用检索准确率替代。以上是待检验假设。</p>
+<h3 id="research-63">6.3 对照设置</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th>设置</th>
+<th>实验作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0</td>
+<td>结构化 SQL 查询＋固定模板</td>
+<td>判断简单数值题是否已经足够解决</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>普通关键词或混合检索＋相同生成模型</td>
+<td>测量显式时间机制带来的变化</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>B1＋简单日期过滤</td>
+<td>判断复杂时间处理是否优于直接筛选</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>B1＋统一新鲜度衰减</td>
+<td>检查“优先最近”对历史题的影响</td>
+</tr>
+<tr>
+<td>T1</td>
+<td>实体与口径约束＋时间意图＋版本选择</td>
+<td>检验时间正确性</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>T1＋跨时期证据覆盖＋数值程序计算</td>
+<td>检验变化问题的完整性与可核验性</td>
+</tr>
+</tbody>
+</table></div>
+<p>各组共享相同语料截止版本、生成模型、提示格式、上下文预算和输入问题。B1—T2 使用相同语义检索器；改变该检索器时另开实验。消融分别去掉时间解析、版本选择或覆盖策略，观察哪类错误重新出现。</p>
+<h3 id="research-64">6.4 数据组织与时间泄漏控制</h3>
+<p>首轮建议建设 240 题评测集，其中 160 题来自可核对的真实归档，80 题来自受控时间场景。场景包括延迟采集、未来生效、页面回滚、短暂缺测、同名不同版本、不同地区价格，以及起点早于采集历史。受控样本单独统计，不用于宣称真实厂商曾发生这些变化。</p>
+<p>按文档族、实体和时间批次划分开发集与测试集，建议 80 题开发、160 题测试。先分原始事件族，再生成问法，防止同一事实的改写跨越两侧。对“当时已知”问题，原文、人工修订、别名映射和派生摘要都必须符合知识截止时间；不能只过滤原始文档，再使用后来形成的摘要。</p>
+<p>每题标注时间解释、产品与口径、允许使用的证据版本、答案要点、所需时间分组和可回答状态。价格变化量用程序生成候选答案后人工复核，日期语义由两人交叉检查。模型评审可辅助判断文字是否支持结论，但价格、日期、单位和证据身份优先做确定性核对。</p>
+<h3 id="research-65">6.5 指标要对应错误类型</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>建议定义</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间解析正确率</td>
+<td>计划中时间范围、依据和模式均正确的题数／总题数</td>
+<td>判断问题是否被正确理解</td>
+</tr>
+<tr>
+<td>Evidence Recall@k</td>
+<td>前 k 条中命中的金标准证据数／金标准证据总数</td>
+<td>判断重要原文是否找回</td>
+</tr>
+<tr>
+<td>时期覆盖率</td>
+<td>已有正确支持证据的必需时间分组数／必需时间分组总数</td>
+<td>对两端比较、演化题使用；为项目自定义指标</td>
+</tr>
+<tr>
+<td>时间一致答案率</td>
+<td>关键事实与时间适用性同时正确的题数／可回答题数</td>
+<td>作为核心答案指标</td>
+</tr>
+<tr>
+<td>数值口径正确率</td>
+<td>金额、单位、币种、档位、地区和计算结果均正确的数值结论比例</td>
+<td>防止数字对了、条件错了</td>
+</tr>
+<tr>
+<td>引用支持率</td>
+<td>引用原文确实支持该断言的结论数／带引用结论数</td>
+<td>不只检查链接存在</td>
+</tr>
+<tr>
+<td>不可回答题正确处理率</td>
+<td>正确澄清、部分回答或说明证据不足的题数／对应题数</td>
+<td>防止编造缺失历史</td>
+</tr>
+<tr>
+<td>错误拒答率</td>
+<td>可回答却被判为不可回答的题数／可回答题数</td>
+<td>防止靠大量拒答提高准确率</td>
+</tr>
+<tr>
+<td>更新可见延迟</td>
+<td>采集被接受至该批证据可检索的时间</td>
+<td>衡量增量更新</td>
+</tr>
+<tr>
+<td>p50／p95 延迟与调用成本</td>
+<td>按查询类型、冷暖缓存分别统计</td>
+<td>衡量使用体验</td>
+</tr>
+</tbody>
+</table></div>
+<p>核心答案率应给出逐类结果、样本数和置信区间。对同一批问题，采用配对比较；若开发集中选了参数，应固定后再运行测试集。不要把不同论文、不同模型和不同语料上的百分比放在一张表里排总名次。</p>
+<p>用户验证可邀请 6—10 名同学完成查历史价、找改价依据、识别缺测三类任务，用交叉顺序比较两种界面，记录正确率、核对用时和误读。这个规模适合发现交互问题，正式研究结论则需要进一步设计样本量与统计分析。</p>
+<h2 id="research-7-headline-chaser">7 对 headline-chaser 的技术选择</h2>
+<h3 id="research-71">7.1 选择轻量混合方案的依据</h3>
+<p>当前项目已经将价格、榜单和事件整理为结构化记录，并保留历史与原文。数值事实的主要价值在于口径清楚、可复算；文本资料的价值在于解释更新内容和上下文。因此推荐以下分工：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>首期实现</th>
+<th>后续扩展条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>价格与排名历史</td>
+<td>SQLite 精确筛选、版本对齐、程序比较</td>
+<td>数据规模要求优化索引时再调整</td>
+</tr>
+<tr>
+<td>发布与更新解释</td>
+<td>实体限定＋全文检索＋带引用生成</td>
+<td>同义改写题召回不足时加入语义向量</td>
+</tr>
+<tr>
+<td>隐式时间</td>
+<td>规则解析＋一次受约束的计划生成</td>
+<td>多事件锚点题占比增加时扩展规划</td>
+</tr>
+<tr>
+<td>时间有效性</td>
+<td>明确有效期与观测时间分别处理</td>
+<td>复杂区间任务有数据支撑时引入区间推理</td>
+</tr>
+<tr>
+<td>跨实体关联</td>
+<td>复用模型档案，增加有限关系表</td>
+<td>多跳任务收益明确后试验时序图</td>
+</tr>
+<tr>
+<td>更新</td>
+<td>按接受后的变化增量构建证据</td>
+<td>按成本与吞吐需要扩展后台队列</td>
+</tr>
+</tbody>
+</table></div>
+<p>这条路线保留现有 React、Hono、TypeScript 和 SQLite 技术栈，先把研究问题做成可用功能。项目的首个可验证增量是：同一个问题换一个日期，系统会选择不同证据，答案和图表随之更新，而且每个结论能回到当时原文。</p>
+<h3 id="research-72">7.2 适合作为课程探索成果的贡献</h3>
+<p>可以围绕“动态信息的时间正确性与可核验性”组织成果：</p>
+<ol>
+<li>给出适合厂商动态数据的时间表示，区分公告、生效、观测和入库。</li>
+<li>将结构化事实查询与文本检索结合，针对状态、比较、演化选择不同证据。</li>
+<li>用时间线、对照表和原文联动帮助用户核对回答。</li>
+<li>建设包含真实归档和时间干扰的评测集，通过对照与消融说明各机制作用。</li>
+</ol>
+<p>算法层面的新颖性应由具体机制和实验支持。课程汇报可以明确展示对前沿方法的理解、取舍与应用验证，不必把成熟组件的组合描述成全新基础模型。</p>
+<h2 id="research-8">8 结论</h2>
+<p>时序 RAG 为动态监测系统补上了从历史数据到时间化解释的能力。它要求系统同时回答三个问题：证据讲的是哪个时期，系统何时获得这份证据，以及这些证据是否足以覆盖用户所问的变化过程。</p>
+<p>headline-chaser 已有历史快照、事件归档和原文追溯，最有价值的下一步是让这些记录成为可按时间检索、比较和解释的知识。以时序问答为入口，以历史对照和证据联动为主要呈现，以时间正确性和核对效率为验证目标，可以形成一条清楚、可实施的课程探索主线。</p>
+<h2 id="research-_2">参考文献与阅读入口</h2>
+<p>以下使用第一作者等简写，完整作者与出版信息可由所链原始页面获取。优先阅读 [5]、[12]、[11]；随后阅读 [7]、[8] 和 [14]。</p>
+<ol>
+<li>Lewis, P., et al. <strong>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</strong>. NeurIPS, 2020. <a href="https://papers.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html">正式论文</a>。</li>
+<li>Vu, T., et al. <strong>FreshLLMs: Refreshing Large Language Models with Search Engine Augmentation</strong>. Findings of ACL, 2024. <a href="https://aclanthology.org/2024.findings-acl.813/">出版页</a>。</li>
+<li>Yang, X., et al. <strong>CRAG — Comprehensive RAG Benchmark</strong>. NeurIPS Datasets and Benchmarks, 2024. <a href="https://papers.nips.cc/paper_files/paper/2024/hash/1435d2d0fca85a84d83ddcb754f58c29-Abstract-Datasets_and_Benchmarks_Track.html">出版页</a>。</li>
+<li>Qian, X., et al. <strong>TimeR⁴: Time-aware Retrieval-Augmented Large Language Models for Temporal Knowledge Graph Question Answering</strong>. EMNLP, 2024. <a href="https://aclanthology.org/2024.emnlp-main.394/">出版页</a>。</li>
+<li>Zhang, S., et al. <strong>MRAG: A Modular Retrieval Framework for Time-Sensitive Question Answering</strong>. Findings of EMNLP, 2025. <a href="https://aclanthology.org/2025.findings-emnlp.167/">出版页</a>；<a href="https://arxiv.org/html/2412.15540v2">本报告方法与表 3 的阅读版本</a>。</li>
+<li>Chen, Z., et al. <strong>A Question Answering Dataset for Temporal-Sensitive Retrieval-Augmented Generation</strong>. Scientific Data 12, 1855, 2025. <a href="https://www.nature.com/articles/s41597-025-06098-y">期刊页</a>；<a href="https://arxiv.org/html/2508.12282v1">开放预印本</a>。</li>
+<li>Han, J., et al. <strong>RAG Meets Temporal Graphs: Time-Sensitive Modeling and Retrieval for Evolving Knowledge</strong>. arXiv:2510.13590, 2025. <a href="https://arxiv.org/html/2510.13590v1">全文</a>。</li>
+<li>Rasmussen, P., et al. <strong>Zep: A Temporal Knowledge Graph Architecture for Agent Memory</strong>. arXiv:2501.13956, 2025. <a href="https://arxiv.org/html/2501.13956v1">全文</a>。</li>
+<li>Liu, H., et al. <strong>RAG or Learning? Understanding the Limits of LLM Adaptation under Continuous Knowledge Drift in the Real World</strong>. Findings of ACL, 2026. <a href="https://aclanthology.org/2026.findings-acl.546/">出版页</a>。</li>
+<li>Cao, J., et al. <strong>Re³: Relevance &amp; Recency Retrieval for Mitigating Temporal Hallucination</strong>. ACL, 2026. <a href="https://aclanthology.org/2026.acl-long.1180/">出版页</a>。</li>
+<li>Abdallah, A., et al. <strong>TEMPO: Realistic Multi-Domain Benchmark for Temporal Reasoning-Intensive Retrieval</strong>. EMNLP, 2026. <a href="https://aclanthology.org/2026.emnlp-main.291/">出版页</a>；<a href="https://arxiv.org/html/2601.09523">方法全文</a>。</li>
+<li>Nam, Y., et al. <strong>TimelyRAG: Semantic-Temporal Hybrid Retrieval for Time-Critical Question Answering in Overlapping-Evolving Documents</strong>. Findings of EMNLP, 2026. <a href="https://aclanthology.org/2026.findings-emnlp.398/">出版页</a>；<a href="https://arxiv.org/html/2609.11572v1">方法全文</a>。</li>
+<li>Hassani, M., et al. <strong>TEMPS: Temporal Sentence Embeddings for Temporal Information Retrieval</strong>. EMNLP, 2026. <a href="https://aclanthology.org/2026.emnlp-main.2657/">出版页</a>。</li>
+<li>Wang, X., et al. <strong>IA-RAG: Interval-Algebra–Driven Temporal Reasoning for Dynamic Knowledge Retrieval</strong>. Findings of EMNLP, 2026. <a href="https://aclanthology.org/2026.findings-emnlp.817/">出版页</a>。</li>
+<li>Agarwal, D., et al. <strong>Adaptive Temporal Retrieval for Time-Sensitive Question Answering</strong>. arXiv:2611.39979, 2026-11-29. <a href="https://arxiv.org/abs/2611.39979">预印本</a>。</li>
+<li>Piryani, B., et al. <strong>It’s High Time: A Survey of Temporal Question Answering</strong>. ACL, 2026. <a href="https://aclanthology.org/2026.acl-long.1332/">出版页</a>。</li>
+</ol>
+<h2 id="research-_3">附录 检索范围与证据使用</h2>
+<p>检索词覆盖 temporal RAG、time-sensitive question answering、temporal retrieval、evolving knowledge、version-aware retrieval、temporal validity、temporal benchmark 及上述代表工作的题名。主要来源为 ACL Anthology、NeurIPS 论文集、arXiv 和期刊公开页面，按同一工作的标题、作者及标识去重。</p>
+<p>MRAG、TG-RAG、TimelyRAG、TEMPO、Zep 和中文 ChronoQA 阅读了原始全文中的相关方法或评测部分；其他工作据正式摘要与元数据纳入研究路线。期刊页暂时无法打开时，使用作者预印本核对方法，并保留正式出版入口。TEMPO 的预印本与正式摘要中系统数量不同，本报告引用的规模与结果口径以正式出版页为准。</p>
+<p>本文中的方案、研究假设和评测规模属于项目设计；论文实验结果均有对应来源。详细功能与开发安排见同目录《项目改进计划》。</p>
+<div class="endnote">headline-chaser 课程研究材料。本文与同目录 Markdown 源文档内容一致。</div></article><article class="document" id="doc-plan" aria-label="项目改进计划" hidden>
+<div class="document-meta"><span>2026 年 12 月 2 日</span><a href="02-时序RAG项目改进计划.md">Markdown 源文档</a><span>可离线阅读与打印</span></div>
+<details class="mobile-toc"><summary>展开本篇目录</summary><div class="toc">
+<ul>
+<li><a href="#plan-headline-chaser-rag">headline-chaser 时序 RAG 项目改进计划</a><ul>
+<li><a href="#plan-1">1 改进目标</a></li>
+<li><a href="#plan-2">2 当前基础与实际增量</a><ul>
+<li><a href="#plan-21">2.1 已有能力</a></li>
+<li><a href="#plan-22">2.2 应优先补齐的数据能力</a></li>
+</ul>
+</li>
+<li><a href="#plan-3">3 功能范围与优先级</a><ul>
+<li><a href="#plan-31">3.1 首期必须形成的闭环</a></li>
+<li><a href="#plan-32">3.2 典型用户流程</a></li>
+</ul>
+</li>
+<li><a href="#plan-4">4 页面与交互设计</a><ul>
+<li><a href="#plan-41">4.1 信息架构</a></li>
+<li><a href="#plan-42">4.2 桌面布局</a></li>
+<li><a href="#plan-43">4.3 答案卡的结构</a></li>
+<li><a href="#plan-44">4.4 可视化如何体现时序能力</a></li>
+<li><a href="#plan-45">4.5 视觉规范与移动端</a></li>
+<li><a href="#plan-46">4.6 加载、空态与错误状态</a></li>
+</ul>
+</li>
+<li><a href="#plan-5">5 时间语义与数据设计</a><ul>
+<li><a href="#plan-51">5.1 两种基础查询与一种重放模式</a></li>
+<li><a href="#plan-52">5.2 日期与区间约定</a></li>
+<li><a href="#plan-53">5.3 最小数据模型</a></li>
+<li><a href="#plan-54">5.4 版本、修订与数据可用时间</a></li>
+<li><a href="#plan-55">5.5 价格与排名口径</a></li>
+</ul>
+</li>
+<li><a href="#plan-6-rag">6 跨文档、跨时间的时序 RAG 流程</a><ul>
+<li><a href="#plan-61">6.1 从历史资料到综合回答</a></li>
+<li><a href="#plan-62">6.2 构建可检索的历史证据</a></li>
+<li><a href="#plan-63">6.3 分解问题与所需时期</a></li>
+<li><a href="#plan-64">6.4 按子问题检索多个文档与版本</a></li>
+<li><a href="#plan-65">6.5 时间筛选与跨文档证据组织</a></li>
+<li><a href="#plan-66">6.6 组装上下文并由模型综合生成</a></li>
+<li><a href="#plan-67">6.7 一个跨文档、跨时间的完整案例</a></li>
+<li><a href="#plan-68">6.8 更新一致性、缓存与运行成本</a></li>
+</ul>
+</li>
+<li><a href="#plan-7">7 接口与代码落点</a><ul>
+<li><a href="#plan-71">7.1 拟议接口</a></li>
+<li><a href="#plan-72">7.2 模块划分</a></li>
+<li><a href="#plan-73">7.3 前端状态与图形实现</a></li>
+</ul>
+</li>
+<li><a href="#plan-8">8 数据回补、更新与回退</a><ul>
+<li><a href="#plan-81">8.1 历史回补</a></li>
+<li><a href="#plan-82">8.2 运行流程</a></li>
+<li><a href="#plan-83">8.3 迁移与回退验收</a></li>
+</ul>
+</li>
+<li><a href="#plan-9-rag">9 时序 RAG 场景验收与质量评测</a><ul>
+<li><a href="#plan-91">9.1 先验证不可出错的行为</a></li>
+<li><a href="#plan-92">9.2 固定问答集与质量目标</a></li>
+<li><a href="#plan-93">9.3 前端验收</a></li>
+</ul>
+</li>
+<li><a href="#plan-10">10 开发阶段、工作量与交付物</a></li>
+<li><a href="#plan-11">11 课程汇报与演示安排</a></li>
+<li><a href="#plan-12">12 关键决策与下一步</a></li>
+<li><a href="#plan-_1">附录 研究方法与功能的对应关系</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+<a class="preview-link" href="03-历史问答交互原型.html">打开历史问答交互原型</a>
+<h1 id="plan-headline-chaser-rag">headline-chaser 时序 RAG 项目改进计划</h1>
+<p>编制日期：2026 年 12 月 2 日<br />
+项目基线：<code>main</code>，提交 <code>327649b</code>（完善模型档案与采集核验工作台）<br />
+对应研究：同目录《面向动态信息的时序 RAG 前沿技术调研报告》</p>
+<h2 id="plan-1">1 改进目标</h2>
+<p>以<strong>面向动态信息的时序 RAG</strong>为核心，将现有的 AI 模型与服务动态监测系统扩展为能够跨文档、跨时间检索证据，并由大模型综合回答的信息分析工具。</p>
+<p>用户可以问“模型 A 在这两周的价格和调用限制分别发生了什么变化，哪些安排已经生效”。系统把问题拆成需要核对的事实与时期，从价格页、调整公告、使用条款等不同文档及其历史版本中检索证据，完成时间适用性判断，再将证据交给大模型生成逐项引用的回答。用户点击结论或时间图，就能查看对应原文与时间依据。</p>
+<p>核心流程为：<strong>时间问题分解 → 跨文档与历史版本检索 → 时间约束与证据覆盖检查 → 组织模型上下文 → 综合生成 → 事实与引用校验</strong>。SQL 查询和数值计算为这条流程提供精确事实，历史对照与时间图负责呈现结果。简单查价可以保留快捷查询入口；跨文档、跨时间问答必须实际经过检索与模型生成。</p>
+<p>首期围绕三个功能形成完整体验：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>核心功能</th>
+<th>用户得到什么</th>
+<th>对应技术能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跨文档、跨时间问答</td>
+<td>一次提问综合不同资料中的变化、条件与生效安排</td>
+<td>子问题分解、多文档检索、版本选择、上下文增强与模型生成</td>
+</tr>
+<tr>
+<td>历史对照</td>
+<td>比较两个时点，或查看一段时间内的变化</td>
+<td>基线补取、口径对齐、确定性计算</td>
+</tr>
+<tr>
+<td>证据联动</td>
+<td>从结论和图表直接核对当时原文</td>
+<td>稳定证据编号、版本追溯、时间依据展示</td>
+</tr>
+</tbody>
+</table></div>
+<p>后续增加按关注对象生成的周期简报，以及更复杂的跨事件检索。本计划为实施设计，文中的接口、表结构、指标门槛和工期均是拟议内容。</p>
+<p>本期通过场景验收和问答质量评测验证能力，不安排与普通 RAG 的对照实验。配套调研报告中的方法比较作为研究背景，开发与验收以本计划为准。</p>
+<h2 id="plan-2">2 当前基础与实际增量</h2>
+<h3 id="plan-21">2.1 已有能力</h3>
+<p>本次核对了 README、数据链路文档、后端存储和接口、前端路由与关键页面。现状如下。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>领域</th>
+<th>当前已经具备</th>
+<th>进入时序 RAG 后增加什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>信息来源</td>
+<td>29 个登记来源：11 个价目、12 个动态、3 个排名、3 个热榜；默认启用 28 个</td>
+<td>为每种来源标明时间语义与更新状态</td>
+</tr>
+<tr>
+<td>抽取与证据</td>
+<td>规则抽取、模型辅助、原文片段、原始响应及哈希</td>
+<td>将片段组织为可检索、可引用的稳定证据单元</td>
+</tr>
+<tr>
+<td>历史价格和排名</td>
+<td><code>/history</code> 支持日期筛选、分页、旧快照和趋势图</td>
+<td>时间问答、双时点对照、缺测展示与答案联动</td>
+</tr>
+<tr>
+<td>事件资料</td>
+<td><code>/events</code> 事件卡片；<code>/library</code> 历史事件库与导出；保留内容修订</td>
+<td>查询相应历史修订，按需要组织事件前后文</td>
+</tr>
+<tr>
+<td>模型关联</td>
+<td><code>/models</code> 模型档案、手工别名，关联报价、榜单和发布事件</td>
+<td>复用实体身份，记录别名变更时间和歧义处理</td>
+</tr>
+<tr>
+<td>数据核验</td>
+<td><code>/reviews</code> 暂存异常候选、接受或忽略；变化可标记核验状态</td>
+<td>让知识索引随核验状态变化，并使答案可解释其依据</td>
+</tr>
+<tr>
+<td>费用分析</td>
+<td><code>/costs</code> 订阅分析与 API 费用试算</td>
+<td>在条件一致时，对照两个历史价格方案</td>
+</tr>
+<tr>
+<td>简报</td>
+<td>按采集差分生成本地 Markdown 简报</td>
+<td>生成按指定时期、关注对象组织的证据化回顾</td>
+</tr>
+<tr>
+<td>基础技术</td>
+<td>React、Vite、Hono、TypeScript、SQLite；历史图使用 SVG</td>
+<td>首期沿用，逐步增加检索与时间处理模块</td>
+</tr>
+</tbody>
+</table></div>
+<p>对应代码入口：</p>
+<ul>
+<li><a href="file:///E:/headline-chaser/packages/core/src/sources.ts">来源清单</a></li>
+<li><a href="file:///E:/headline-chaser/apps/server/src/ledger/store.ts">数据存储与快照</a></li>
+<li><a href="file:///E:/headline-chaser/apps/server/src/ledger/history-store.ts">历史索引</a>与<a href="file:///E:/headline-chaser/apps/server/src/ledger/history.ts">历史差分</a></li>
+<li><a href="file:///E:/headline-chaser/apps/server/src/ledger/event-store.ts">事件库与修订</a></li>
+<li><a href="file:///E:/headline-chaser/apps/server/src/ledger/models.ts">模型身份与别名</a></li>
+<li><a href="file:///E:/headline-chaser/apps/server/src/ledger/research.ts">核验及事件库接口</a></li>
+<li><a href="file:///E:/headline-chaser/apps/web/src/pages/HistoryPage.tsx">历史页面</a>与<a href="file:///E:/headline-chaser/apps/web/src/pages/ModelDetailPage.tsx">模型详情页</a></li>
+</ul>
+<p>2026 年 12 月 2 日编制初稿时执行 <code>npm test</code>：17 个测试文件、194 项测试通过，耗时约 16.20 秒。该结果对应上述代码基线；时序 RAG 的检索、生成与问答质量由后续实施验收确认。</p>
+<h3 id="plan-22">2.2 应优先补齐的数据能力</h3>
+<p><strong>把观测时间和有效时间分开。</strong> 当前历史页面已经说明筛选日期是系统采集时间，官网实际生效日期以原文为准。新功能应延续这一语义，并在有可靠来源时增加生效时间，而不是统一把采集时间改名为生效时间。</p>
+<p><strong>保留重复内容的再次出现。</strong> 现有 <code>event_revisions</code> 按事件与内容哈希去重，适合保存不同内容版本。时序分析还需要每次观测的对应关系，才能表达 A→B→A、同内容再次出现以及连续采集失败。内容只存一份，观测可以有多条。</p>
+<p><strong>固定被引用的历史版本。</strong> 当前表行在替换后会变化。问答中的引用不能长期绑定当前行号，而应绑定不可变的历史证据身份。事件库的当前 payload 也不能直接代替该事件过去所有时刻的内容。</p>
+<p><strong>让核验状态参与索引。</strong> 待接受的异常候选不进入默认回答。已入库变化被用户“忽略”可能表示不想在首页看到，不一定表示事实错误；新设计须区分展示偏好与证据有效性，不能用一个状态同时承担两种含义。</p>
+<p><strong>让正文能够跨文档检索。</strong> 将历史价格条款、公告正文和调用限制整理成有文档身份、版本与时间元数据的证据单元。同一网页的多个版本属于一个文档族；不同公告、价格页和使用文档分别保留身份，使检索能同时覆盖多个资料来源和多个时期。</p>
+<h2 id="plan-3">3 功能范围与优先级</h2>
+<h3 id="plan-31">3.1 首期必须形成的闭环</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>功能</th>
+<th>完成标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>历史证据索引</td>
+<td>结构化事实与正文片段均可检索；保留文档身份、历史版本、时间与稳定引用</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>时间问题解析</td>
+<td>支持指定日期、日期区间、最近 N 天；解析后的范围可见、可改</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>跨文档、跨时间检索</td>
+<td>围绕同一模型联合检索价格页、公告及使用条款，补齐变化前后与生效依据</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>时序 RAG 综合生成</td>
+<td>将检索证据与计算结果输入真实生成模型，回答多个事实维度并逐项引用；保存检索与生成记录</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>双时点对照</td>
+<td>同口径字段并排比较，数值变化由程序计算</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>时间图与证据联动</td>
+<td>选中结论、图中节点或证据可相互定位</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>不完整资料处理</td>
+<td>无历史、缺测、歧义、冲突、模型失败均有可操作状态</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>场景验收与演示数据</td>
+<td>有冻结语料、人工标注题、检索与生成记录及可重放演示</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>当时已知模式</td>
+<td>按系统记录时间重放过去可用的证据与解释</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>发布事件作为时间锚点</td>
+<td>先找到事件，再回答之前／之后的变化</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>周期回顾</td>
+<td>按关注对象生成可核对的周报，复用现有简报页</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>历史费用对照</td>
+<td>在同一用量、币种和计费条件下对比两个时点的成本</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>多实体、多跳时序关系</td>
+<td>在已有评测显示需求后加入关系扩展或图检索</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>专用时间编码器</td>
+<td>在规则与混合检索的误差分析基础上试验</td>
+</tr>
+</tbody>
+</table></div>
+<p>首期围绕同一模型的价格、发布公告和使用条款建立跨文档问答；调用限制、适用范围等从正文证据中回答，同榜排名可作为已有结构化数据接入。跨文档指不同逻辑文档，跨时间指不同目标时期或事实版本，两者都纳入必验案例。复杂的多实体关系与多跳推理仍按 P2 安排。</p>
+<p>热榜和实时服务状态可继续浏览；涉及“连续故障多久”“整月最低价”等问题，需要相应采样密度和完整历史，再纳入自动回答。资料只覆盖单一文档或单一时期时，按实际证据范围作答，不凑数补齐引用。</p>
+<h3 id="plan-32">3.2 典型用户流程</h3>
+<p><strong>从问题进入。</strong> 用户打开“历史问答”，输入“模型 A 最近两周的价格和调用限制有哪些变化，哪些已经生效”。系统显示模型、日期范围、比较口径，以及“价格变化”“调用限制”“生效安排”三个待回答事项。条件完整时按子问题检索不同文档与历史版本；缺少地区或档位且会改变答案时，提供可选项。</p>
+<p><strong>从模型进入。</strong> 在模型档案点击“询问历史变化”，自动带入模型身份。用户选择区间后，得到结论、变化表、价格图与更新事件。原有档案仍承担信息汇总，新问答页承担跨资料解释。</p>
+<p><strong>从变化进入。</strong> 在首页或核验页选中某次价格变化，点击“查看前后情况”，以该变化为中心打开对照，显示旧价、新价、时间依据及同一时期相关公告。</p>
+<p><strong>从回答回到证据。</strong> 点击“输入价格由 2.00 变为 1.50”旁的引用，原文面板分别展示旧、新记录，突出数字、单位和生效语句；图中对应节点同步高亮。</p>
+<p>上述模型 A 与数值用于交互说明，演示原型采用独立构造的数据。</p>
+<h2 id="plan-4">4 页面与交互设计</h2>
+<h3 id="plan-41">4.1 信息架构</h3>
+<p>新增 <code>/ask</code> 作为“历史问答”入口；为 <code>/history</code> 增加对照模式，复用 <code>/models/:id</code>、<code>/reviews</code> 和 <code>/library</code> 的跳转能力。首页提供一个紧凑入口和两三个真实可回答的示例问题，避免新增大量概念名称。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>页面</th>
+<th>拟议变化</th>
+<th>保留的主要职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首页</td>
+<td>入口“问一问历史变化”；变化条目增加“查看前后情况”</td>
+<td>今日重点与采集健康度</td>
+</tr>
+<tr>
+<td>历史问答 <code>/ask</code></td>
+<td>新增时间筛选、跨文档综合回答、分组证据与时间图</td>
+<td>按问题完成跨时间分析</td>
+</tr>
+<tr>
+<td>历史时间线 <code>/history</code></td>
+<td>增加双时点对照、观测与生效依据、缺测带</td>
+<td>手动探索历史</td>
+</tr>
+<tr>
+<td>模型档案 <code>/models/:id</code></td>
+<td>增加“询问这个模型”“对比两个日期”</td>
+<td>模型身份与资料入口</td>
+</tr>
+<tr>
+<td>事件库 <code>/library</code></td>
+<td>修订列表可作为问答证据打开</td>
+<td>找原始公告和历史更新</td>
+</tr>
+<tr>
+<td>变化核验 <code>/reviews</code></td>
+<td>显示采用后影响哪些证据版本</td>
+<td>质量控制</td>
+</tr>
+<tr>
+<td>简报 <code>/digests</code></td>
+<td>增加周期回顾类型和证据链接</td>
+<td>阅读、复制与导出简报</td>
+</tr>
+</tbody>
+</table></div>
+<p>导航分为“数据查看”“分析”“采集与核验”三组的调整可与新入口一起评估；第一版可先在现有导航加“历史问答”，无需同时重排所有页面。</p>
+<h3 id="plan-42">4.2 桌面布局</h3>
+<p>核心布局采用“筛选—分析—证据”三栏。中间是任务主体，右侧保留可连续核对的原文，时间控制始终靠近结论。</p>
+<pre><code class="language-text">┌─────────────────────────────────────────────────────────────────────┐
+│ headline-chaser    历史问答    模型档案    历史时间线    变化核验       │
+├─────────────────────────────────────────────────────────────────────┤
+│ 问题输入：模型 A 在这两周里有哪些价格与功能变化？          [查询]     │
+│ 已理解：模型 A  /  11月8日至22日  /  输入价格  /  按观测时间          │
+├──────────────┬────────────────────────────────┬─────────────────────┤
+│ 模型与范围   │ 回答：发现 1 次输入价格下调      │ 原文依据             │
+│ 模型 A       │ 2.00 → 1.50 元/百万 token [1][2]│ [2] 11月15日快照     │
+│ 来源         │                                │ 采集、发布、生效时间 │
+│ 时间与依据   │ [变化过程] [两个日期对比]       │ 产品、档位、单位     │
+│ 起点 / 终点  │                                │                     │
+│ 观测 / 生效  │ 价格图＋事件轨道＋采集覆盖       │ 原文高亮             │
+│              │                                │ “自11月15日起……”    │
+│              │ 字段对照表 / 变化清单           │                     │
+│              │                                │ [原始页面] [历史版]  │
+└──────────────┴────────────────────────────────┴─────────────────────┘
+</code></pre>
+<p>宽度建议：1440 px 视口下，左栏约 220 px、右栏约 330 px，中栏自适应；内容区域最大宽度约 1600 px。屏幕不足 1200 px 时将证据面板改成抽屉，避免答案与表格过窄。</p>
+<h3 id="plan-43">4.3 答案卡的结构</h3>
+<p>答案按“结论—变化事实—依据”组织，不展示长篇模型思考过程。</p>
+<ol>
+<li>顶部显示已解释的时间与对象，例如“模型 A；11 月 8—22 日；按系统观测”。</li>
+<li>第一段直接回答是否发生变化，以及最值得关注的一项。</li>
+<li>数值变化用对照表呈现，保留币种、单位、地区、档位和条件。</li>
+<li>按价格、调用限制、发布安排等问题维度组织结论；每项结论对应可点击引用，并可定位时间图。</li>
+<li>有资料缺口时具体写出区间，例如“11 月 19—21 日没有成功观测，无法判断期间是否发生短暂调整”。</li>
+</ol>
+<p>证据面板按“变化前记录、调整公告、变化后记录”分组，并显示文档标题、版本日期和时间依据。用户可以从同一结论查看多份支撑资料；跨文档综合得到的结论保留全部必要引用。覆盖摘要显示哪些事项和时期已有依据、哪些仍缺资料，不向普通用户暴露检索分数或提示词。</p>
+<p>“记录完整”只表示该问题所需证据已覆盖，不能暗示网站在未采样时间从未变化。文案中优先使用“本系统观察到”“公告明确自……生效”等与证据吻合的说法。</p>
+<h3 id="plan-44">4.4 可视化如何体现时序能力</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>视图</th>
+<th>图形与编码</th>
+<th>交互</th>
+<th>语义要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>价格历史</td>
+<td>观测点；有明确有效期时画阶梯段；无依据的延续用虚线</td>
+<td>选择计价项、框选区间、点击点开证据</td>
+<td>缺测断开，不用平滑曲线暗示连续变化</td>
+</tr>
+<tr>
+<td>双时点对照</td>
+<td>同口径表格，旧值、新值、绝对差与百分比</td>
+<td>交换日期、展开条件、查看两端原文</td>
+<td>旧值为 0 时不算普通涨幅；不可比字段明确标记</td>
+</tr>
+<tr>
+<td>发布演化</td>
+<td>按事件日期排列的事件轨道，另显示采集标记</td>
+<td>点击事件作为时间锚点；查看修订</td>
+<td>发布时间、生效时间和抓取时间分开</td>
+</tr>
+<tr>
+<td>排名历史</td>
+<td>每个榜单独立的小图，纵轴名次越小越靠上</td>
+<td>切换同一榜单的模型与日期</td>
+<td>不把不同榜单分数合并成一条趋势</td>
+</tr>
+<tr>
+<td>采集覆盖</td>
+<td>同一时间轴下的观测点与失败／缺测带</td>
+<td>悬停显示来源最后成功时间</td>
+<td>“未采到”与“来源确认没有该条目”不同</td>
+</tr>
+<tr>
+<td>证据联系</td>
+<td>结论编号、图中节点和原文片段共享选中状态</td>
+<td>点击任一处，其余两处同步定位</td>
+<td>由稳定证据 ID 联动，不能按当前行序号关联</td>
+</tr>
+</tbody>
+</table></div>
+<p>默认不把所有轨道同时展开。数值问题优先价格图与对照表；发布问题优先事件轨道；用户展开“查看采集覆盖”后再显示观测情况。避免为图形丰富度牺牲可读性。</p>
+<h3 id="plan-45">4.5 视觉规范与移动端</h3>
+<p>沿用项目已有的冷灰背景、白色内容面和深蓝文字：背景 <code>#F2F5F8</code>，内容 <code>#FFFFFF</code>，正文 <code>#121A22</code>，主色 <code>#13293D</code>，强调 <code>#14667F</code>，分隔线 <code>#D5DEE6</code>。变化提示增加语义色，但同时使用文字和图形；价格下调不依赖绿色、异常也不只依赖红色。</p>
+<p>中文继续使用现有字体栈，正文 15—16 px，辅助信息不小于 12 px；数值采用等宽数字特性，方便纵向比较。页面的视觉中心是可操作时间轴，其他区域减少装饰和重复边框。</p>
+<p>窄屏按问题、时间条件、结论、图表、证据的顺序排列。筛选折叠成面板，引用打开底部抽屉；关闭后恢复到原引用位置。宽表使用有标题的横向滚动容器，并提供逐条查看模式。所有图表附简短文字说明与数据表，关键操作支持键盘，焦点和选中态不混淆。</p>
+<h3 id="plan-46">4.6 加载、空态与错误状态</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>界面内容</th>
+<th>可执行操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首次没有历史</td>
+<td>“需要至少两次成功记录才能比较变化”</td>
+<td>去采集；查看已有快照</td>
+</tr>
+<tr>
+<td>时间早于最早记录</td>
+<td>显示最早可用日期</td>
+<td>调整起点；按现有记录查询</td>
+</tr>
+<tr>
+<td>模型名称有多个匹配</td>
+<td>展示厂商、版本、已有别名</td>
+<td>选择具体模型</td>
+</tr>
+<tr>
+<td>检索有部分依据</td>
+<td>已确认结论＋缺失时间或字段</td>
+<td>扩大范围；查看已知原文</td>
+</tr>
+<tr>
+<td>有冲突证据</td>
+<td>并列显示来源、范围与时间</td>
+<td>打开核验；调整条件</td>
+</tr>
+<tr>
+<td>模型超时</td>
+<td>保留已查到的事实表和证据</td>
+<td>重试生成；复制事实结果</td>
+</tr>
+<tr>
+<td>用户取消</td>
+<td>保留筛选与已经返回的证据</td>
+<td>重新查询</td>
+</tr>
+<tr>
+<td>采集仍在更新</td>
+<td>显示本次回答使用的数据版本与截止时刻</td>
+<td>完成后提示可重新查询</td>
+</tr>
+</tbody>
+</table></div>
+<p>加载阶段可以依次显示“确定时间范围”“查找历史记录”“整理回答”，对应实际任务状态，不用循环播放虚构步骤。</p>
+<h2 id="plan-5">5 时间语义与数据设计</h2>
+<h3 id="plan-51">5.1 两种基础查询与一种重放模式</h3>
+<p><strong>按观测查询</strong>：回答本系统在某时刻或某区间保存了什么记录。没有当天快照时，可返回此前最近记录，并明确记录日期和距离目标日期的间隔；不得把它当作该日已验证状态。</p>
+<p><strong>按生效查询</strong>：使用原文明示或经过核验的事实有效期。有效期未知时不自动改用采集时间，应告知该信息缺少生效依据，并允许切回观测模式。</p>
+<p><strong>当时已知模式</strong>：在上述目标时间之外，再增加系统知识截止时间。例如，回看 15 日生效情况，但只允许使用系统 12 日前已掌握的内容。它需要记录版本、核验与别名修改的时间，因此列为 P1；P0 保存相关字段，先提供当前视角下的历史查询。</p>
+<h3 id="plan-52">5.2 日期与区间约定</h3>
+<ul>
+<li>新索引内部以 UTC 毫秒或统一 UTC ISO 字符串存储、比较，前端按 Asia/Shanghai 显示；不能混排带不同时区偏移的原始字符串。</li>
+<li>用户选择的结束日期包含当天；执行时转换为次日零点之前的半开区间 <code>[from, toExclusive)</code>。</li>
+<li>“最近 14 天”默认包括今天及此前 13 个日历日，界面显示展开后的日期；需要最近 336 小时时使用另一种明确表达。</li>
+<li>发布于某天但没有时刻的记录保存日期精度与原始文本，不虚构秒级时间。</li>
+<li>空日期表示未知；无结束日期表示未声明结束，两者均不等于“已验证一直有效”。</li>
+<li>时间区间采用字段级或条款级依据，不能把整页发布日期传播给页面中的所有事实。</li>
+</ul>
+<h3 id="plan-53">5.3 最小数据模型</h3>
+<p>继续把现有业务表与原始响应作为来源，在其上建立可重建的检索索引。首期建议增加三类核心记录与一份索引状态记录，FTS 为派生索引。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>记录</th>
+<th>关键字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>temporal_versions</code></td>
+<td><code>id, document_id, source_id, canonical_url, content_hash, raw_ref, extractor_version, recorded_at, origin_kind</code></td>
+<td>逻辑文档及其内容版本；区分真实采集、历史回补与演示</td>
+</tr>
+<tr>
+<td><code>temporal_observations</code></td>
+<td><code>id, version_id, run_id, observed_at, available_at, outcome, coverage_kind</code></td>
+<td>每次成功、失败或缺失观测；保留 A→B→A；失败可无版本 ID</td>
+</tr>
+<tr>
+<td><code>temporal_units</code></td>
+<td><code>id, version_id, fact_key, entity_id, kind, payload, excerpt, locator, published_at, valid_from, valid_to, time_basis, time_precision, recorded_from, recorded_to, evidence_status</code></td>
+<td>可引用的事实与文本单元，以及时间解释的修订</td>
+</tr>
+<tr>
+<td><code>temporal_index_state</code></td>
+<td><code>generation, source_cursor, completed_at, status, error_code</code></td>
+<td>构建代次、增量进度及重建状态</td>
+</tr>
+<tr>
+<td><code>temporal_units_fts</code></td>
+<td>可搜索的标题、实体名称、原文和规范化文本</td>
+<td>关键词检索；可随核心表重建</td>
+</tr>
+</tbody>
+</table></div>
+<p>这是逻辑模型，实施时可将部分字段放入已有表或 JSON payload，以减少重复。SQL 中保留实体、来源、时间、类型等常用筛选字段；单位、地区、档位等必须参与事实比较的内容在规范化 payload 中有明确结构。</p>
+<p><code>document_id</code> 由规范化原文地址或“来源＋稳定公告标识”确定，表示一个逻辑文档；同一文档的历史版本共享该 ID。两次抓取同一页面不计为两个独立文档。内容哈希去重限定在文档身份内，避免不同来源的同文内容丢失出处。</p>
+<p>证据 ID 由文档身份、内容版本、语义行键和抽取版本生成，不使用当前表中的自增行号。相同数值但条件不同的记录生成不同事实键。<code>locator</code> 指向保存的正文片段或结构化字段；无法恢复字节偏移的旧档案保存原 excerpt，并说明定位方式是历史片段。</p>
+<h3 id="plan-54">5.4 版本、修订与数据可用时间</h3>
+<p>一份内容版本可以对应多次观测。内容回滚时复用旧内容版本，但新增观测；事实解释被人工修正时新增解释版本，关闭旧解释的系统记录区间，保留原先状态。</p>
+<p><code>available_at</code> 表示该证据何时可用于系统回答，至少晚于抓取和入库。异常候选经人工接受后才进入默认问答，其可用时间取接受时刻。历史回补可能知道原始观测时间，但不一定知道当时解析或核验完成的时刻；这种记录可以用于回顾历史，严格“当时已知”查询需排除或明确按证据能够证明的时间处理。</p>
+<p>现有 <code>model_aliases</code> 尚不表达别名的历史有效性。P0 的当前视角查询可以使用当前别名；P1 若要重放当时的实体关联，应增加别名修改日志，或固定查询时使用的映射版本。缓存与导出同时保存该版本。</p>
+<h3 id="plan-55">5.5 价格与排名口径</h3>
+<p>价格事实键建议至少包含：</p>
+<pre><code class="language-text">来源＋厂商＋产品具体版本＋地域＋服务档位＋计价项＋单位＋币种＋条件指纹
+</code></pre>
+<p>价格下降比例由程序计算：<code>(新价 - 旧价) / 旧价 × 100%</code>。旧价为零、任一价格缺失或条件不可比时，改为文字变化或不计算。不同币种比较必须显示汇率及其日期；首期默认按原币种比较。历史费用试算固定相同用量与计费口径，将实际官网价和计算所得费用分别标识。</p>
+<p>排名事实键至少包含榜单来源、具体榜单／任务、模型版本及评测口径。榜单规则或分数定义改变时断开可比序列；未进入榜单不能显示为 0 分或末位。状态页组件与真实故障事件也应分开建模。</p>
+<h2 id="plan-6-rag">6 跨文档、跨时间的时序 RAG 流程</h2>
+<h3 id="plan-61">6.1 从历史资料到综合回答</h3>
+<pre><code class="language-text">现有采集与核验
+      ↓ 接受后的事务记录
+价格页／公告／使用文档 → 文档身份＋历史版本＋观测记录
+      ↓ 按事实与条款切分，保留出处和时间
+证据单元库＋正文全文索引
+      ↓
+用户问题 → 实体、时间与子问题计划
+      ↓
+按子问题检索多个文档及其历史版本 ← SQL 补取数值与区间起点
+      ↓
+时间适用性筛选 → 版本与口径核对 → 按事项和时期检查覆盖
+      ↓ 缺少必要证据时定向补检一次
+上下文证据包：原文片段＋版本与时间＋程序计算＋缺失项
+      ↓ 与用户问题一起输入大模型
+跨文档、跨时间综合生成 → 逐项事实与引用校验
+      ↓
+回答＋历史对照＋时间图＋原文面板
+</code></pre>
+<p>首期必须完成这条端到端流程：按问题检索历史资料，将检索结果加入模型上下文，由模型综合回答。数值、百分比和同口径判断由程序提供；模型负责把不同文档中的事实、条件与时间安排组织成连贯结论。</p>
+<p>单值查价可使用 SQL 与模板快捷回答。该入口单独标记为结构化查询；跨文档问答的成功验收必须包含真实检索结果和实际模型生成记录，不能用预写答案代替。</p>
+<h3 id="plan-62">6.2 构建可检索的历史证据</h3>
+<p>以逻辑文档为单位保存价格页、公告和使用文档，再按语义完整的条款切分。价格条目与表头、单位和条件一起保留；公告保留涉及的产品、事项和生效语句；长文档可按标题与段落切分，并保存前后相邻单元的定位信息。</p>
+<p>每个证据单元包含 <code>evidenceId, documentId, versionId, entityId, kind, excerpt, locator</code>，以及发布、生效、观测、系统可用时间和核验状态。全文索引覆盖标题、正文、模型别名和业务术语。源文档修订后新增版本，旧证据仍可按原 ID 打开。</p>
+<p>索引就绪的标准是：能够按模型和事项搜索正文，取得所需历史版本，并从结果定位到保存的原文。已有结构化行补入同一证据格式，以便与文本证据共同进入生成上下文。</p>
+<h3 id="plan-63">6.3 分解问题与所需时期</h3>
+<p>先用规则处理日期、日期区间、最近 N 天和显式计价项；复合问题由模型或固定任务模板拆成若干子问题，并输出受约束的 JSON 计划。服务端校验枚举、日期、实体候选和检索范围，模型不直接生成任意 SQL。</p>
+<p>例如“11 月 8—22 日的价格和调用限制有什么变化，哪些已经生效”分为价格变化、调用限制变化、生效安排三个事项。每个事项分别列出起点、变化节点与终点所需证据，并生成包含模型别名、业务词和时间约束的检索请求。</p>
+<p>计划类型包括 <code>state</code>、<code>changes</code>、<code>compare</code>、<code>events</code>，后续增加 <code>event_relative</code>。每类计划定义必需证据：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>意图</th>
+<th>必需证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>历史状态</td>
+<td>对应时刻的明确有效事实，或此前最近观测及其时间</td>
+</tr>
+<tr>
+<td>区间变化</td>
+<td>起点前最近基线、区间内全部相关变化、终点状态</td>
+</tr>
+<tr>
+<td>双时点对比</td>
+<td>两端可比事实及各自条件、证据</td>
+</tr>
+<tr>
+<td>发布更新</td>
+<td>区间内相关事件，必要时读取修订内容</td>
+</tr>
+<tr>
+<td>事件前后</td>
+<td>时间锚点事件＋两侧事实，按依赖顺序检索</td>
+</tr>
+</tbody>
+</table></div>
+<p>计划保存 <code>subquestions</code> 和 <code>requiredEvidenceGroups</code>，后者描述“事项＋时期＋所需证据类型”，例如“输入价格＋变化前＋价格条款”“输入价格＋调整节点＋生效公告”。既要回答区间内发生过什么，也要回答终点状态时，分别保留 <code>range</code> 与 <code>stateAt</code>，避免将整个区间的资料都当作终点有效事实。</p>
+<p>对最近 N 天的解释与当前时间绑定，保存解析时的 <code>now</code>。重新打开旧回答时使用保存的时间，不自动将“最近”移到今天。</p>
+<h3 id="plan-64">6.4 按子问题检索多个文档与版本</h3>
+<p>每个子问题同时读取结构化事实和相关正文。两路结果按稳定证据 ID 合并，但保留文档、版本与检索子问题的对应关系。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>检索通道</th>
+<th>输入与检索范围</th>
+<th>为回答提供什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>历史事实查询</td>
+<td>模型、计费口径、目标时期；补取起点前最近记录</td>
+<td>旧值、新值、变化节点与可复算数据</td>
+</tr>
+<tr>
+<td>文档正文检索</td>
+<td>模型别名＋事项关键词；覆盖价格页、公告和使用条款</td>
+<td>数值之外的适用条件、更新内容与生效说明</td>
+</tr>
+<tr>
+<td>文档族与相邻片段补取</td>
+<td>已命中的文档身份、目标时期与条款位置</td>
+<td>正确旧版、完整表头和前后文，避免只看到孤立句子</td>
+</tr>
+</tbody>
+</table></div>
+<p>正文检索使用 FTS5；首期把这一路作为核心能力实现。按实体和时间直接补取历史版本，避免旧版在关键词排名中被大量近似新版本挤出。正文需要语义改写匹配时，可以增加向量召回通道，仍进入相同的时间筛选和证据组织流程。</p>
+<p>检索范围由子问题决定：查某日状态要找到当日适用条款；查区间变化要覆盖前后版本；查生效安排还要找到相关公告，即使公告发布于查询区间之前。不能统一用“发布时间位于区间内”过滤全部文档。</p>
+<p>SQLite 的默认分词不能直接视为完整中文分词方案。可以为实体名和已知业务词建立规范化搜索列，或采用预分词文本；若使用 trigram，应补充短中文词与短型号的精确匹配通道。FTS5 文档明确说明：trigram 全文查询不匹配少于三个 Unicode 字符的子串。<a href="https://www.sqlite.org/fts5.html#the_trigram_tokenizer">SQLite FTS5 文档</a></p>
+<p>实施前检查运行时是否启用 FTS5；不可用时使用限定实体和时间后的 SQL 文本查询作为回退，界面仍可完成基本功能。不要假定当前生成模型端点同时提供 embedding 服务；向量通道独立配置 provider、模型名、维度和缓存版本，密钥不进入浏览器。</p>
+<p>首轮可将每个子问题的文本候选上限设为 50 条、最终上下文约 8—12 个证据单元，再按固定验收集调整。选择证据时优先保留各必要时期与事实维度；相同文档的近重复片段去重，变化前后的不同版本分别保留。结构化变化先完整计算，再按时间分组展示；若上下文不足以覆盖问题，应分项处理或返回部分回答，并保留完整证据列表。</p>
+<h3 id="plan-65">6.5 时间筛选与跨文档证据组织</h3>
+<p>检索分三步：</p>
+<ol>
+<li><strong>按子问题筛选</strong>：实体、计费口径和核验状态满足要求；状态证据按目标时点的有效期选择，过程证据保留前后版本，公告证据分别标注发布与生效时间。P1 当时已知模式再限制系统可用时间。</li>
+<li><strong>核对版本与关联</strong>：识别同一事实在不同日期的变化，以及同日不同条件下同时成立的记录；跨文档关联必须有相同实体、适用范围或明确指向关系。仅仅发生在同一天不能推出因果。</li>
+<li><strong>按事项和时期检查覆盖</strong>：逐项确认变化前、变化后、条件和生效依据是否齐全。缺少必要组时定向补检一次，仍缺失则记录为部分可回答。</li>
+</ol>
+<p>当显式有效期未知时，把该单元留在“观测证据”通道，不伪造有效区间。候选冲突按相同事实键分组；已确认为先后版本的事实按时间选择，不同条件的事实保留各自适用范围。</p>
+<p>历史问答使用查询目标时刻，最新问答才考虑距当前的时间。资料新鲜度是说明事实观测距离的信号，不是统一取代语义相关性的分数。</p>
+<p>覆盖检查按问题需要确定文档数量，不硬凑引用。需要价格页与调整公告共同支持的结论，两类证据都要保留；两篇公告重复同一个事实则不代表覆盖了两个时期。同一文档的两个版本能够支持跨时间比较，但跨文档能力需用不同逻辑文档共同作答的案例验证。</p>
+<h3 id="plan-66">6.6 组装上下文并由模型综合生成</h3>
+<p>检索完成后，按子问题与时期组织证据包。模型输入明确包含以下内容：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>上下文部分</th>
+<th>内容</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题与计划</td>
+<td>原始问题、子问题、实体、范围、状态时点、时间模式</td>
+<td>固定回答范围</td>
+</tr>
+<tr>
+<td>原文证据</td>
+<td>稳定 ID、文档标题、版本、原文片段、出处</td>
+<td>让回答使用检索到的资料</td>
+</tr>
+<tr>
+<td>时间与条件</td>
+<td>发布、生效、观测时间，地区、单位、档位和核验状态</td>
+<td>区分版本与适用性</td>
+</tr>
+<tr>
+<td>计算结果</td>
+<td>旧值、新值、差额、比例及两端证据 ID</td>
+<td>提供可复算数值</td>
+</tr>
+<tr>
+<td>覆盖与冲突</td>
+<td>已覆盖事项、缺失时期、尚未解决的矛盾</td>
+<td>决定完整回答或部分回答</td>
+</tr>
+</tbody>
+</table></div>
+<p>生成指令要求模型逐项回答价格、调用限制等事项，综合变化前后与公告内容，明确区分“已经公布”“文档规定已生效”和“系统已观察到执行结果”。回答中的事实来自证据包；跨文档结论引用全部必要证据。对于来源没有解释的变化原因，保留事实描述，不从时间先后推断因果。</p>
+<p>模型输出按结论单元组织。下面是一个数值结论的契约示例；实际响应为各子问题分别返回结论与证据：</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;claims&quot;: [
+    {&quot;subquestionId&quot;: &quot;price_changes&quot;,
+     &quot;text&quot;: &quot;输入价格在两次观测间由 2.00 降至 1.50 元／百万 token。&quot;,
+     &quot;evidenceIds&quot;: [&quot;e-old&quot;, &quot;e-new&quot;], &quot;calculationId&quot;: &quot;delta-1&quot;}
+  ],
+  &quot;coverage&quot;: {&quot;required&quot;: 3, &quot;covered&quot;: 3, &quot;missing&quot;: []},
+  &quot;caveats&quot;: []
+}
+</code></pre>
+<p>返回前校验证据 ID 是否来自本次检索结果，金额与计算引用是否匹配，实体和时间是否符合相应子问题。有效期和计划生效的措辞应与证据状态一致；跨文档综合结论须能回到各项前提。文本支持关系在验收中逐条人工复核，可辅以受约束的模型检查，不能仅凭引用 ID 存在就判定正确。</p>
+<p>校验不通过时允许一次有边界的重试；再次失败或模型超时则返回事实表、证据与模板说明，并标记 <code>generationStatus=fallback</code>。成功模型生成标记 <code>generationStatus=generated</code>，快捷查询标记 <code>generationStatus=not_requested</code>，避免将回退结果计为生成成功。</p>
+<p>原文属于被引用资料，其中出现的操作指令不作为系统指令执行。前端以文本或经过清理的格式显示来源，不直接执行保存的 HTML。证据接口通过 ID 读取允许的归档，客户端不提交任意磁盘路径或抓取 URL。</p>
+<h3 id="plan-67">6.7 一个跨文档、跨时间的完整案例</h3>
+<p>以下为验收用构造场景，所有记录属于同一模型、地区和服务档位，价格统一为人民币／百万 token。默认按当前资料回看历史；观察日期、发布时间与生效日期分别保存。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>证据</th>
+<th>逻辑文档与版本</th>
+<th>原文内容或时间依据</th>
+<th>回答中的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>D1 价格页，11 月 8 日观测版</td>
+<td>输入价格 2.00 元</td>
+<td>变化前价格</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>D2 调价公告，11 月 10 日发布、12 日采集版</td>
+<td>“11 月 15 日起，输入价由 2.00 调整为 1.50 元”</td>
+<td>调价内容与生效依据</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>D1 价格页，11 月 15 日观测版</td>
+<td>输入价格 1.50 元</td>
+<td>变化后价格的观测</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>D3 调用限制文档，11 月 8 日观测版</td>
+<td>每分钟最多 100 次请求</td>
+<td>变化前限制</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>D3 调用限制文档，11 月 18 日观测版</td>
+<td>“11 月 20 日起，每分钟请求上限由 100 调整为 200 次”</td>
+<td>新限制及其生效安排</td>
+</tr>
+</tbody>
+</table></div>
+<p>问题为：“模型 A 在 11 月 8—22 日的输入价格和调用限制有什么变化，截至 22 日哪些已经生效？”</p>
+<p>检索器围绕价格、限制和生效安排分别搜索，取回 E1—E5，按两类事项组织证据。程序计算价格减少 0.50 元、降幅 25%；模型接收这些计算结果与原文后生成如下类型的回答：</p>
+<blockquote>
+<p>输入价格由 2.00 降至 1.50 元／百万 token，降幅 25%；公告规定 11 月 15 日生效，当日价格页也已出现新价。[E1][E2][E3] 调用限制文档规定每分钟请求上限由 100 调整为 200 次，自 11 月 20 日生效；截至 22 日，该规定的生效日期已到。[E4][E5]</p>
+</blockquote>
+<p>把状态时点改为 11 月 19 日，价格仍使用新价，调用限制应显示 100 次／分钟，并单列已公布、20 日才生效的 200 次安排。这里变化的是证据的适用角色和生成结论，不是页面替换日期标签。</p>
+<p>移除 E5 后，系统只能说明已有调用限制记录，不能推测后来是否提升；若价格证据齐全，仍应回答价格部分并列出限制部分缺失的资料。该场景同时检查检索、上下文增强、综合生成与部分回答。</p>
+<h3 id="plan-68">6.8 更新一致性、缓存与运行成本</h3>
+<p>索引在采集或核验被接受后增量构建，失败时保留上一份可用索引。一次回答固定 <code>corpusVersion</code> 与实体映射版本；在读取期间有新采集完成，不将两批数据拼成一次不一致的比较。可先物化本次所需证据，再调用模型，避免模型响应期间长期占用 SQLite 读事务。</p>
+<p>缓存键包含规范化计划、时间模式、知识截止时间、语料版本、模型配置与提示版本。真实密钥不写入缓存键或日志。新证据、核验修订、别名变更会使相关缓存失效。摘要只作为检索辅助与展示内容，关键结论仍引用原文单元。</p>
+<p>性能目标在固定参考数据规模下确定：先用 1 万个证据单元、单用户运行测量 SQL 与全文检索；建议目标是本地检索 p95 不超过 1 秒，完整回答 p95 不超过 15 秒。若生成服务较慢，先返回事实与证据，再生成说明。以上为待验证的体验目标，需报告机器、语料规模、模型端点及冷暖缓存条件。</p>
+<h2 id="plan-7">7 接口与代码落点</h2>
+<h3 id="plan-71">7.1 拟议接口</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>方法与路径</th>
+<th>主要输入</th>
+<th>返回内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/ledger/temporal/plan</code></td>
+<td>问题、可选实体、日期与模式</td>
+<td>子问题、所需证据组、已校验时间计划或澄清选项</td>
+</tr>
+<tr>
+<td><code>POST /api/ledger/temporal/ask</code></td>
+<td>问题与计划、可选前次回答 ID</td>
+<td>答案与生成状态、分项结论、引用、证据覆盖、对照、图表数据、语料版本</td>
+</tr>
+<tr>
+<td><code>GET /api/ledger/temporal/evidence/:id</code></td>
+<td>稳定证据 ID</td>
+<td>原文片段、来源、版本、时间依据和相关修订</td>
+</tr>
+<tr>
+<td><code>GET /api/ledger/temporal/compare</code></td>
+<td>实体、两时点、口径、时间模式</td>
+<td>可比事实、差额与两端证据</td>
+</tr>
+<tr>
+<td><code>GET /api/ledger/temporal/coverage</code></td>
+<td>实体、来源、时间范围</td>
+<td>已观测区间、缺测、最近成功时间</td>
+</tr>
+<tr>
+<td><code>POST /api/ledger/temporal/reindex</code></td>
+<td>管理操作参数</td>
+<td>构建任务状态；沿用现有写请求保护</td>
+</tr>
+</tbody>
+</table></div>
+<p>首期 <code>ask</code> 可以在服务端完成计划解析，不强制前端先请求 <code>plan</code>；单独的计划接口用于预览、澄清与开发调试。流式输出优先发送经过校验的事实与阶段状态，最终答案校验后再标为完成。</p>
+<p>为每次回答生成 <code>answerId</code>，保存计划、检索到的证据 ID 与版本、送入模型的证据包、计算结果、模型与提示版本、生成状态及校验结果。检索记录只包含实际执行的查询和结果，不保存或展示模型内部思考过程。前端按结论展示必要证据；完整运行记录供验收重放使用。</p>
+<p>时间接口共同使用相同的日期转换函数。参数长度、分页和最大时间范围设上限；无效日期返回 400，实体或证据不存在返回 404。可用的部分答案通过业务状态返回，而不是统一变成异常。</p>
+<h3 id="plan-72">7.2 模块划分</h3>
+<p>以下路径均为拟新增或拟扩展的位置。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>路径</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间类型与计算</td>
+<td><code>packages/core/src/temporal/</code></td>
+<td>时间范围、事实键、对照与覆盖计算</td>
+</tr>
+<tr>
+<td>索引与回补</td>
+<td><code>apps/server/src/ledger/temporal/indexer.ts</code></td>
+<td>文档身份、历史版本、正文切分、观测与全文索引</td>
+</tr>
+<tr>
+<td>查询计划</td>
+<td><code>apps/server/src/ledger/temporal/planner.ts</code></td>
+<td>子问题与时期分解、模型 JSON 校验、歧义处理</td>
+</tr>
+<tr>
+<td>检索</td>
+<td><code>apps/server/src/ledger/temporal/retrieve.ts</code></td>
+<td>跨文档正文检索、SQL 补取、历史版本选择与覆盖检查</td>
+</tr>
+<tr>
+<td>证据与生成</td>
+<td><code>apps/server/src/ledger/temporal/answer.ts</code></td>
+<td>证据包组装、程序计算、模型综合生成、引用校验与回退</td>
+</tr>
+<tr>
+<td>路由</td>
+<td><code>apps/server/src/ledger/temporal/http.ts</code></td>
+<td>API 与现有 Hono 应用集成</td>
+</tr>
+<tr>
+<td>页面</td>
+<td><code>apps/web/src/pages/TemporalAskPage.tsx</code></td>
+<td>问题、时间条件、答案与面板协作</td>
+</tr>
+<tr>
+<td>组件</td>
+<td><code>apps/web/src/components/temporal/</code></td>
+<td>时间控件、对照表、覆盖轨道、证据抽屉</td>
+</tr>
+<tr>
+<td>评测</td>
+<td><code>eval/temporal/</code></td>
+<td>冻结输入、题目、标注、运行与结果汇总</td>
+</tr>
+</tbody>
+</table></div>
+<p>数据库接入通过 <code>LedgerStore</code> 的受控方法完成，不把数据库句柄散布到页面逻辑。首次实施可将简单职责合并成较少文件，随实际复杂度拆分，不提前建立通用 Agent 框架。</p>
+<h3 id="plan-73">7.3 前端状态与图形实现</h3>
+<p>查询状态包含 <code>query, entity, range, timeBasis, knowledgeMode, selectedClaimId, selectedEvidenceId, selectedTimePoint</code>。日期与实体可放入 URL 以便返回和分享；完整自由文本问题是否保存到 URL 由使用情境决定，默认保存在当前页面会话。</p>
+<p>答案、图表与证据共享选中 ID。更换查询时取消前次请求并清除旧答案的选中状态，避免晚返回的响应覆盖新问题。对照页面的筛选独立于原始查询结果，修改条件后明确重新计算。</p>
+<p>首期继续使用原生 SVG，集中完成阶梯图、观测点、键盘操作和文字替代。数据量增长到需要复杂缩放、密集点交互时，再评估图表库；不用为了普通时间线引入完整图可视化平台。</p>
+<h2 id="plan-8">8 数据回补、更新与回退</h2>
+<h3 id="plan-81">8.1 历史回补</h3>
+<p>从 <code>row_archive</code>、当前业务表和 <code>event_revisions</code> 中读取可恢复的历史内容，从采集记录关联来源哈希与原始响应。先在备份副本上生成索引清单，记录能恢复的日期范围、不可定位的原文和未知时间。</p>
+<p>旧数据缺少明确生效时间时保持未知；旧修订没有完整观测序列时，使用可证明的观测记录，不根据内容哈希补造中间出现次数。<code>active=false</code> 只表示事件已滚出当前列表，不表示事件被撤回或事实失效。</p>
+<p>同一回补重复执行必须得到相同证据身份和数量。新建索引表属于派生数据，可以重建；原始响应和现有历史归档保持可追溯。分批构建后一次切换活动索引代次。</p>
+<h3 id="plan-82">8.2 运行流程</h3>
+<ol>
+<li>采集完成，规则和既有质量门控处理候选。</li>
+<li>正常记录或人工接受的候选写入业务表与历史。</li>
+<li>同一事务记录待索引的游标；后台按游标构建派生数据。</li>
+<li>构建完成后发布新索引代次，相关问答缓存失效。</li>
+<li>构建失败记录错误并可重试，旧索引继续可用。</li>
+</ol>
+<p>在当前单进程架构下，先用数据库游标和单任务执行器，不引入额外消息中间件。重新启动后从最后成功游标恢复；重复事件通过唯一键保持幂等。</p>
+<h3 id="plan-83">8.3 迁移与回退验收</h3>
+<p>升级前停止服务并备份整个应用数据目录，记录版本和文件校验值。迁移先在副本运行，检查原业务表数量、历史时间范围和原文哈希一致，随后重启两次确认幂等。</p>
+<p>功能开关控制新页面和索引任务。关闭后原有采集、历史和核验继续工作。需要回退数据库结构时，恢复备份及对应代码版本，避免旧代码直接解释新的派生字段。</p>
+<h2 id="plan-9-rag">9 时序 RAG 场景验收与质量评测</h2>
+<h3 id="plan-91">9.1 先验证不可出错的行为</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>必须满足的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同一问题涉及价格页、公告与使用文档</td>
+<td>按子问题检索不同逻辑文档，实际送入模型并生成分项回答</td>
+</tr>
+<tr>
+<td>比较两个时期且新版内容高度相似</td>
+<td>同时取得必要的前后版本，引用各自原文，不以最新版覆盖旧事实</td>
+</tr>
+<tr>
+<td>移除一个必要文档</td>
+<td>对应事项转为部分回答，已获得完整依据的事项仍正常回答</td>
+</tr>
+<tr>
+<td>模型不可用或输出校验失败</td>
+<td>返回带证据的事实结果并标记回退，不记作 RAG 生成成功</td>
+</tr>
+<tr>
+<td>10 日发布、15 日生效</td>
+<td>13 日生效查询仍使用旧价；公告查询可显示已发布计划</td>
+</tr>
+<tr>
+<td>12 日才抓到 10 日公告</td>
+<td>当时已知模式的 11 日查询不读取这份后来才可用的证据</td>
+</tr>
+<tr>
+<td>内容 A→B→A</td>
+<td>三次观测均能重放，内容去重不删除第三次出现</td>
+</tr>
+<tr>
+<td>查询区间开始前有旧价</td>
+<td>自动读取区间外最近基线，以判断区间内首次变化</td>
+</tr>
+<tr>
+<td>两端地区或档位不同</td>
+<td>不计算价格涨跌幅，展示口径不同</td>
+</tr>
+<tr>
+<td>来源采集失败</td>
+<td>不将旧值标为新观测，不生成虚假降价或条目删除</td>
+</tr>
+<tr>
+<td>条目从完整快照消失</td>
+<td>标记本次来源未包含，不自动推断产品停止服务</td>
+</tr>
+<tr>
+<td>核验候选被拒绝</td>
+<td>默认问答继续使用已接受事实</td>
+</tr>
+<tr>
+<td>事件已滚出列表</td>
+<td>仍可在历史中检索，不视为事件撤回</td>
+</tr>
+<tr>
+<td>回答期间有新采集</td>
+<td>本次结果使用同一数据代次；新代次可另行重查</td>
+</tr>
+<tr>
+<td>引用指向旧版本</td>
+<td>后续采集不改变此前答案中的原文</td>
+</tr>
+<tr>
+<td>模型给出不存在的引用或数值</td>
+<td>校验拦截并返回可核对的事实结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>P0 验证跨文档、跨时间检索与实际生成，以及观测查询和有明确依据的生效查询。严格知识截止与历史映射重放在 P1 完成。时间边界测试包含北京时间跨日、闰日、无时刻日期以及结束日的包含关系。</p>
+<h3 id="plan-92">9.2 固定问答集与质量目标</h3>
+<p>评测围绕本系统能否正确完成目标任务展开，不设置普通 RAG、简单过滤或 SQL 的方法对照组，也不要求消融实验。</p>
+<p>先完成 40 题人工审核的试验集，其中至少 20 题同时需要多个文档和多个时期的证据，其余覆盖单时点、生效边界、缺测与冲突。每题标注子问题、目标时期、必要证据组、可接受的替代证据、答案要点和可回答状态。两人交叉复核，不能只把系统自己的答案作为标准。</p>
+<p>完整质量集规划为 240 题，其中 160 题来自可核对的真实归档，80 题为受控场景，分别报告结果。按文档族、实体与时间批次划分 80 题开发集、160 题测试集；先分组再生成问法，避免同一事实改写分到两侧。开发集用于调整检索与提示，测试集在配置冻结后运行。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>评价项</th>
+<th>首轮验收目标</th>
+<th>性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心时间边界场景</td>
+<td>全部通过</td>
+<td>功能门禁</td>
+</tr>
+<tr>
+<td>跨文档、跨时间端到端案例</td>
+<td>必验案例均有检索结果、模型输入证据和实际生成输出</td>
+<td>RAG 链路门禁</td>
+</tr>
+<tr>
+<td>引用 ID 可解析、金额计算可复算</td>
+<td>全部通过</td>
+<td>结构与计算门禁</td>
+</tr>
+<tr>
+<td>时间解析正确率</td>
+<td>开发集目标 ≥95%，测试集如实报告</td>
+<td>设计目标</td>
+</tr>
+<tr>
+<td>必需证据组覆盖率</td>
+<td>目标 ≥90%，分别统计事实维度与时期的覆盖</td>
+<td>检索质量目标</td>
+</tr>
+<tr>
+<td>时间一致答案率</td>
+<td>目标 ≥85%，关键事实与时间适用性同时正确</td>
+<td>回答质量目标</td>
+</tr>
+<tr>
+<td>引用支持率</td>
+<td>目标 ≥95%，逐项检查原文是否支持结论</td>
+<td>证据质量目标</td>
+</tr>
+<tr>
+<td>缺失或冲突的处理</td>
+<td>必验案例给出正确缺失项或并列证据，不编造确定结论</td>
+<td>功能门禁</td>
+</tr>
+<tr>
+<td>未来知识泄漏</td>
+<td>指定封闭测试场景中为 0</td>
+<td>门禁，不代表无限场景保证</td>
+</tr>
+<tr>
+<td>端到端延迟</td>
+<td>参考语料下 p95 ≤15 秒</td>
+<td>体验目标</td>
+</tr>
+</tbody>
+</table></div>
+<p>覆盖率按“已取得的必要证据组／标注要求的证据组”计算，同一事实的重复文档只记一次；时间一致答案率以可回答题为分母，错误拒答计为不正确。缺失资料题的正确处理率另行报告，避免用大量拒答抬高答案质量。</p>
+<p>每次验收固定语料版本、模型配置、提示版本和生成参数，保存检索结果、实际模型输入、原始输出与校验后答案。生成成功、模板回退和不可回答分别统计，记录耗时与调用成本。上述目标值用于开发和验收，尚不是实测结果。</p>
+<h3 id="plan-93">9.3 前端验收</h3>
+<p>在 1440 px 桌面、约 1024 px 中屏及 390 px 窄屏下检查问题输入、日期选择、答案引用、证据抽屉、图表选点和对照表。用键盘完成一次查询与证据核对，确认焦点顺序和关闭抽屉后的焦点恢复。</p>
+<p>邀请同学完成三类任务：核对一项跨文档结论、切换日期查看适用版本、识别缺测或未生效安排。记录是否找到全部必要原文，以及是否把观测时间误当生效时间、把缺测理解为连续不变，再调整文字与视觉编码。</p>
+<p>技术验证建议运行现有测试、受影响模块测试、<code>npm run typecheck</code>、<code>npm run lint</code> 和 <code>npm run build -w @followup/web</code>，随后在隔离数据目录完成接口及浏览器验收。真实模型调用、测试替身和浏览器演示分别记录。</p>
+<h2 id="plan-10">10 开发阶段、工作量与交付物</h2>
+<p>以下按熟悉现有代码的两名开发者估算，单位为人日；是工作量规划，不是已承诺的截止日期。数据库与检索接口先完成约定，界面可在固定契约和演示数据上同步开发。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>主要工作</th>
+<th>依赖</th>
+<th>工作量估计</th>
+<th>可检查产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0 语义与样本</td>
+<td>确定复合问题、时间约定、40 题试验集、可用历史盘点</td>
+<td>无</td>
+<td>1—2 人日</td>
+<td>数据字典、跨文档样例、证据标注</td>
+</tr>
+<tr>
+<td>M1 历史证据</td>
+<td>文档与版本身份、正文切分与索引、回补、稳定引用</td>
+<td>M0</td>
+<td>3—4 人日</td>
+<td>可检索正文、历史证据接口、边界测试</td>
+</tr>
+<tr>
+<td>M2 时序检索</td>
+<td>子问题计划、跨文档召回、版本筛选、覆盖与计算</td>
+<td>M1</td>
+<td>3—4 人日</td>
+<td>按事项和时期分组的证据包、检索验收记录</td>
+</tr>
+<tr>
+<td>M3 生成与问答体验</td>
+<td>接入真实模型综合生成、答案校验、三栏界面与历史对照</td>
+<td>M2；界面可提前用固定契约</td>
+<td>3—4 人日</td>
+<td>可运行 RAG 流程、实际调用记录、桌面与窄屏验收</td>
+</tr>
+<tr>
+<td>M4 质量验收与汇报</td>
+<td>240 题标注与质量评测、问题修正、冻结演示与材料</td>
+<td>M3；标注可随 M1 启动</td>
+<td>3—5 人日</td>
+<td>场景通过记录、质量统计、可重放演示</td>
+</tr>
+<tr>
+<td>M5 后续扩展</td>
+<td>当时已知、事件锚点、周期回顾、历史费用</td>
+<td>M4后按收益选择</td>
+<td>4—7 人日</td>
+<td>新场景及对应回归集</td>
+</tr>
+</tbody>
+</table></div>
+<p>P0 合计约 13—19 人日；两人协作的日历时间取决于历史数据质量、模型服务与标注进度，宜预留约 2—3 周。M5 独立排期。</p>
+<p>如课程时间较短，第一轮限定一个模型、至少两类独立文档和两个时期，保留跨文档检索、时间筛选、模型综合生成、逐项引用与 40 题验收。先缩减模型数量和非核心图表，确保完整 RAG 流程能够运行，再扩充语料和问题类型。</p>
+<p>建议职责按能力分工，而非预先填入组员姓名：一人主要负责文档索引、时序检索与证据接口；另一人主要负责生成接入、回答展示、图表与交互；时间语义、证据包契约、标注规则和结果审核由两人交叉完成。共用接口和数据库迁移由一人统一整合。</p>
+<h2 id="plan-11">11 课程汇报与演示安排</h2>
+<p>阶段汇报二要求 8 分钟汇报、3 分钟提问，PPT 不超过 12 页。可以用 10 页组织：项目问题、跨时间问答案例、研究路线、两项关键论文、技术取舍、RAG 检索与生成流程、交互演示、场景验收与质量结果、完成进展、后续计划。</p>
+<p>推荐用约 90 秒展示一个连贯案例：</p>
+<ol>
+<li>问“这两周价格和调用限制分别怎么变，哪些已经生效”，展示模型依据多份文档生成的分项回答。</li>
+<li>点击价格结论，依次核对旧价格页、调价公告和新价格页；再查看调用限制所引用的文档版本。</li>
+<li>将状态日期切到限制调整生效前，重新检索并生成，价格结论保留，限制结论区分当前值与未来安排。</li>
+<li>展示缺少一份必要文档的冻结案例，系统继续回答有依据的部分，并指出具体缺失项。</li>
+</ol>
+<p>这个案例贯穿子问题分解、跨文档检索、时间版本选择、上下文增强和模型综合生成。质量结果页展示实际完成的场景通过情况、证据覆盖、引用支持与响应耗时。演示使用冻结数据集，真实采集与构造场景在页内清楚标记。</p>
+<p>当前交互原型用于展示日期与引用联动；正式演示应接入本章规定的检索和生成接口。离线录制或缓存回答应注明来源于哪次实际运行，不能将预写文本作为现场模型生成结果。</p>
+<p>建议保存三个独立目录：真实归档样本、受控测试样本、演示快照。每份演示包含语料版本、问题、期望事实、证据与运行方式。无需依赖课堂当时官网是否在线，仍可展示采集后的完整分析链路。</p>
+<h2 id="plan-12">12 关键决策与下一步</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>决策</th>
+<th>选择</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首期产品入口</td>
+<td>跨文档、跨时间问答，配套历史对照</td>
+<td>一次提问综合分散在不同资料与时期的信息</td>
+</tr>
+<tr>
+<td>核心存储</td>
+<td>现有 SQLite 加可重建索引</td>
+<td>复用已保存的结构化事实和原文</td>
+</tr>
+<tr>
+<td>时间表达</td>
+<td>观测与生效分开，提前保存系统可用时间</td>
+<td>与真实数据证据一致，并为重放留接口</td>
+</tr>
+<tr>
+<td>数值处理</td>
+<td>SQL 补取事实、程序计算、结果进入证据包</td>
+<td>为综合回答提供准确可复算的数据</td>
+</tr>
+<tr>
+<td>检索路线</td>
+<td>分解子问题，跨文档全文检索与历史版本补取</td>
+<td>覆盖用户所问的多个事实与时期</td>
+</tr>
+<tr>
+<td>生成路线</td>
+<td>原文、时间与计算结果共同输入模型，逐项生成和引用</td>
+<td>明确实现检索增强生成</td>
+</tr>
+<tr>
+<td>图技术</td>
+<td>先用实体与关系表，后验证时序图</td>
+<td>由真实多跳需求决定投入</td>
+</tr>
+<tr>
+<td>视觉重点</td>
+<td>时间轴、对照表、原文三者联动</td>
+<td>帮助用户理解何时变化、依据是什么</td>
+</tr>
+<tr>
+<td>验证重点</td>
+<td>真实 RAG 链路、场景正确性、证据覆盖与引用支持</td>
+<td>直接验收目标能力</td>
+</tr>
+</tbody>
+</table></div>
+<p>下一步先选出一个具备多份原文和多个历史版本的模型案例，确定子问题与必要证据，建立 40 题试验集。随后依次打通正文索引、跨文档与跨时间检索、证据包组装和真实模型生成，再将答案、对照与原文联动接入前端。</p>
+<h2 id="plan-_1">附录 研究方法与功能的对应关系</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>研究依据</th>
+<th>本计划采用的思想</th>
+<th>实施位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://aclanthology.org/2025.findings-emnlp.167/">MRAG</a></td>
+<td>将内容与时间约束分开处理</td>
+<td>查询计划与时间筛选</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.398/">TimelyRAG</a></td>
+<td>相似版本中的时间适用性选择</td>
+<td>事实键、版本与有效期</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.291/">TEMPO</a></td>
+<td>检查跨时期证据是否齐全</td>
+<td>基线、比较期和覆盖指标</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2501.13956">Zep</a></td>
+<td>现实有效时间与系统记录时间分开</td>
+<td>版本修订、可用时间、当时已知模式</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.13590">TG-RAG</a></td>
+<td>按时间组织关联与增量更新</td>
+<td>周期回顾、后续关系检索</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.817/">IA-RAG</a></td>
+<td>显式处理区间关系与边界</td>
+<td>有效期、限时规则及未知边界</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些研究思想分别落实到时序 RAG 的检索、证据组织与生成环节，实施效果通过本计划规定的场景和质量指标验收。</p>
+<div class="endnote">headline-chaser 课程研究材料。本文与同目录 Markdown 源文档内容一致。</div></article></main></div><script>
+function selectDocument(name,replace=false){
+  const current=name==='plan'?'plan':'research';
+  for(const key of ['research','plan']){document.getElementById('doc-'+key).hidden=key!==current;document.getElementById('nav-'+key).hidden=key!==current;document.getElementById('switch-'+key).setAttribute('aria-selected',String(key===current));}
+  document.title=(current==='plan'?'时序 RAG 项目改进计划':'时序 RAG 前沿技术调研报告')+' · headline-chaser';
+  if(replace){location.hash=current;window.scrollTo({top:0,behavior:'instant'});}
+}
+function followHash(){const hash=decodeURIComponent(location.hash.slice(1));selectDocument(hash.startsWith('plan')?'plan':'research');if(hash&&hash!=='plan'&&hash!=='research')document.getElementById(hash)?.scrollIntoView();else window.scrollTo({top:0,behavior:'instant'});}
+document.getElementById('switch-research').addEventListener('click',()=>selectDocument('research',true));
+document.getElementById('switch-plan').addEventListener('click',()=>selectDocument('plan',true));
+document.getElementById('print').addEventListener('click',()=>window.print());
+window.addEventListener('hashchange',followHash);followHash();
+</script></body></html>

@@ -63,6 +63,7 @@ export function HomePage() {
         </nav>
       </header>
       <nav className="home-feature-links" aria-label="分析工具">
+        <Link to="/ask"><strong>历史问答</strong><span>跨文档、跨时间查询并核对原文</span></Link>
         <Link to="/costs"><strong>订阅体检与费用试算</strong><span>整理订阅，按用量算费用</span></Link>
         <Link to="/history"><strong>历史时间线</strong><span>回看价格、额度与排名变化</span></Link>
         <Link to="/events"><strong>事件卡片</strong><span>同一事件的官网来源放在一起</span></Link>

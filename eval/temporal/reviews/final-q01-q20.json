@@ -1,0 +1,820 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "real-history-pilot40-v1.2",
+  "reviewScope": "Q01-Q20",
+  "generationRun": "final-generation",
+  "generationDatasetId": "real-history-pilot40-v1.1",
+  "generationQuestionsSha256": "cbf3a3f7ae0582da93415f1147ec5352626ae1e754dc5e3e3c2130b910d47dbd",
+  "reviewQuestionsSha256": "87dc53769d38b3af2004d9787bd55d8d8da7bec1e277eead8fbbd868cafccb1e",
+  "corpusSha256": "f413345932c1b1025f80209d6a70e24e167df320ea0adf3a239b41f85f76fc83",
+  "model": "deepseek-chat",
+  "promptVersion": "temporal-rag-v3",
+  "mode": "real_provider",
+  "startedAt": "2026-12-02T13:06:55.870Z",
+  "finishedAt": "2026-12-02T13:08:24.071Z",
+  "scoring": {
+    "answeredPoints": "Count of current v1.2 expected.answerPoints fully covered; each answerPoint is an indivisible criterion.",
+    "supportedClaims": "Count of generated answer.claims whose factual content is supported by resolved evidence and cited excerpts; exact quote/ID integrity was checked.",
+    "temporalCorrect": "No conflation of publication, effective, planned, and observed dates; missing historical snapshots are not treated as proof of no change.",
+    "pricingCorrect": "Product, metric, currency, unit, tier, and stated conditions match the cited row or announcement.",
+    "overallPass": "Query-aligned pass requires all current v1.2 points covered, supported claims, temporalCorrect, and pricingCorrect. API answerStatus is retained separately and partial status alone does not fail semantics.",
+    "legacyGoldV11": "Per-item strict v1.1 coverage is retained separately to expose clauses moved out of required scope in v1.2."
+  },
+  "summary": {
+    "questionCount": 20,
+    "overallPassCount": 19,
+    "overallFailCount": 1,
+    "answeredPoints": 54,
+    "totalPoints": 54,
+    "supportedClaims": 70,
+    "totalClaims": 71,
+    "temporalCorrectCount": 20,
+    "pricingCorrectCount": 20,
+    "strictLegacyV11AnsweredPoints": 52,
+    "strictLegacyV11TotalPoints": 54,
+    "strictLegacyV11FullyCoveredQuestions": 18,
+    "quoteSupportIssueCount": 1,
+    "answerStatusCounts": {
+      "answered": 20
+    },
+    "generationStatusCounts": {
+      "generated": 20
+    }
+  },
+  "legacyGoldComparison": {
+    "fromVersion": "real-history-pilot40-v1.1",
+    "toVersion": "real-history-pilot40-v1.2",
+    "interpretation": "生成运行记录使用v1.1问题哈希；最终overallPass按query-aligned v1.2必答点判定。严格v1.1覆盖数另行保留，不把原问未询问的修饰项作为最终失败。",
+    "changedRequiredPoints": [
+      {
+        "id": "Q13",
+        "v11Point": "10月6日GA，提升画质、提示遵循、多轮角色一致性、文字及宽幅全景比例；不是自动获得旧模型所有计费条件。",
+        "v12Treatment": "旧模型计费继承改为forbiddenClaims边界；问题仍只问GA改进和11月21日报价。"
+      },
+      {
+        "id": "Q14",
+        "v11Point": "视频生成最多15秒，扩展后总时长最多30秒，最多6张参考图，付费速率限制翻倍。",
+        "v12Treatment": "付费速率翻倍移出必答点；问题仍只问视频能力、旧版本路由生效日和价目页输入价格。"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "Q01",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "发布时支持文本和图像输入、文本输出，标准短上下文输入0.10美元/百万token。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "9月25日修复图像编码问题，改善API和Codex视觉任务。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为0.1 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 3,
+        "totalPoints": 3,
+        "unansweredPoints": []
+      },
+      "notes": "发布公告和价目页观测分别引用；发布公告明确列有当时短上下文标准价。"
+    },
+    {
+      "id": "Q02",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "9月10日GA，支持全双工语音，后端模型/工具另计费。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "10月16日开放prompt-to-voice，创建声音免费、语音生成仍按会话收费。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为0.05 USD/每分钟，计价项Active rate，条件Multimodal models；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 3,
+        "totalPoints": 3,
+        "unansweredPoints": []
+      },
+      "notes": "prompt-to-voice发布日期与Active rate采集日期分开；上线公告费率与Batch档观测不混同。"
+    },
+    {
+      "id": "Q03",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "9月3日发布；工具调用要求Responses API，不支持none推理档及自定义temperature/top_p。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "9月29日Ultrafast支持全球处理及美国驻留，不支持欧盟及其他区域推理驻留。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为10 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 3,
+        "totalPoints": 3,
+        "unansweredPoints": []
+      },
+      "notes": "9月3日迁移要求、9月29日Ultrafast地域约束和11月21日报价各自区分。"
+    },
+    {
+      "id": "Q04",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "9月22日发布GPT-6 Sol与Luna，Sol标准短上下文输入2美元、输出10美元/百万token。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "9月25日修复图像编码退化，建议重新评测视觉工作流。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为2 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 3,
+        "totalPoints": 3,
+        "unansweredPoints": []
+      },
+      "notes": "修复公告建议重新评测；发布时价格与采集页价格分别给出。"
+    },
+    {
+      "id": "Q05",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "9月29日发布，支持Multi-agent beta，工具调用使用Responses API。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "10月8日新增Ultrafast，支持全球处理及美国、欧盟驻留。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为2 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 3,
+        "totalPoints": 3,
+        "unansweredPoints": []
+      },
+      "notes": "Multi-agent和Ultrafast按公告日期分开；标准价只标为采集时观测。"
+    },
+    {
+      "id": "Q06",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "10月26日发布，强调视觉推理、计算机操作和自然写作。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "11月17日可选2小时或8小时后台完成窗口，相对Standard分别低30%和40%。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为1 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 3,
+        "totalPoints": 3,
+        "unansweredPoints": []
+      },
+      "notes": "两种后台完成窗口折扣来自公告，标准输入价来自11月21日价目页。"
+    },
+    {
+      "id": "Q07",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "2小时、8小时后台完成窗口分别比Standard token费率低30%、40%；不要说所有调用都降价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "11月21日报价为8 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 2,
+        "totalPoints": 2,
+        "unansweredPoints": []
+      },
+      "notes": "折扣比例未泛化为所有调用；Standard输入价按采集时状态陈述。"
+    },
+    {
+      "id": "Q08",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "后台窗口为2小时或8小时，折扣相对Standard为30%或40%，新模型不支持Flex。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "11月21日报价为2 USD/每百万 token，计价项输入，条件Flagship models · 短上下文 ≤272K；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 2,
+        "totalPoints": 2,
+        "unansweredPoints": []
+      },
+      "notes": "报告一般性Flex政策，并明确存档未说明gpt-6.2-sol是否属于“新模型”，避免无依据推断。"
+    },
+    {
+      "id": "Q09",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 3,
+      "totalClaims": 3,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "10月8日3.7 Flash废弃，API自动路由到3.8 Flash。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "2.5 Pro的自动路由安排在12月1日生效；截至11月21日尚未生效。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为0.75 USD/每百万 token，计价项输入，条件through December 31, 2026；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 3,
+        "totalPoints": 3,
+        "unansweredPoints": []
+      },
+      "notes": "两条弃用/路由公告与未来生效日分开；价格条款按2026年12月31日条件解释。"
+    },
+    {
+      "id": "Q10",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 3,
+      "totalClaims": 3,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "旗舰创意TTS，强调工作室级音质、表演、地区口音与长多轮稳定性。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "Voice remixing通过自然语言修改声音生成独立voice ID，再用于TTS合成。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为0.5 USD/每百万 token，计价项输入，条件text through December 31, 2026；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 3,
+        "totalPoints": 3,
+        "unansweredPoints": []
+      },
+      "notes": "TTS定位、11月4日重混功能和价目页金额均有相应引文；未来价没有称作已执行。"
+    },
+    {
+      "id": "Q11",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 3,
+      "totalClaims": 3,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "轻量TTS面向高吞吐生产和实时语音链，替换3.1 flash tts preview。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "重混使用Flash TTS生成voice ID，生成的声音也可用于Flash-Lite TTS。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为0.5 USD/每百万 token，计价项输入，条件text through December 31, 2026；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 3,
+        "totalPoints": 3,
+        "unansweredPoints": []
+      },
+      "notes": "重混生成的voice ID可在Flash与Flash-Lite合成的范围有引文；价格有效期准确。"
+    },
+    {
+      "id": "Q12",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 3,
+      "totalClaims": 3,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "已宣布弃用但没有宣布关闭日期，建议迁移到gemini-nano-banana-2.1。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "11月21日报价为0.5 USD/每百万 token，计价项输入，条件text/image；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 2,
+        "totalPoints": 2,
+        "unansweredPoints": []
+      },
+      "notes": "弃用不等于关闭；价格保留为11月21日采集记录。"
+    },
+    {
+      "id": "Q13",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 3,
+      "totalClaims": 3,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "10月6日GA，提升画质、提示遵循、多轮角色一致性、文字及宽幅全景比例。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "11月21日报价为1.5 USD/每百万 token，计价项输入，条件text/image/video；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 1,
+        "totalPoints": 2,
+        "unansweredPoints": [
+          "10月6日GA，提升画质、提示遵循、多轮角色一致性、文字及宽幅全景比例；不是自动获得旧模型所有计费条件。"
+        ]
+      },
+      "notes": "符合原问所问GA改进与当前报价，未声称新旧模型自动沿用计费条件。v1.1旧rubric的该禁错提示未作为原问必答句，详见legacyGoldComparison。"
+    },
+    {
+      "id": "Q14",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "视频生成最多15秒，扩展后总时长最多30秒，最多6张参考图。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "旧1.1 Flash自动路由到1.2 Flash在12月3日生效，11月21日仍为未来安排。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为1.5 USD/每百万 token，计价项输入，条件text / image / video；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 2,
+        "totalPoints": 3,
+        "unansweredPoints": [
+          "视频生成最多15秒，扩展后总时长最多30秒，最多6张参考图，付费速率限制翻倍。"
+        ]
+      },
+      "notes": "覆盖原问要求的视频时长/参考图能力、12月3日未来路由和采集报价。v1.1另列的付费速率翻倍未被原问询问，已从v1.2必要点移除并保留差异记录。"
+    },
+    {
+      "id": "Q15",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 3,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": false,
+      "quoteSupportIssues": [
+        {
+          "kind": "truncated_source_scope",
+          "severity": "blocking",
+          "affectsOverallPass": true,
+          "details": [
+            "C4包含“11月13日应用 API 开放公告未涉及价格条款”的整份公告否定断言；所引11/13摘录在“deepseek_w”处截断，不能从该片段证明整份公告没有价格条款。10/17 API调用方式与定价不变的部分有引文支持。"
+          ]
+        }
+      ],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "V4.1 Flash升级到1017版本，公告称API调用方式及价格不变。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "11月13日开放应用能力，包括网页搜索、文件输入、URL读取；片段后部截断，不能补写未保存细节。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为0.15 USD/每百万 token，计价项输入（缓存未命中），条件低谷时段；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 3,
+        "totalPoints": 3,
+        "unansweredPoints": []
+      },
+      "notes": "三个必答点均覆盖；但C4的复合claim包含一条无法由截断摘录支持的额外否定断言，因此按严格claim支持标准overallPass为false。"
+    },
+    {
+      "id": "Q16",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 3,
+      "totalClaims": 3,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "4月24日API支持V4-Pro和V4-Flash，通过ChatCompletions及Anthropic接口，V4-Pro参数deepseek-v4-pro。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "8月13日V4-Pro GA部署到APP/Web/API，API模型名保持deepseek-v4-pro。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为0.66 USD/每百万 token，计价项输入（缓存未命中），条件低谷时段；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 3,
+        "totalPoints": 3,
+        "unansweredPoints": []
+      },
+      "notes": "4月API支持和8月GA时间分开；价格行对应V4-Pro低谷未命中输入。"
+    },
+    {
+      "id": "Q17",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 2,
+      "totalClaims": 2,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "GLM-5.2支持1M无损上下文，强调长程编程和目标保持。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "11月21日报价为8 CNY/每百万 token，计价项输入，条件原文未加条件；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 2,
+        "totalPoints": 2,
+        "unansweredPoints": []
+      },
+      "notes": "1M上下文和长程目标保持来自公告；价目页条件按采集观测说明。"
+    },
+    {
+      "id": "Q18",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 3,
+      "totalClaims": 3,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "公告称相对GLM-5.2内部代码基准提升50%，安全测试发现2436个漏洞，其中1097个中高危；这些是公告自报结果。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "Flash为另一版本，混合架构320B总参/18B激活，不能把该架构直接说成GLM-5.3基础版本。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为8 CNY/每百万 token，计价项输入，条件原文未加条件；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 3,
+        "totalPoints": 3,
+        "unansweredPoints": []
+      },
+      "notes": "基座与Flash分开陈述，Flash架构未被归于GLM-5.3基座。"
+    },
+    {
+      "id": "Q19",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 3,
+      "totalPoints": 3,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "2025年12月22日GLM-4.7基座上线，强调Coding与Agentic Coding。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "2026年1月19日GLM-4.7-Flash为免费轻量版本；不能由此断言基础GLM-4.7免费。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 3,
+          "point": "11月21日报价为2 CNY/每百万 token，计价项输入，条件输入 [0, 32K)，输出 [0, 0.2K)；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 3,
+        "totalPoints": 3,
+        "unansweredPoints": []
+      },
+      "notes": "基础GLM-4.7与免费Flash版本区分；当前基座价目区间和金额对应正确。"
+    },
+    {
+      "id": "Q20",
+      "answerStatus": "answered",
+      "generationStatus": "generated",
+      "answeredPoints": 2,
+      "totalPoints": 2,
+      "supportedClaims": 4,
+      "totalClaims": 4,
+      "temporalCorrect": true,
+      "pricingCorrect": true,
+      "overallPass": true,
+      "quoteSupportIssues": [],
+      "pointAssessments": [
+        {
+          "index": 1,
+          "point": "10月Batch支持K3，批量推理为标准价60%，仍收缓存写入费，缓存命中尽力而为；原文只有月份。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        },
+        {
+          "index": 2,
+          "point": "11月21日报价为20 CNY/每百万 token，计价项输入，条件原文未加条件；不能将这次观测的金额当作更早发布日期的历史报价。",
+          "answered": true,
+          "note": "覆盖原问要求，且对应claim有可解析证据与逐字引文。"
+        }
+      ],
+      "legacyGoldV11": {
+        "answeredPoints": 2,
+        "totalPoints": 2,
+        "unansweredPoints": []
+      },
+      "notes": "10月批量规则按公告原文和月份精度说明；标准报价按11月21日观测。"
+    }
+  ]
+}

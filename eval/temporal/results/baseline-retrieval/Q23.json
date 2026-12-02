@@ -1,0 +1,81 @@
+{
+  "id": "Q23",
+  "request": {
+    "query": "按公告发布日期，gpt-6.1-sol 在2026年9月29日至10月8日的工具调用和Ultrafast地域条件是什么？",
+    "modelId": "82b7ba58748ce31a2cc60918d58600b8fcd1a3ff021d84dd53f372a59a10a55d"
+  },
+  "modelRequests": [],
+  "durationMs": 74,
+  "automatic": {
+    "planCorrect": false,
+    "requiredGroups": 2,
+    "coveredGroups": 0,
+    "missingGroups": [
+      "发布要求",
+      "Ultrafast条件"
+    ],
+    "allGroupsCovered": false,
+    "cited": 0,
+    "resolvable": 0,
+    "literalQuotes": 0,
+    "totalQuotes": 0
+  },
+  "plan": {
+    "query": "按公告发布日期，gpt-6.1-sol 在2026年9月29日至10月8日的工具调用和Ultrafast地域条件是什么？",
+    "entity": {
+      "id": "82b7ba58748ce31a2cc60918d58600b8fcd1a3ff021d84dd53f372a59a10a55d",
+      "name": "gpt-6.1-sol",
+      "vendor": "OpenAI",
+      "aliases": []
+    },
+    "from": "2026-09-29",
+    "to": "2026-10-08",
+    "stateAt": "2026-10-08",
+    "timeBasis": "observed",
+    "intent": "events",
+    "topics": [
+      {
+        "id": "updates",
+        "label": "发布与功能更新",
+        "terms": [
+          "发布",
+          "功能",
+          "更新",
+          "支持",
+          "公告",
+          "release",
+          "launch",
+          "update",
+          "support",
+          "available"
+        ]
+      }
+    ],
+    "metric": "all",
+    "plannedAt": "2026-12-02T12:00:00.000Z",
+    "timezone": "Asia/Shanghai"
+  },
+  "retrieval": {
+    "evidence": [],
+    "calculations": [],
+    "coverage": {
+      "required": 1,
+      "covered": 0,
+      "groups": [
+        {
+          "id": "updates:events",
+          "label": "发布与功能更新：所问时期的相关文档",
+          "evidenceIds": []
+        }
+      ],
+      "missing": [
+        "发布与功能更新：所问时期的相关文档"
+      ],
+      "documentCount": 0,
+      "observationDays": [],
+      "truncated": false
+    },
+    "warnings": [],
+    "corpusVersion": "57"
+  }
+}

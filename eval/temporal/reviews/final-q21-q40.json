@@ -1,0 +1,30 @@
+{
+  "reviewer": "independent_ai_agent_real_history_map",
+  "run": "final-generation",
+  "scope": "Q21-Q40",
+  "scoredDatasetId": "real-history-pilot40-v1.2",
+  "scoring": "依据原问、完整引用证据、结构化价格及时间元数据；附加背景不作为必答项，也不声称已回答。",
+  "summary": {"passed":20,"questions":20,"answeredPoints":29,"totalPoints":29,"supportedClaims":40,"totalClaims":40,"literalQuotes":48,"totalQuotes":48},
+  "items": [
+    {"id":"Q21","answeredPoints":2,"totalPoints":2,"supportedClaims":3,"totalClaims":3,"temporalCorrect":true,"overallPass":true},
+    {"id":"Q22","answeredPoints":2,"totalPoints":2,"supportedClaims":3,"totalClaims":3,"temporalCorrect":true,"overallPass":true},
+    {"id":"Q23","answeredPoints":2,"totalPoints":2,"supportedClaims":2,"totalClaims":2,"temporalCorrect":true,"overallPass":true,"notes":"未提Multi-agent beta，属问句未要求的可选背景，不声称已覆盖。"},
+    {"id":"Q24","answeredPoints":2,"totalPoints":2,"supportedClaims":4,"totalClaims":4,"temporalCorrect":true,"overallPass":true},
+    {"id":"Q25","answeredPoints":2,"totalPoints":2,"supportedClaims":2,"totalClaims":2,"temporalCorrect":true,"overallPass":true,"notes":"准确回答7月、10月，未编日号；1M上下文及Batch价格/缓存细节为可选背景。"},
+    {"id":"Q26","answeredPoints":2,"totalPoints":2,"supportedClaims":3,"totalClaims":3,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true},
+    {"id":"Q27","answeredPoints":1,"totalPoints":1,"supportedClaims":2,"totalClaims":2,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true,"notes":"明确区分提前公布的1.50美元条款和2027年实测。"},
+    {"id":"Q28","answeredPoints":1,"totalPoints":1,"supportedClaims":1,"totalClaims":1,"temporalCorrect":true,"overallPass":true,"notes":"11月21日早于12月1日计划日期，实际执行未核验；AI Studio列表状态为可选背景。"},
+    {"id":"Q29","answeredPoints":1,"totalPoints":1,"supportedClaims":2,"totalClaims":2,"temporalCorrect":true,"overallPass":true,"notes":"已修复：只说12月2日尚未到12月3日计划日期，实际执行未核验。"},
+    {"id":"Q30","answeredPoints":1,"totalPoints":1,"supportedClaims":0,"totalClaims":0,"temporalCorrect":true,"overallPass":true,"notes":"正确无证据拒答，不用11月21日报价冒充11月8日采样。"},
+    {"id":"Q31","answeredPoints":1,"totalPoints":1,"supportedClaims":2,"totalClaims":2,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true,"notes":"正确说明0.15美元及缺少10月16日基线，不计算降幅。"},
+    {"id":"Q32","answeredPoints":1,"totalPoints":1,"supportedClaims":2,"totalClaims":2,"temporalCorrect":true,"overallPass":true,"quoteSupportIssues":["claim2缺少RPM的结论依赖完整证据；选出的单句引文只谈Multi-agent beta。"]},
+    {"id":"Q33","answeredPoints":1,"totalPoints":1,"supportedClaims":0,"totalClaims":0,"temporalCorrect":true,"overallPass":true,"notes":"正确拒绝GLM-Image链接路径造成的实体污染。"},
+    {"id":"Q34","answeredPoints":1,"totalPoints":1,"supportedClaims":1,"totalClaims":1,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true,"notes":"正确定位V4-Pro高峰列1.32美元。"},
+    {"id":"Q35","answeredPoints":1,"totalPoints":1,"supportedClaims":0,"totalClaims":0,"temporalCorrect":true,"overallPass":true,"notes":"按设计澄清智谱或阿里云，不计生成式回答支持率。"},
+    {"id":"Q36","answeredPoints":3,"totalPoints":3,"supportedClaims":1,"totalClaims":1,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true,"quoteSupportIssues":["数据行引文不带表头；完整excerpt和price字段支持列映射。"]},
+    {"id":"Q37","answeredPoints":1,"totalPoints":1,"supportedClaims":3,"totalClaims":3,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true,"quoteSupportIssues":["前两条数据行引文不带表头；完整excerpt和price字段支持列映射。"]},
+    {"id":"Q38","answeredPoints":2,"totalPoints":2,"supportedClaims":4,"totalClaims":4,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true,"quoteSupportIssues":["同日观测、无历史基线结论依赖evidence元数据和检索覆盖，不由价格行本身证明。"]},
+    {"id":"Q39","answeredPoints":2,"totalPoints":2,"supportedClaims":3,"totalClaims":3,"temporalCorrect":true,"pricingCorrect":true,"overallPass":true,"notes":"六折、写入收费、命中尽力而为及缓存价均正确；价目引文带表头。"},
+    {"id":"Q40","answeredPoints":1,"totalPoints":1,"supportedClaims":2,"totalClaims":2,"temporalCorrect":true,"overallPass":true,"notes":"已修复：未公布关闭日期不推出尚未关闭，明确实际在线状态无法确认。"}
+  ]
+}
