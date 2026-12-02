@@ -4,6 +4,7 @@ import { bad } from "../http-error.js";
 import { validDigestDay } from "./digests.js";
 import { historyCatalog, historyTimeline } from "./history.js";
 import type { LedgerStore } from "./store.js";
+import { pagination } from "./params.js";
 
 export function mountInsights(app: Hono, store: LedgerStore) {
   app.get("/api/ledger/cost/catalog", (c) => c.json({ prices: store.prices(), usdToCny: USD_TO_CNY, sources: store.sources().filter((source) => source.column === "price") }));
@@ -39,7 +40,8 @@ export function mountInsights(app: Hono, store: LedgerStore) {
     const from = c.req.query("from") ?? "";
     const to = c.req.query("to") ?? "";
     if ((from && !validDigestDay(from)) || (to && !validDigestDay(to)) || (from && to && from > to)) throw bad(400, "DATE_INVALID", "请选择有效且顺序正确的日期范围。");
-    return c.json(historyTimeline(store, source, name, from, to));
+    const { limit, offset } = pagination(c.req.query());
+    return c.json(historyTimeline(store, source, name, from, to, limit, offset));
   });
 
   app.get("/api/ledger/event-cards", (c) => {

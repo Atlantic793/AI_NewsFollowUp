@@ -9,4 +9,10 @@ export interface AppDeps {
   fetchImpl: typeof fetch;
   kaggle: KaggleCredentials | null;
   gapMs?: number;
+  collectionConcurrency?: number;
+  maxResponseBytes?: number;
+  llmCacheEntries?: number;
+  llmCacheTtlMs?: number;
+  llmFailureCacheTtlMs?: number;
+  huggingFaceReadmeTtlMs?: number;
 }

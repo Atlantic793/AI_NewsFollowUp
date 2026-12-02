@@ -9,6 +9,10 @@ import { DigestsPage } from "./pages/DigestsPage";
 import { CostsPage } from "./pages/CostsPage";
 import { HistoryPage } from "./pages/HistoryPage";
 import { EventsPage } from "./pages/EventsPage";
+import { ModelsPage } from "./pages/ModelsPage";
+import { ModelDetailPage } from "./pages/ModelDetailPage";
+import { ReviewsPage } from "./pages/ReviewsPage";
+import { EventLibraryPage } from "./pages/EventLibraryPage";
 import "./styles.css";
 
 createRoot(document.getElementById("root")!).render(
@@ -23,6 +27,10 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/costs" element={<CostsPage />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="/events" element={<EventsPage />} />
+        <Route path="/models" element={<ModelsPage />} />
+        <Route path="/models/:id" element={<ModelDetailPage />} />
+        <Route path="/reviews" element={<ReviewsPage />} />
+        <Route path="/library" element={<EventLibraryPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

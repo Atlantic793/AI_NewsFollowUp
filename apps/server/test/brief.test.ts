@@ -9,6 +9,16 @@ afterEach(() => {
 });
 
 describe("搜索概括", () => {
+  it("模型失败保留原文规则结果并给出原因，不回传服务端响应内容", async () => {
+    process.env[KEY] = "test-only";
+    const deps = { dataDir: "", now: () => new Date(), kaggle: null, fetchImpl: (async () => new Response("private provider response", { status: 401 })) as typeof fetch } satisfies AppDeps;
+    const brief = await llmBrief(deps, "flash", [{ sourceId: "P06", title: "deepseek-flash", excerpt: "输入 $0.14" }]);
+    expect(brief.mode).toBe("rule");
+    expect(brief.text).toContain("$0.14");
+    expect(brief.note).toContain("HTTP 401");
+    expect(JSON.stringify(brief)).not.toContain("private provider response");
+  });
+
   it("没有密钥时用规则概括，不请求模型", async () => {
     delete process.env[KEY];
     let called = false;

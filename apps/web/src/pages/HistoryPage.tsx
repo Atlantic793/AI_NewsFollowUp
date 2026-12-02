@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { CostPrice } from "@followup/core/cost";
 import { request } from "../api";
@@ -17,12 +17,15 @@ export function HistoryPage() {
   const [error, setError] = useState("");
   const [onlyChanges, setOnlyChanges] = useState(true);
   const [series, setSeries] = useState("");
-  const [limit, setLimit] = useState(30);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const olderController = useRef<AbortController | null>(null);
+  const historyKeyRef = useRef("");
   const selected = choices.find((choice) => choice.sourceId === params.get("sourceId") && choice.name === params.get("name")) ?? choices.find((choice) => choice.sourceId === params.get("sourceId")) ?? choices[0];
   const sourceId = selected?.sourceId ?? "";
   const name = selected?.name ?? "";
   const from = params.get("from") ?? "";
   const to = params.get("to") ?? "";
+  historyKeyRef.current = JSON.stringify([sourceId, name, from, to]);
   useEffect(() => {
     let active = true;
     request<{ choices: HistoryChoice[] }>("/api/ledger/history/catalog").then((body) => { if (active) { setChoices(body.choices); if (!body.choices.length) setLoading(false); } }).catch((reason: Error) => { if (active) { setError(reason.message); setLoading(false); } });
@@ -31,11 +34,33 @@ export function HistoryPage() {
   useEffect(() => {
     if (!sourceId || !name) return;
     let active = true;
-    setLoading(true); setError(""); setData(null); setLimit(30); setSeries("");
-    const query = new URLSearchParams({ sourceId, name, ...(from ? { from } : {}), ...(to ? { to } : {}) });
-    request<HistoryBody>(`/api/ledger/history?${query}`).then((body) => { if (active) setData(body); }).catch((reason: Error) => { if (active) setError(reason.message); }).finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
+    setLoading(true); setError(""); setData(null); setLoadingMore(false); setSeries("");
+    olderController.current?.abort();
+    const controller = new AbortController();
+    const query = new URLSearchParams({ sourceId, name, limit: "30", offset: "0", ...(from ? { from } : {}), ...(to ? { to } : {}) });
+    request<HistoryBody>(`/api/ledger/history?${query}`, { signal: controller.signal }).then((body) => { if (active) setData(body); }).catch((reason: Error) => { if (active && !controller.signal.aborted) setError(reason.message); }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; controller.abort(); olderController.current?.abort(); };
   }, [sourceId, name, from, to]);
+
+  async function loadEarlier() {
+    if (!data?.hasMore || loadingMore) return;
+    const controller = new AbortController();
+    olderController.current?.abort();
+    olderController.current = controller;
+    const requestKey = historyKeyRef.current;
+    setLoadingMore(true); setError("");
+    const query = new URLSearchParams({ sourceId, name, limit: String(data.limit || 30), offset: String(data.points.length), ...(from ? { from } : {}), ...(to ? { to } : {}) });
+    try {
+      const earlier = await request<HistoryBody>(`/api/ledger/history?${query}`, { signal: controller.signal });
+      setData((current) => {
+      if (!current || historyKeyRef.current !== requestKey || current.source.id !== earlier.source.id || current.name !== earlier.name) return current;
+        const merged = new Map([...earlier.points, ...current.points].map((point) => [point.id, point]));
+        const points = [...merged.values()].sort((left, right) => Date.parse(left.observedAt) - Date.parse(right.observedAt));
+        return { ...current, points, total: earlier.total, hasMore: earlier.hasMore, limit: earlier.limit };
+      });
+    } catch (reason) { if (!controller.signal.aborted && reason instanceof Error) setError(reason.message); }
+    finally { if (olderController.current === controller) { olderController.current = null; setLoadingMore(false); } }
+  }
   function changeParams(changes: Record<string, string>) {
     const next = new URLSearchParams(params);
     for (const [key, value] of Object.entries(changes)) { if (value) next.set(key, value); else next.delete(key); }
@@ -46,14 +71,14 @@ export function HistoryPage() {
   const seriesOptions = [...new Map(points.flatMap((point) => point.rows.map((row) => [seriesKey(row), "product" in row ? [row.tier, row.metric, row.condition, row.unit, row.currency].filter(Boolean).join(" / ") : "名次（数值越小越靠前）"] as const))).entries()];
   const activeSeries = seriesOptions.some(([key]) => key === series) ? series : seriesOptions[0]?.[0] ?? "";
   return <InsightLayout title="模型与套餐的历史时间线" intro="回看每次成功采集时的报价、额度和排名。下架的条目也保留在历史中。">
-    <section className="insight-panel"><div className="insight-controls history-controls"><label>模型 / 套餐 / 榜单<select aria-label="模型 / 套餐 / 榜单" value={selected ? choiceKey(selected) : ""} onChange={(event) => { const choice = choices.find((item) => choiceKey(item) === event.target.value); if (choice) changeParams({ sourceId: choice.sourceId, name: choice.name }); }}><option value="" disabled>请选择已记录的条目</option>{choices.map((choice) => <option key={choiceKey(choice)} value={choiceKey(choice)}>{choice.vendor} / {choice.name} / {choice.sourceLabel}</option>)}</select></label><label>开始日期<input aria-label="开始日期" type="date" value={from} onChange={(event) => changeParams({ from: event.target.value })} /></label><label>结束日期<input aria-label="结束日期" type="date" value={to} onChange={(event) => changeParams({ to: event.target.value })} /></label><button type="button" className="secondary-button" onClick={() => changeParams({ from: "", to: "" })}>全部时间</button></div><p className="insight-muted">日期按北京时间筛选，表示系统采集时间；官网实际生效日期以原文为准。</p></section>
+      <section className="insight-panel"><div className="insight-controls history-controls"><label>模型 / 套餐 / 榜单<select aria-label="模型 / 套餐 / 榜单" value={selected ? choiceKey(selected) : ""} onChange={(event) => { const choice = choices.find((item) => choiceKey(item) === event.target.value); if (choice) changeParams({ sourceId: choice.sourceId, name: choice.name }); }}><option value="" disabled>请选择已记录的条目</option>{choices.map((choice) => <option key={choiceKey(choice)} value={choiceKey(choice)}>{choice.vendor} / {choice.name} / {choice.sourceLabel}</option>)}</select></label><label>开始日期<input aria-label="开始日期" type="date" value={from} onChange={(event) => changeParams({ from: event.target.value })} /></label><label>结束日期<input aria-label="结束日期" type="date" value={to} onChange={(event) => changeParams({ to: event.target.value })} /></label><button type="button" className="secondary-button" onClick={() => changeParams({ from: "", to: "" })}>全部时间</button></div><p className="insight-muted">日期按北京时间筛选，表示系统采集时间；官网实际生效日期以原文为准。</p></section>
     {error ? <p className="insight-error" role="alert">{error}</p> : null}
     {loading ? <p className="insight-empty" role="status">正在读取历史记录…</p> : !points.length && !error ? <p className="insight-empty">{choices.length ? "所选日期内没有记录，可扩大日期范围。" : <>还没有模型或套餐记录。<Link to="/collect">去采集建立第一份快照</Link>。</>}</p> : null}
     {data && points.length > 0 ? <>
-      <section className="insight-panel"><div className="insight-section-head"><h2>{data.name}</h2><a href={data.source.page} target="_blank" rel="noreferrer">{data.source.vendor} {data.source.label} · 官网</a></div><label className="insight-wide-label">趋势计价项<select aria-label="趋势计价项" value={activeSeries} onChange={(event) => setSeries(event.target.value)}>{seriesOptions.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label><HistoryChart points={points} series={activeSeries} /><p className="insight-muted">只连接相同档位、条件、计价项、单位和币种的记录；中途缺失的报价不连线。榜单按各自口径查看。</p></section>
-      <div className="insight-section-head timeline-heading"><h2>{points.length} 次采集记录</h2><label><input type="checkbox" checked={onlyChanges} onChange={(event) => { setOnlyChanges(event.target.checked); setLimit(30); }} /> 仅显示首次记录、变化和最新快照</label></div>
-      <ol className="history-timeline">{shown.slice(0, limit).map((point) => <li key={point.id}><div className="timeline-date"><time>{fullTime(point.observedAt)}</time><span>{point.current ? "当前快照" : point.baseline ? "首次记录" : "历史快照"}</span>{!point.observedAt && point.archivedAt ? <small>归档于 {fullTime(point.archivedAt)}</small> : null}</div><article className="insight-panel timeline-record"><h3>{point.baseline ? "建立记录基线" : point.rows.length === 0 ? "该条目已不在本次来源记录中" : point.changes.length ? `${point.changes.length} 处变化` : "本次记录没有字段变化"}</h3>{point.changes.length ? <ul className="history-changes">{point.changes.map((change, index) => <li key={index}><strong>{change.label}</strong><span>{change.field === "row" ? change.newValue : `${change.field}：${change.oldValue || "空"} → ${change.newValue || "空"}`}</span></li>)}</ul> : null}<details open={point.current || shown.length === 1}><summary>查看当时的字段与原文（{point.rows.length} 行）</summary><SnapshotRows point={point} /></details></article></li>)}</ol>
-      {shown.length > limit ? <button type="button" className="secondary-button" onClick={() => setLimit((value) => value + 30)}>再显示 30 次记录</button> : null}
+      <section className="insight-panel"><div className="insight-section-head"><h2>{data.name}</h2><a href={data.source.page} target="_blank" rel="noreferrer">{data.source.vendor} {data.source.label} · 官网</a></div><label className="insight-wide-label">趋势计价项<select aria-label="趋势计价项" value={activeSeries} onChange={(event) => setSeries(event.target.value)}>{seriesOptions.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label><HistoryChart points={points} series={activeSeries} /><p className="insight-muted">当前已加载 {fullTime(points[0]?.observedAt ?? "")} 至 {fullTime(points.at(-1)?.observedAt ?? "")} · 只连接相同档位、条件、计价项、单位和币种的记录；中途缺失的报价不连线。榜单按各自口径查看。</p></section>
+      <div className="insight-section-head timeline-heading"><h2>{points.length} / {data.total} 次采集记录已加载</h2><label><input type="checkbox" checked={onlyChanges} onChange={(event) => setOnlyChanges(event.target.checked)} /> 仅显示首次记录、变化和最新快照</label></div>
+      <ol className="history-timeline">{shown.map((point) => <li key={point.id}><div className="timeline-date"><time>{fullTime(point.observedAt)}</time><span>{point.current ? "当前快照" : point.baseline ? "首次记录" : "历史快照"}</span>{!point.observedAt && point.archivedAt ? <small>归档于 {fullTime(point.archivedAt)}</small> : null}</div><article className="insight-panel timeline-record"><h3>{point.baseline ? "建立记录基线" : point.rows.length === 0 ? "该条目已不在本次来源记录中" : point.changes.length ? `${point.changes.length} 处变化` : "本次记录没有字段变化"}</h3>{point.changes.length ? <ul className="history-changes">{point.changes.map((change, index) => <li key={index}><strong>{change.label}</strong><span>{change.field === "row" ? change.newValue : `${change.field}：${change.oldValue || "空"} → ${change.newValue || "空"}`}</span></li>)}</ul> : null}<details open={point.current || shown.length === 1}><summary>查看当时的字段与原文（{point.rows.length} 行）</summary><SnapshotRows point={point} /></details></article></li>)}</ol>
+      {data.hasMore ? <button type="button" className="secondary-button" disabled={loadingMore} onClick={() => void loadEarlier()}>{loadingMore ? "正在读取更早记录…" : "加载更早的 30 次记录"}</button> : null}
     </> : null}
   </InsightLayout>;
 }

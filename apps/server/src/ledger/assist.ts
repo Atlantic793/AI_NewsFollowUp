@@ -29,6 +29,7 @@ import {
 } from "@followup/core";
 import type { AppDeps } from "../types.js";
 import { clipBody, completeJson } from "./deepseek.js";
+import { cachedPriceCompletion } from "./llm-cache.js";
 
 export interface AssistOutcome {
   set: CleanedSet;
@@ -99,7 +100,7 @@ async function polishPrices(deps: AppDeps, source: SourceDef, body: string, clea
   const clipped = clipBody(body);
   const products = [...new Set(cleaned.rows.map((row) => row.product))].slice(0, 40);
   const prompt = gapPrompt(clipped.text, products);
-  const completion = await completeJson(deps, prompt.system, prompt.user);
+  const completion = await cachedPriceCompletion(deps, source.id, body, prompt.system, prompt.user, () => completeJson(deps, prompt.system, prompt.user));
   const note = [clipped.truncated ? "规则已读完整页。正文超过 24000 字，送给模型时只带了开头和结尾" : "", completion.error].filter(Boolean).join("。");
   if (!completion.ok) return { set: withLocalBriefs(source, cleaned), drafts: 0, kept: 0, dropped: 0, note };
   const gaps = gapsFrom(completion.value);

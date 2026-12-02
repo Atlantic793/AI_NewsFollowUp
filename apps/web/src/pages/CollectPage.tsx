@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { request } from "../api";
 import { retryNetworkFailures, startRun } from "../run";
@@ -40,26 +40,68 @@ export function CollectPage() {
   const [error, setError] = useState("");
   const [onlyIssues, setOnlyIssues] = useState(false);
   const [starting, setStarting] = useState(false);
+  const runningRef = useRef(false);
+  const sourcesInFlight = useRef(false);
+  const refreshQueued = useRef(false);
+  const mounted = useRef(false);
 
   function load() {
+    if (sourcesInFlight.current) { refreshQueued.current = true; return; }
+    sourcesInFlight.current = true;
     request<{ sources: SourceView[]; run: RunState }>("/api/ledger/sources").then((body) => {
+      if (!mounted.current) return;
       setSources(body.sources);
       setRun(body.run);
+      runningRef.current = body.run.state === "running";
       setFocus((current) => current || body.sources[0]?.id || "");
-    }).catch((reason: Error) => setError(reason.message));
+    }).catch((reason: Error) => { if (mounted.current) setError(reason.message); }).finally(() => {
+      sourcesInFlight.current = false;
+      if (refreshQueued.current && mounted.current) { refreshQueued.current = false; load(); }
+    });
   }
 
   useEffect(() => {
+    mounted.current = true;
     load();
-    const timer = setInterval(load, 2000);
-    return () => clearInterval(timer);
+    const timer = window.setInterval(() => { if (!runningRef.current) load(); }, 30_000);
+    return () => { mounted.current = false; window.clearInterval(timer); };
   }, []);
+
+  useEffect(() => {
+    if (run.state !== "running") return;
+    let active = true;
+    let timer: number | undefined;
+    let controller: AbortController | undefined;
+    let inFlight = false;
+    runningRef.current = true;
+    const poll = async () => {
+      if (!active || inFlight) return;
+      inFlight = true;
+      controller = new AbortController();
+      try {
+        const body = await request<{ run: RunState }>("/api/ledger/run/status", { signal: controller.signal });
+        if (!active) return;
+        setRun(body.run);
+        runningRef.current = body.run.state === "running";
+        if (body.run.state !== "running") load();
+      } catch (reason) {
+        if (active && !controller.signal.aborted) setError(reason instanceof Error ? reason.message : "读取采集进度失败。");
+      } finally {
+        inFlight = false;
+        if (active && runningRef.current) timer = window.setTimeout(() => void poll(), 1_800);
+      }
+    };
+    void poll();
+    return () => { active = false; window.clearTimeout(timer); controller?.abort(); };
+  }, [run.state]);
 
   const current = sources.find((source) => source.id === focus) ?? null;
   const runKey = current?.run?.startedAt ?? "";
   useEffect(() => {
     if (!focus) return;
-    request<{ rejects: Reject[] }>(`/api/ledger/sources/${focus}/rejects`).then((body) => setRejects(body.rejects)).catch(() => setRejects([]));
+    const controller = new AbortController();
+    request<{ rejects: Reject[] }>(`/api/ledger/sources/${focus}/rejects`, { signal: controller.signal }).then((body) => setRejects(body.rejects)).catch(() => { if (!controller.signal.aborted) setRejects([]); });
+    return () => controller.abort();
   }, [focus, runKey]);
 
   async function start(ids?: string[], retry = false) {

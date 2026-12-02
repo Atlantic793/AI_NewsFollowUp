@@ -1,18 +1,18 @@
 import { groundBrief, ruleBrief, type BriefHit, type BriefMode } from "@followup/core";
 import type { AppDeps } from "../types.js";
+import { readLlmConfig } from "./llm-config.js";
 
 export interface Brief {
   mode: BriefMode;
   text: string;
+  note?: string;
 }
 
 /** 有密钥就让模型抽取、清洗并概括；数字必须能在原文里找到。否则用规则概括。 */
 export async function llmBrief(deps: AppDeps, query: string, hits: readonly BriefHit[]): Promise<Brief> {
   const rule = ruleBrief(query, hits);
-  const key = process.env.OPENAI_API_KEY ?? "";
-  if (!key || hits.length === 0) return { mode: "rule", text: rule };
-  const base = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
-  const model = process.env.OPENAI_MODEL || "gpt-4o-mini";
+  const { apiKey: key, baseUrl: base, model } = readLlmConfig();
+  if (!key || hits.length === 0) return { mode: "rule", text: rule, note: !key ? "未配置模型密钥，使用规则概括。" : "没有匹配原文，未调用模型。" };
   const corpus = hits.map((hit) => hit.excerpt).join("\n");
   const packed = hits.map((hit) => `【${hit.sourceId} ${hit.title}】\n${hit.excerpt.slice(0, 1200)}`).join("\n\n");
   try {
@@ -33,11 +33,11 @@ export async function llmBrief(deps: AppDeps, query: string, hits: readonly Brie
         ],
       }),
     });
-    if (!response.ok) return { mode: "rule", text: rule };
+    if (!response.ok) return { mode: "rule", text: rule, note: `模型服务返回 HTTP ${response.status}，已使用规则概括。` };
     const data = await response.json() as { choices?: Array<{ message?: { content?: string } }> };
     const grounded = groundBrief(data.choices?.[0]?.message?.content ?? "", corpus);
-    return grounded ? { mode: "llm", text: grounded } : { mode: "rule", text: rule };
+    return grounded ? { mode: "llm", text: grounded } : { mode: "rule", text: rule, note: "模型结果未通过原文核对，已使用规则概括。" };
   } catch {
-    return { mode: "rule", text: rule };
+    return { mode: "rule", text: rule, note: "模型请求超时、连接失败或返回格式不可用，已使用规则概括。" };
   }
 }

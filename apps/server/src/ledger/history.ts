@@ -1,35 +1,24 @@
-import { comparePrice, compareRank, diffRows, shanghaiDate, type ComparedRow, type SourceDef } from "@followup/core";
+import { comparePrice, compareRank, diffRows, type ComparedRow, type SourceDef } from "@followup/core";
 import type { LedgerStore, PriceView, RankView } from "./store.js";
 
 export function historyCatalog(store: LedgerStore, sources: readonly SourceDef[]) {
-  const choices = new Map<string, { sourceId: string; column: "price" | "rank"; vendor: string; sourceLabel: string; name: string; kind: string }>();
-  for (const source of sources) {
-    if (source.column !== "price" && source.column !== "rank") continue;
-    for (const snapshot of store.snapshots(source.id)) {
-      for (const row of snapshot.rows) {
-        const name = "product" in row ? row.product : row.model;
-        choices.set(JSON.stringify([source.id, name]), { sourceId: source.id, column: source.column, vendor: source.vendor, sourceLabel: source.label, name, kind: "kind" in row ? row.kind : "model" });
-      }
-    }
-  }
-  return [...choices.values()].sort((a, b) => a.vendor.localeCompare(b.vendor, "zh-CN") || a.name.localeCompare(b.name) || a.sourceId.localeCompare(b.sourceId));
+  const ids = new Set(sources.map((source) => source.id));
+  return store.historyChoices().filter((choice) => ids.has(choice.sourceId));
 }
 
-export function historyTimeline(store: LedgerStore, source: SourceDef, name: string, from = "", to = "") {
-  let previous: ComparedRow[] | null = null;
-  let started = false;
+export function historyTimeline(store: LedgerStore, source: SourceDef, name: string, from = "", to = "", limit = 30, offset = 0) {
+  const page = store.snapshotPage(source, name, from, to, limit, offset);
+  const rowsOf = (rows: Array<PriceView | RankView>) => rows.filter((row) => ("product" in row ? row.product : row.model) === name);
+  const compare = (rows: Array<PriceView | RankView>) => rows.map((row) => "product" in row ? comparePrice(row) : compareRank(row));
+  let previous: ComparedRow[] | null = page.previous ? compare(rowsOf(page.previous.rows)) : null;
   const points = [];
-  for (const snapshot of store.snapshots(source.id)) {
-    const rows = snapshot.rows.filter((row) => ("product" in row ? row.product : row.model) === name);
-    if (!rows.length && !started) continue;
-    started = true;
-    const comparable = rows.map((row) => "product" in row ? comparePrice(row as PriceView) : compareRank(row as RankView));
+  for (const snapshot of page.points) {
+    const rows = rowsOf(snapshot.rows);
+    const comparable = compare(rows);
     const changes = previous ? diffRows(previous, comparable) : [];
     const baseline = previous === null;
     previous = comparable;
-    const day = snapshot.observedAt && Number.isFinite(Date.parse(snapshot.observedAt)) ? shanghaiDate(new Date(snapshot.observedAt)) : "";
-    if ((from && (!day || day < from)) || (to && (!day || day > to))) continue;
     points.push({ ...snapshot, rows, changes, baseline });
   }
-  return { source: { id: source.id, vendor: source.vendor, label: source.label, column: source.column, page: source.page }, name, points };
+  return { source: { id: source.id, vendor: source.vendor, label: source.label, column: source.column, page: source.page }, name, points, total: page.total, limit, offset, hasMore: page.hasMore };
 }

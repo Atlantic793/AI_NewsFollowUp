@@ -66,6 +66,9 @@ export function HomePage() {
         <Link to="/costs"><strong>订阅体检与费用试算</strong><span>整理订阅，按用量算费用</span></Link>
         <Link to="/history"><strong>历史时间线</strong><span>回看价格、额度与排名变化</span></Link>
         <Link to="/events"><strong>事件卡片</strong><span>同一事件的官网来源放在一起</span></Link>
+        <Link to="/models"><strong>统一模型档案</strong><span>合并别名，查看报价、榜单和发布来源</span></Link>
+        <Link to="/reviews"><strong>变化核验</strong><span>逐项检查待确认的采集差分</span></Link>
+        <Link to="/library"><strong>历史事件库</strong><span>按厂商、类型和日期检索或导出</span></Link>
       </nav>
       {error ? <p className="shot-error">{error}</p> : null}
       <div className="home-sheet">

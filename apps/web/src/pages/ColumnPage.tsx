@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { request } from "../api";
 import { HighlightedExcerpt, briefLabel, originLabel, type EvidenceField } from "../components/Evidence";
@@ -37,6 +37,7 @@ interface ColumnBody {
 
 interface Brief {
   mode: "llm" | "rule";
+  note?: string;
   text: string;
   hits: number;
 }
@@ -69,6 +70,11 @@ export function ColumnPage() {
   const { kind = "price" } = useParams();
   const [params] = useSearchParams();
   const column = (kind in COLUMN_TITLES ? kind : "price") as Kind;
+  const columnRef = useRef(column);
+  columnRef.current = column;
+  const dataRequestId = useRef(0);
+  const dataController = useRef<AbortController | null>(null);
+  const runController = useRef<AbortController | null>(null);
   const [data, setData] = useState<ColumnBody | null>(null);
   const [focus, setFocus] = useState("");
   const [facet, setFacet] = useState("all");
@@ -89,7 +95,17 @@ export function ColumnPage() {
   const [notice, setNotice] = useState("");
 
   function load() {
-    request<ColumnBody>(`/api/ledger/column/${column}`).then(setData).catch((reason: Error) => setError(reason.message));
+    const targetColumn = column;
+    if (columnRef.current !== targetColumn) return;
+    dataController.current?.abort();
+    const controller = new AbortController();
+    dataController.current = controller;
+    const requestId = ++dataRequestId.current;
+    request<ColumnBody>(`/api/ledger/column/${targetColumn}`, { signal: controller.signal }).then((result) => {
+      if (!controller.signal.aborted && columnRef.current === targetColumn && dataRequestId.current === requestId) setData(result);
+    }).catch((reason: Error) => {
+      if (!controller.signal.aborted && columnRef.current === targetColumn && dataRequestId.current === requestId) setError(reason.message);
+    });
   }
 
   useEffect(() => {
@@ -99,25 +115,34 @@ export function ColumnPage() {
     setQuery("");
     setRowId(null);
     setBrief(null);
+    setBusy("");
     setPriceFilters({ ...EMPTY_PRICE_FILTERS });
     setOrder("default");
     setShowChanges(params.get("changes") === "1");
     load();
+    return () => {
+      dataRequestId.current += 1;
+      dataController.current?.abort();
+      runController.current?.abort();
+    };
   }, [column]);
 
   async function run() {
     if (!data) return;
     setError("");
     setBusy("正在开始采集");
+    const controller = new AbortController();
+    runController.current = controller;
     try {
       const ids = data.sources.filter((source) => source.enabled).map((source) => source.id);
       await startRun(ids);
-      await waitRun((state) => setBusy(state.state === "running" ? `正在抓取 ${state.done}/${state.total}` : ""));
+      await waitRun((state) => { if (!controller.signal.aborted && columnRef.current === column) setBusy(state.state === "running" ? `正在抓取 ${state.done}/${state.total}` : ""); }, controller.signal);
       load();
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "没有跑完。");
+      if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : "没有跑完。");
     } finally {
-      setBusy("");
+      if (!controller.signal.aborted && columnRef.current === column) setBusy("");
+      if (runController.current === controller) runController.current = null;
     }
   }
 
@@ -246,7 +271,7 @@ export function ColumnPage() {
               {diffs.length ? <ul>{diffs.map((diff) => <li key={diff.id} id={`diff-${diff.id}`} className={params.get("diff") === String(diff.id) ? "selected-diff" : ""}><small>{diff.vendor} · {clock(diff.fetchedAt)}</small><button type="button" onClick={() => setQuery(diff.label)}>{diff.label}</button><span>{diffText(diff)}</span></li>)}</ul> : <p>今天没有记录到变化。首次成功采集只建立基线。</p>}
               {(data?.changes ?? 0) > (data?.diffs.length ?? 0) ? <p>此处显示最近 {data?.diffs.length} 处，更多变化可在当天简报中查看。</p> : null}
             </section> : null}
-            {brief ? <pre className="ledger-brief">{brief.mode === "llm" ? "模型概括" : "规则概括"} · {brief.hits} 行原文\n{brief.text}</pre> : null}
+            {brief ? <pre className="ledger-brief">{brief.mode === "llm" ? "模型概括" : "规则概括"} · {brief.hits} 行原文{brief.note ? `\n${brief.note}` : ""}\n{brief.text}</pre> : null}
             {column === "price" ? <p className="ledger-note">{currency === "cny" ? `当前显示人民币，按固定展示汇率 1 美元 = ${data?.usdToCny ?? 7.2} 元换算。` : "当前显示官网原币种。"}地域与上下文按页面已注明的条件筛选；“未注明”表示当前报价行没有记录。{order !== "default" ? `当前按计价项、单位和币种分成 ${new Set((filteredRows as PriceView[]).map(priceGroup)).size} 组，各组内排序；未标价排在末尾。排序时显示每一格。` : "先确认档位、计价项和单位，再比较价格。"}</p> : null}
             <p className="ledger-caption">点表格字段可在右侧核对原文。简报开关仅控制采集后生成本地文件。</p>
             {column === "price" ? <p className="ledger-caption"><Link to="/costs">订阅体检与费用试算</Link> · <Link to={source ? `/history?sourceId=${encodeURIComponent(source.id)}` : "/history"}>查看价格历史时间线</Link></p> : null}

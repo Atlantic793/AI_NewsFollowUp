@@ -1,6 +1,7 @@
-import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
 import type { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { BLOCKED_PAGES, USD_TO_CNY, cnyAmount, cnyLabel, displayMoneyText, fallbackFor, introText, shanghaiDate, showIntro, shownText, sourceById, watchHits, type BriefHit, type ColumnKind } from "@followup/core";
 import { bad } from "../http-error.js";
 import type { AppDeps } from "../types.js";
@@ -9,8 +10,13 @@ import { listDigests, readDigest, validDigestDay } from "./digests.js";
 import { runLedger } from "./run.js";
 import { LedgerStore, type DiffView, type EventView, type HotView, type PriceView, type RankView, type SourceView } from "./store.js";
 import { mountInsights } from "./insights.js";
+import { localRequestGuard } from "../request-guard.js";
+import { mountResearch } from "./research.js";
+import { readRawPreview } from "./raw.js";
+import { mountModels } from "./models.js";
 
 interface RunState {
+  id: string;
   state: "idle" | "running";
   done: number;
   total: number;
@@ -23,7 +29,6 @@ interface RunState {
 
 const COLUMNS = new Set<string>(["hot", "price", "rank", "event"]);
 const HOT_IDS = { github: "H01", huggingface: "H02", kaggle: "H03" } as const;
-const RAW_LIMIT = 400_000;
 
 function columnParam(value: string): ColumnKind {
   if (!COLUMNS.has(value)) throw bad(400, "COLUMN_INVALID", "没有这一栏。");
@@ -46,10 +51,14 @@ function validRowId(value: unknown): value is number {
 }
 
 export function mountLedger(app: Hono, deps: AppDeps): LedgerStore {
+  app.use("/api/ledger/*", localRequestGuard);
+  app.use("/api/ledger/*", bodyLimit({ maxSize: 256 * 1024, onError: () => { throw bad(413, "BODY_TOO_LARGE", "请求内容过大，请减少选中条目后重试。"); } }));
   const store = new LedgerStore(path.join(deps.dataDir, "headline.sqlite"));
-  const run: RunState = { state: "idle", done: 0, total: 0, current: "", error: "", startedAt: "", finishedAt: "", durationMs: null };
+  const run: RunState = { id: "", state: "idle", done: 0, total: 0, current: "", error: "", startedAt: "", finishedAt: "", durationMs: null };
   const today = () => shanghaiDate(deps.now());
   mountInsights(app, store);
+  mountResearch(app, store, deps, () => run.state === "running");
+  mountModels(app, store);
 
   app.get("/api/ledger/home", (c) => {
     const day = today();
@@ -57,6 +66,7 @@ export function mountLedger(app: Hono, deps: AppDeps): LedgerStore {
     const enabled = (id: string) => sources.find((source) => source.id === id)?.enabled ?? false;
     const hot = store.hot().filter((row) => enabled(row.sourceId));
     const events = store.events();
+    const prices = store.prices();
     return c.json({
       day,
       freshness: freshness(sources),
@@ -64,8 +74,8 @@ export function mountLedger(app: Hono, deps: AppDeps): LedgerStore {
       hotEnabled: { github: enabled(HOT_IDS.github), huggingface: enabled(HOT_IDS.huggingface), kaggle: enabled(HOT_IDS.kaggle) },
       hot: firstPer(hot, (row) => row.sourceId, 3).map(presentHot),
       usdToCny: USD_TO_CNY,
-      prices: pickHomePrices(store.prices()).map(presentPrice),
-      priceRows: store.prices().length,
+      prices: pickHomePrices(prices).map(presentPrice),
+      priceRows: prices.length,
       ranks: firstPer(store.ranks(), (row) => row.sourceId, 1),
       events: events.filter((row) => row.type !== "status").sort((left, right) => right.date.localeCompare(left.date)).slice(0, 6).map(presentEvent),
       outages: events.filter((row) => row.type === "status" && !row.detail.startsWith("正常")).length,
@@ -77,6 +87,7 @@ export function mountLedger(app: Hono, deps: AppDeps): LedgerStore {
   app.get("/api/ledger/column/:kind", (c) => {
     const column = columnParam(c.req.param("kind"));
     const day = today();
+    const rows = rowsFor(store, column);
     return c.json({
       kind: column,
       day,
@@ -87,8 +98,8 @@ export function mountLedger(app: Hono, deps: AppDeps): LedgerStore {
       baseline: store.okRuns(column) <= 1,
       usdToCny: USD_TO_CNY,
       blocked: BLOCKED_PAGES.filter((page) => page.column === column),
-      sources: store.sources().filter((source) => source.column === column).map((source) => annotate(store, column, source)),
-      rows: presentColumn(column, rowsFor(store, column)),
+      sources: store.sources().filter((source) => source.column === column).map((source) => annotate(rows, source)),
+      rows: presentColumn(column, rows),
     });
   });
 
@@ -116,6 +127,7 @@ export function mountLedger(app: Hono, deps: AppDeps): LedgerStore {
   });
 
   app.get("/api/ledger/sources", (c) => c.json({ sources: store.sources(), run }));
+  app.get("/api/ledger/run/status", (c) => c.json({ run }));
 
   app.get("/api/ledger/digests", async (c) => c.json({ digests: await listDigests(deps.dataDir) }));
   app.get("/api/ledger/digests/:day", async (c) => {
@@ -148,16 +160,10 @@ export function mountLedger(app: Hono, deps: AppDeps): LedgerStore {
     const source = store.sources().find((item) => item.id === id);
     if (!source) throw bad(404, "SOURCE_NOT_FOUND", "没有这个来源。");
     const file = source.run?.rawPath ?? "";
-    const rawRoot = path.resolve(deps.dataDir, "raw");
-    if (!file || !path.resolve(file).startsWith(rawRoot)) throw bad(404, "RAW_NOT_FOUND", "这个来源还没有存下原始响应。");
-    const body = await readFile(file, "utf8").catch(() => "");
-    if (!body) throw bad(404, "RAW_NOT_FOUND", "原始响应文件不见了。");
-    const cut = body.length > RAW_LIMIT ? `${body.slice(0, RAW_LIMIT)}\n\n…（文件共 ${body.length} 字符，这里只显示前 ${RAW_LIMIT} 字符）` : body;
-    return c.text(cut, 200, { "content-type": "text/plain; charset=utf-8" });
+    return c.text(await readRawPreview(deps.dataDir, file), 200, { "content-type": "text/plain; charset=utf-8", "x-content-type-options": "nosniff" });
   });
 
   app.post("/api/ledger/run", async (c) => {
-    if (run.state === "running") throw bad(409, "JOB_BUSY", "这一轮还没结束。");
     const body = await jsonObject(c.req);
     if (body.ids !== undefined && !Array.isArray(body.ids)) throw bad(400, "SOURCE_INVALID", "来源必须是编号列表。");
     if (body.retryNetworkOnly !== undefined && typeof body.retryNetworkOnly !== "boolean") throw bad(400, "RETRY_INVALID", "重试选项必须是布尔值。");
@@ -165,8 +171,10 @@ export function mountLedger(app: Hono, deps: AppDeps): LedgerStore {
     if (Array.isArray(body.ids) && body.ids.some((id) => typeof id !== "string" || !sourceById(id))) throw bad(400, "SOURCE_INVALID", "来源编号无效。");
     const ids = body.retryNetworkOnly ? store.sources().filter((source) => source.enabled && source.retryable).map((source) => source.id) : Array.isArray(body.ids) ? [...new Set(body.ids as string[])] : null;
     if (ids && ids.length === 0) throw bad(400, "SOURCE_NOT_FOUND", body.retryNetworkOnly ? "没有可重试的网络失败来源。" : "没有选中来源。");
+    // 请求体读取完成后，检查与占用之间不能出现 await。
+    if (run.state === "running") throw bad(409, "JOB_BUSY", "这一轮还没结束。");
     const started = performance.now();
-    Object.assign(run, { state: "running", done: 0, total: ids?.length ?? store.sources().filter((source) => source.enabled).length, current: "", error: "", startedAt: deps.now().toISOString(), finishedAt: "", durationMs: null });
+    Object.assign(run, { id: randomUUID(), state: "running", done: 0, total: ids?.length ?? store.sources().filter((source) => source.enabled).length, current: "", error: "", startedAt: deps.now().toISOString(), finishedAt: "", durationMs: null });
     void runLedger(deps, store, ids, (progress) => {
       Object.assign(run, progress);
     }).then(() => {
@@ -295,8 +303,8 @@ function firstPer<Row>(rows: readonly Row[], group: (row: Row) => string, count:
   });
 }
 
-function annotate(store: LedgerStore, column: ColumnKind, source: SourceView) {
-  const rows = rowsFor(store, column).filter((row) => row.sourceId === source.id);
+function annotate(allRows: ReturnType<typeof rowsFor>, source: SourceView) {
+  const rows = allRows.filter((row) => row.sourceId === source.id);
   const stale = Boolean(source.run && source.run.status !== "ok" && rows.length > 0);
   const fallback = rows.length === 0 ? fallbackFor(source.id, source.run?.error ?? "") : null;
   return {

@@ -1,4 +1,5 @@
 import type { AppDeps } from "../types.js";
+import { readLlmConfig } from "./llm-config.js";
 
 export const BODY_CAP = 24_000;
 
@@ -20,10 +21,8 @@ export interface Completion {
 
 /** 没有密钥、超时或不是 JSON 时返回空结果。错误文案里不带密钥。 */
 export async function completeJson(deps: AppDeps, system: string, user: string): Promise<Completion> {
-  const key = process.env.OPENAI_API_KEY ?? "";
+  const { apiKey: key, baseUrl: base, model } = readLlmConfig();
   if (!key) return { ok: false, value: null, error: "" };
-  const base = (process.env.OPENAI_BASE_URL || "https://api.deepseek.com").replace(/\/$/, "");
-  const model = process.env.OPENAI_MODEL || "deepseek-chat";
   try {
     const response = await deps.fetchImpl(`${base}/chat/completions`, {
       method: "POST",

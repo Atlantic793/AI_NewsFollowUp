@@ -7,8 +7,11 @@ export function InsightLayout({ title, intro, children }: { title: string; intro
       <Link className="insight-brand" to="/">headline-chaser</Link>
       <nav aria-label="功能导航">
         <NavLink to="/costs">订阅体检与试算</NavLink>
+        <NavLink to="/models">模型档案</NavLink>
+        <NavLink to="/reviews">变化核验</NavLink>
         <NavLink to="/history">历史时间线</NavLink>
         <NavLink to="/events">事件卡片</NavLink>
+        <NavLink to="/library">事件库</NavLink>
         <Link to="/">今日快照</Link>
       </nav>
     </header>

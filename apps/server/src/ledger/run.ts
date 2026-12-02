@@ -4,9 +4,16 @@ import path from "node:path";
 import { SOURCES, clean, displayMoneyText, extract, hubBlurb, isLoginWall, pathAllowed, shanghaiDate, shanghaiStamp, type CleanedSet, type ColumnKind, type Extracted, type HotDraft, type Rejected, type SourceDef } from "@followup/core";
 import type { AppDeps } from "../types.js";
 import { assist } from "./assist.js";
+import { assessSnapshot } from "./quality.js";
+import { getCachedHubReadme, getCachedPage, setCachedHubReadme, setCachedPage, type CachedPage } from "./fetch-cache.js";
 import type { LedgerStore, RunRecord } from "./store.js";
 
 const GAP_MS = 2_000;
+const DEFAULT_CONCURRENCY = 3;
+const MAX_CONCURRENCY = 8;
+const DEFAULT_MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
+const MAX_RESPONSE_BYTES = 32 * 1024 * 1024;
+const MAX_HUGGING_FACE_READMES = 25;
 const AGENT = "AI_NewsFollowUp/0.2 (course data-collection project)";
 
 export interface RunProgress {
@@ -15,22 +22,52 @@ export interface RunProgress {
   current: string;
 }
 
-/** 依次跑选中的来源；同一个网站两次请求之间至少隔 GAP_MS。 */
+/** 并发跑选中的来源；同一个网站两次请求开始之间至少隔 GAP_MS。 */
 export async function runLedger(deps: AppDeps, store: LedgerStore, ids: readonly string[] | null, onStep: (progress: RunProgress) => void): Promise<void> {
   const diffCursor = store.latestDiffId();
   const enabled = new Map(store.sources().map((source) => [source.id, source.enabled]));
   const sources = SOURCES.filter((source) => (ids ? ids.includes(source.id) : enabled.get(source.id)));
-  const lastHit = new Map<string, number>();
-  const robotsCache = new Map<string, RobotsResult>();
-  for (const [index, source] of sources.entries()) {
-    onStep({ done: index, total: sources.length, current: source.id });
-    const started = performance.now();
-    const record = await capture(deps, store, source, lastHit, robotsCache);
-    record.run.durationMs = Math.round(performance.now() - started);
-    store.recordRun(record.run, record.rejected);
-  }
+  const hostGate: HostGate = { lastStart: new Map(), queue: new Map() };
+  const robotsCache = new Map<string, Promise<RobotsResult>>();
+  const active = new Set<string>();
+  let next = 0;
+  let done = 0;
+  let firstError: unknown;
+  let failed = false;
+  const total = sources.length;
+  const emit = () => onStep({ done, total, current: [...active].join(", ") });
+  const worker = async () => {
+    while (true) {
+      const source = sources[next];
+      if (!source) return;
+      next += 1;
+      active.add(source.id);
+      emit();
+      const started = performance.now();
+      try {
+        const record = await capture(deps, store, source, hostGate, robotsCache);
+        record.run.durationMs = Math.round(performance.now() - started);
+        store.recordRun(record.run, record.rejected);
+      } catch (error) {
+        if (!failed) firstError = error;
+        failed = true;
+      } finally {
+        active.delete(source.id);
+        done += 1;
+        emit();
+      }
+    }
+  };
+  const concurrency = Math.min(total, boundedConcurrency(deps));
+  await Promise.all(Array.from({ length: concurrency }, () => worker()));
+  if (failed) throw firstError;
   await writeDigests(deps, store, sources, diffCursor).catch(() => { throw new Error("采集已完成，但本地简报写入失败。请检查数据目录的可写权限。"); });
-  onStep({ done: sources.length, total: sources.length, current: "" });
+  onStep({ done: total, total, current: "" });
+}
+
+function boundedConcurrency(deps: AppDeps): number {
+  const configured = deps.collectionConcurrency ?? DEFAULT_CONCURRENCY;
+  return Number.isFinite(configured) ? Math.max(1, Math.min(MAX_CONCURRENCY, Math.floor(configured))) : DEFAULT_CONCURRENCY;
 }
 
 interface Captured {
@@ -38,7 +75,7 @@ interface Captured {
   rejected: Rejected[];
 }
 
-async function capture(deps: AppDeps, store: LedgerStore, source: SourceDef, lastHit: Map<string, number>, robotsCache: Map<string, RobotsResult>): Promise<Captured> {
+async function capture(deps: AppDeps, store: LedgerStore, source: SourceDef, hostGate: HostGate, robotsCache: Map<string, Promise<RobotsResult>>): Promise<Captured> {
   const startedAt = shanghaiStamp(deps.now());
   const day = shanghaiDate(deps.now());
   const run: RunRecord = {
@@ -50,14 +87,15 @@ async function capture(deps: AppDeps, store: LedgerStore, source: SourceDef, las
 
   if (source.needs === "kaggle" && !deps.kaggle) return finish("skipped", "没有配置 Kaggle 凭据：在项目根目录 .env 写 KAGGLE_USERNAME 和 KAGGLE_KEY", "credentials");
   const target = new URL(source.url);
-  const robots = await robotsFor(deps, target, lastHit, robotsCache);
+  const robots = await robotsFor(deps, target, hostGate, robotsCache);
   if (robots.unreadable) return finish("skipped", robots.unreadable, "network");
   if (!robots.allowed(`${target.pathname}${target.search}`)) return finish("skipped", "robots.txt 不允许抓这个路径", "policy");
 
-  await waitHost(lastHit, target.host, deps);
-  const page = await fetchText(deps, source.url, source.needs === "kaggle" ? deps.kaggle : null);
+  await waitHost(hostGate, target.host, deps);
+  const credentials = source.needs === "kaggle" ? deps.kaggle : null;
+  const page = await fetchText(deps, source.url, credentials, `source:${source.id}:${source.url}:${credentialIdentity(credentials)}`);
   run.httpStatus = page.status;
-  if (!page.ok) return finish("failed", page.error, page.status === null || page.status === 408 || page.status === 429 || page.status >= 500 ? "network" : "access");
+  if (!page.ok) return finish("failed", page.error, page.failureKind ?? (page.status === null || page.status === 408 || page.status === 429 || page.status >= 500 ? "network" : "access"));
   if (new URL(page.finalUrl).host !== target.host) return finish("failed", `跳到了别的网站：${new URL(page.finalUrl).host}`, "access");
 
   run.bytes = Buffer.byteLength(page.body, "utf8");
@@ -73,7 +111,7 @@ async function capture(deps: AppDeps, store: LedgerStore, source: SourceDef, las
   }
   run.extracted = extracted.drafts.length;
   if (source.parser === "hf_trending" && extracted.column === "hot") {
-    extracted = { column: "hot", drafts: await attachHubCards(deps, extracted.drafts, target.host, robots, lastHit) };
+    extracted = { column: "hot", drafts: await attachHubCards(deps, extracted.drafts, target.host, robots, hostGate) };
   }
 
   const cleaned: CleanedSet = clean(source, extracted, day);
@@ -99,6 +137,11 @@ async function capture(deps: AppDeps, store: LedgerStore, source: SourceDef, las
     const why = run.error || (extracted.drafts.length === 0 ? "页面里没有找到这一栏要的表或条目" : `抽到 ${extracted.drafts.length} 条，全部没通过清洗`);
     return { run: { ...run, status: "没抽出", error: keptLine(store, source, why) }, rejected: cleaned.rejected };
   }
+  const concerns = assessSnapshot(previous, set);
+  if (concerns.length) {
+    const review = store.stageReview(source, set, startedAt, { hash: run.hash, rawPath: run.rawPath }, concerns);
+    return { run: { ...run, status: "没抽出", failureKind: "parse", error: `${concerns.join("；")}。${review.status === "ignored" ? "该候选已忽略" : "已送入变化核验工作台"}，上次成功的行还留着` }, rejected: cleaned.rejected };
+  }
   const unchanged = source.column === "price" && store.lastSuccessfulHash(source.id) === run.hash;
   run.changed = store.replace(source, set, startedAt, unchanged);
   run.stored = set.rows.length;
@@ -110,52 +153,82 @@ interface RobotsResult {
   allowed: (pathAndQuery: string) => boolean;
 }
 
-/** RFC 9309：robots.txt 404 之类当作不限制；5xx 或连不上当作暂时全站不许抓。 */
-async function robotsFor(deps: AppDeps, target: URL, lastHit: Map<string, number>, cache: Map<string, RobotsResult>): Promise<RobotsResult> {
-  const cached = cache.get(target.origin);
-  if (cached) return cached;
-  await waitHost(lastHit, target.host, deps);
-  const response = await fetchText(deps, `${target.origin}/robots.txt`, null);
-  const unreadable = response.status === null || response.status === 408 || response.status === 429 || response.status >= 500 ? "robots.txt 读不到，按规范这一轮先不抓" : "";
-  const body = response.ok && !/html/i.test(response.contentType) ? response.body : "";
-  const result: RobotsResult = { unreadable, allowed: (pathAndQuery) => pathAllowed(body, pathAndQuery) };
-  cache.set(target.origin, result);
-  return result;
+interface HostGate {
+  lastStart: Map<string, number>;
+  queue: Map<string, Promise<void>>;
 }
 
-async function attachHubCards(deps: AppDeps, drafts: readonly HotDraft[], host: string, robots: RobotsResult, lastHit: Map<string, number>): Promise<HotDraft[]> {
-  const head = drafts.slice(0, 25);
-  const rest = drafts.slice(25);
-  const next: HotDraft[] = [];
-  for (const draft of head) {
-    if (!/^[\w.-]+\/[\w.-]+$/.test(draft.title)) {
-      next.push(draft);
-      continue;
-    }
-    const pathName = `/${draft.title.split("/").map((part) => encodeURIComponent(part)).join("/")}/raw/main/README.md`;
-    if (!robots.allowed(pathName)) {
-      next.push(draft);
-      continue;
-    }
-    await waitHost(lastHit, host, deps);
-    const page = await fetchText(deps, `https://${host}${pathName}`, null);
-    let sameHost = false;
-    try {
-      sameHost = new URL(page.finalUrl).host === host;
-    } catch {
-      sameHost = false;
-    }
-    const blurb = page.ok && sameHost ? hubBlurb(page.body) : "";
-    next.push(blurb ? { ...draft, summary: blurb, excerpt: blurb } : draft);
+/** RFC 9309：robots.txt 404 之类当作不限制；5xx 或连不上当作暂时全站不许抓。 */
+async function robotsFor(deps: AppDeps, target: URL, hostGate: HostGate, cache: Map<string, Promise<RobotsResult>>): Promise<RobotsResult> {
+  let pending = cache.get(target.origin);
+  if (!pending) {
+    pending = (async () => {
+      await waitHost(hostGate, target.host, deps);
+      const response = await fetchText(deps, `${target.origin}/robots.txt`, null);
+      const unreadable = response.status === null || response.status === 408 || response.status === 429 || response.status >= 500 ? "robots.txt 读不到，按规范这一轮先不抓" : "";
+      const body = response.ok && !/html/i.test(response.contentType) ? response.body : "";
+      return { unreadable, allowed: (pathAndQuery: string) => pathAllowed(body, pathAndQuery) };
+    })();
+    cache.set(target.origin, pending);
   }
+  return pending;
+}
+
+async function attachHubCards(deps: AppDeps, drafts: readonly HotDraft[], host: string, robots: RobotsResult, hostGate: HostGate): Promise<HotDraft[]> {
+  const head = drafts.slice(0, MAX_HUGGING_FACE_READMES);
+  const rest = drafts.slice(MAX_HUGGING_FACE_READMES);
+  const next = [...head];
+  let cursor = 0;
+  const worker = async () => {
+    while (true) {
+      const index = cursor;
+      const draft = head[index];
+      if (!draft) return;
+      cursor += 1;
+      if (!/^[\w.-]+\/[\w.-]+$/.test(draft.title)) continue;
+      const pathName = `/${draft.title.split("/").map((part) => encodeURIComponent(part)).join("/")}/raw/main/README.md`;
+      if (!robots.allowed(pathName)) continue;
+
+      let markdown = getCachedHubReadme(deps, draft.title);
+      if (!markdown.hit) {
+        await waitHost(hostGate, host, deps);
+        const page = await fetchText(deps, `https://${host}${pathName}`, null, `hf-readme:${draft.title}`);
+        let sameHost = false;
+        try {
+          sameHost = new URL(page.finalUrl).host === host;
+        } catch {
+          sameHost = false;
+        }
+        if (page.ok && sameHost) {
+          setCachedHubReadme(deps, draft.title, page.body);
+          markdown = { hit: true, body: page.body };
+        }
+      }
+      const blurb = markdown.hit ? hubBlurb(markdown.body) : "";
+      if (blurb) next[index] = { ...draft, summary: blurb, excerpt: blurb };
+    }
+  };
+  if (head.length > 0) await worker();
   return [...next, ...rest];
 }
 
-async function waitHost(lastHit: Map<string, number>, host: string, deps: AppDeps): Promise<void> {
-  const gap = deps.gapMs ?? GAP_MS;
-  const delay = gap - (deps.now().getTime() - (lastHit.get(host) ?? 0));
-  if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
-  lastHit.set(host, deps.now().getTime());
+async function waitHost(gate: HostGate, host: string, deps: AppDeps): Promise<void> {
+  const previous = gate.queue.get(host) ?? Promise.resolve();
+  let unlock!: () => void;
+  const turn = new Promise<void>((resolve) => { unlock = resolve; });
+  gate.queue.set(host, turn);
+  await previous;
+  try {
+    const configuredGap = deps.gapMs ?? GAP_MS;
+    const gap = Number.isFinite(configuredGap) ? Math.max(0, configuredGap) : GAP_MS;
+    const now = performance.now();
+    const delay = gap - (now - (gate.lastStart.get(host) ?? Number.NEGATIVE_INFINITY));
+    if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
+    gate.lastStart.set(host, performance.now());
+  } finally {
+    unlock();
+    if (gate.queue.get(host) === turn) gate.queue.delete(host);
+  }
 }
 
 interface Fetched {
@@ -165,21 +238,97 @@ interface Fetched {
   contentType: string;
   finalUrl: string;
   error: string;
+  failureKind?: RunRecord["failureKind"];
 }
 
-async function fetchText(deps: AppDeps, url: string, kaggle: AppDeps["kaggle"]): Promise<Fetched> {
+async function fetchText(deps: AppDeps, url: string, kaggle: AppDeps["kaggle"], cacheKey?: string): Promise<Fetched> {
   const headers: Record<string, string> = { "user-agent": AGENT, accept: "text/html,application/json,application/xml,text/markdown,text/plain;q=0.9,*/*;q=0.5" };
   if (kaggle) headers.authorization = `Basic ${Buffer.from(`${kaggle.username}:${kaggle.key}`).toString("base64")}`;
+  const cached = cacheKey ? getCachedPage(deps, cacheKey) : undefined;
+  if (cached?.etag) headers["if-none-match"] = cached.etag;
+  if (cached?.lastModified) headers["if-modified-since"] = cached.lastModified;
   try {
     const response = await deps.fetchImpl(url, { redirect: "follow", signal: AbortSignal.timeout(30_000), headers });
-    const body = await response.text();
     const contentType = response.headers.get("content-type") ?? "";
     const finalUrl = response.url || url;
+    if (response.status === 304) {
+      if (!cached) return { ok: false, status: 304, body: "", contentType, finalUrl, error: "HTTP 304：本地没有可恢复的缓存响应", failureKind: "access" };
+      const restored: CachedPage = {
+        ...cached,
+        etag: response.headers.get("etag") ?? cached.etag,
+        lastModified: response.headers.get("last-modified") ?? cached.lastModified,
+      };
+      if (cacheKey) setCachedPage(deps, cacheKey, restored);
+      return { ok: true, status: 304, body: restored.body, contentType: restored.contentType, finalUrl: restored.finalUrl, error: "" };
+    }
     if (!response.ok) return { ok: false, status: response.status, body: "", contentType, finalUrl, error: httpReason(response.status) };
-    return { ok: true, status: response.status, body, contentType, finalUrl, error: "" };
+    const configuredMaxBytes = deps.maxResponseBytes ?? DEFAULT_MAX_RESPONSE_BYTES;
+    const maxBytes = Number.isFinite(configuredMaxBytes) ? Math.max(1, Math.min(MAX_RESPONSE_BYTES, Math.floor(configuredMaxBytes))) : DEFAULT_MAX_RESPONSE_BYTES;
+    const declaredLength = Number(response.headers.get("content-length"));
+    if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+      await response.body?.cancel().catch(() => undefined);
+      return { ok: false, status: response.status, body: "", contentType, finalUrl, error: `响应超过 ${maxBytes} 字节上限`, failureKind: "parse" };
+    }
+    const read = await readBody(response, maxBytes);
+    if (read.tooLarge) return { ok: false, status: response.status, body: "", contentType, finalUrl, error: `响应超过 ${maxBytes} 字节上限`, failureKind: "parse" };
+    if (cacheKey && sameHost(url, finalUrl)) {
+      setCachedPage(deps, cacheKey, {
+        body: read.body,
+        contentType,
+        finalUrl,
+        etag: response.headers.get("etag") ?? "",
+        lastModified: response.headers.get("last-modified") ?? "",
+      });
+    }
+    return { ok: true, status: response.status, body: read.body, contentType, finalUrl, error: "" };
   } catch (error) {
     const raw = error instanceof Error ? error.message : String(error);
     return { ok: false, status: null, body: "", contentType: "", finalUrl: url, error: /timeout|aborted/i.test(raw) ? "超过 30 秒没有响应" : "没有连上" };
+  }
+}
+
+interface BodyRead {
+  body: string;
+  tooLarge: boolean;
+}
+
+async function readBody(response: Response, maxBytes: number): Promise<BodyRead> {
+  if (!response.body) {
+    const body = await response.text();
+    return Buffer.byteLength(body, "utf8") > maxBytes ? { body: "", tooLarge: true } : { body, tooLarge: false };
+  }
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  const parts: string[] = [];
+  let bytes = 0;
+  try {
+    while (true) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      bytes += chunk.value.byteLength;
+      if (bytes > maxBytes) {
+        await reader.cancel().catch(() => undefined);
+        return { body: "", tooLarge: true };
+      }
+      parts.push(decoder.decode(chunk.value, { stream: true }));
+    }
+    parts.push(decoder.decode());
+    return { body: parts.join(""), tooLarge: false };
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+function credentialIdentity(credentials: AppDeps["kaggle"]): string {
+  if (!credentials) return "anonymous";
+  return createHash("sha256").update(`${credentials.username}\0${credentials.key}`).digest("hex");
+}
+
+function sameHost(left: string, right: string): boolean {
+  try {
+    return new URL(left).host === new URL(right).host;
+  } catch {
+    return false;
   }
 }
 

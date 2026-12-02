@@ -1,6 +1,10 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { bad } from "../http-error.js";
+import { HistoryStore, observedDay } from "./history-store.js";
+import { EventStore, type EventFilter } from "./event-store.js";
+import { ReviewStore, snapshotFingerprint, type ReviewStatus } from "./review-store.js";
 import {
   SOURCES,
   comparable,
@@ -17,7 +21,7 @@ import {
   type SourceDef,
 } from "@followup/core";
 
-const SCHEMA = 5;
+const SCHEMA = 6;
 const SAMPLES_PER_REASON = 3;
 
 export type RunStatus = "ok" | "没抽出" | "skipped" | "failed";
@@ -74,6 +78,7 @@ export interface DiffView {
   oldValue: string;
   newValue: string;
   fetchedAt: string;
+  reviewStatus: "unreviewed" | "confirmed" | "ignored";
 }
 
 export interface StoredSnapshot {
@@ -91,10 +96,14 @@ const text = (value: string | number | null | undefined) => (value === null || v
 
 export class LedgerStore {
   private readonly db: DatabaseSync;
+  private readonly historyStore: HistoryStore;
+  private readonly eventStore: EventStore;
+  private readonly reviewStore: ReviewStore;
 
   constructor(file: string) {
     mkdirSync(path.dirname(file), { recursive: true });
     this.db = new DatabaseSync(file);
+    this.db.exec("PRAGMA busy_timeout = 3000");
     this.db.exec(`
       CREATE TABLE IF NOT EXISTS sources (id TEXT PRIMARY KEY, enabled INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS runs (
@@ -146,9 +155,25 @@ export class LedgerStore {
     for (const table of ["prices", "ranks", "hot", "events"]) this.ensureColumn(table, "provenance", "TEXT NOT NULL DEFAULT ''");
     this.ensureColumn("runs", "duration_ms", "INTEGER");
     this.ensureColumn("runs", "failure_kind", "TEXT NOT NULL DEFAULT ''");
-    this.db.exec(`PRAGMA user_version = ${SCHEMA}`);
+    this.ensureColumn("row_archive", "observed_at", "TEXT NOT NULL DEFAULT ''");
+    this.ensureColumn("row_archive", "observed_day", "TEXT NOT NULL DEFAULT ''");
+    this.ensureColumn("diffs", "before_json", "TEXT NOT NULL DEFAULT 'null'");
+    this.ensureColumn("diffs", "after_json", "TEXT NOT NULL DEFAULT 'null'");
+    this.ensureColumn("diffs", "review_status", "TEXT NOT NULL DEFAULT 'unreviewed'");
+    this.db.exec("CREATE INDEX IF NOT EXISTS runs_source_latest ON runs(source_id,id DESC); CREATE INDEX IF NOT EXISTS runs_source_success ON runs(source_id,id DESC) WHERE status='ok'; CREATE INDEX IF NOT EXISTS archive_source_id ON row_archive(source_id,id); CREATE INDEX IF NOT EXISTS archive_source_day ON row_archive(source_id,observed_day,id); CREATE INDEX IF NOT EXISTS diffs_column_time ON diffs(column_kind,fetched_at,id); CREATE INDEX IF NOT EXISTS diffs_time ON diffs(fetched_at,id); CREATE INDEX IF NOT EXISTS rejects_source ON rejects(source_id); CREATE TABLE IF NOT EXISTS model_aliases (profile_id TEXT NOT NULL,alias TEXT NOT NULL,normalized_alias TEXT NOT NULL UNIQUE,PRIMARY KEY(profile_id,alias));");
+    for (const table of ["prices", "ranks", "hot", "events"]) this.db.exec("CREATE INDEX IF NOT EXISTS " + table + "_source ON " + table + "(source_id)");
     const insert = this.db.prepare("INSERT INTO sources (id, enabled) VALUES (?, ?) ON CONFLICT(id) DO NOTHING");
     for (const source of SOURCES) insert.run(source.id, source.enabled ? 1 : 0);
+    this.historyStore = new HistoryStore(this.db);
+    this.eventStore = new EventStore(this.db);
+    this.reviewStore = new ReviewStore(this.db);
+    this.db.exec("SAVEPOINT migrate_insights");
+    try {
+      this.historyStore.initialize(SOURCES.filter((source) => source.column === "price" || source.column === "rank").map((source) => ({ source, rows: source.column === "price" ? this.prices(source.id) : this.ranks(source.id) })));
+      this.eventStore.initialize(this.events());
+      this.db.exec(`PRAGMA user_version = ${SCHEMA}`);
+      this.db.exec("RELEASE migrate_insights");
+    } catch (error) { this.db.exec("ROLLBACK TO migrate_insights; RELEASE migrate_insights"); this.db.close(); throw error; }
   }
 
   private ensureColumn(table: string, name: string, definition: string): void {
@@ -158,8 +183,8 @@ export class LedgerStore {
 
   sources(): SourceView[] {
     const enabled = new Map((this.db.prepare("SELECT id, enabled FROM sources").all() as Raw[]).map((row) => [text(row.id), Number(row.enabled) === 1]));
-    const runs = new Map((this.db.prepare("SELECT * FROM runs WHERE id IN (SELECT MAX(id) FROM runs GROUP BY source_id)").all() as Raw[]).map((row) => [text(row.source_id), mapRun(row)]));
-    const successes = new Map((this.db.prepare("SELECT source_id, started_at FROM runs WHERE id IN (SELECT MAX(id) FROM runs WHERE status = 'ok' GROUP BY source_id)").all() as Raw[]).map((row) => [text(row.source_id), text(row.started_at)]));
+    const runs = new Map((this.db.prepare("SELECT r.* FROM sources s JOIN runs r ON r.id=(SELECT id FROM runs WHERE source_id=s.id ORDER BY id DESC LIMIT 1)").all() as Raw[]).map((row) => [text(row.source_id), mapRun(row)]));
+    const successes = new Map((this.db.prepare("SELECT r.source_id,r.started_at FROM sources s JOIN runs r ON r.id=(SELECT id FROM runs WHERE source_id=s.id AND status='ok' ORDER BY id DESC LIMIT 1)").all() as Raw[]).map((row) => [text(row.source_id), text(row.started_at)]));
     return SOURCES.map((source) => ({
       id: source.id,
       vendor: source.vendor,
@@ -209,20 +234,27 @@ export class LedgerStore {
     const before = this.cleanedOf(source);
     const removals = set.column === "price" || set.column === "rank";
     const diffs = unchanged || before.rows.length === 0 ? [] : diffRows(comparable(before), comparable(set), removals);
-    this.db.exec("BEGIN");
+    this.db.exec("SAVEPOINT replace_rows");
     try {
       if (before.rows.length > 0) {
-        this.db.prepare("INSERT INTO row_archive (source_id, column_kind, archived_at, payload) VALUES (?, ?, ?, ?)")
-          .run(source.id, source.column, fetchedAt, JSON.stringify(before.rows));
+        const observedAt = (before.rows[0] as PriceView | RankView | EventView | HotView).fetchedAt ?? "";
+        const archive = this.db.prepare("INSERT INTO row_archive (source_id, column_kind, archived_at, payload, observed_at, observed_day) VALUES (?, ?, ?, ?, ?, ?)")
+          .run(source.id, source.column, fetchedAt, JSON.stringify(before.rows), observedAt, observedDay(observedAt));
+        if (source.column === "price" || source.column === "rank") this.historyStore.observe(source, before.rows as Array<PriceView | RankView>, Number(archive.lastInsertRowid));
       }
       this.clear(source);
       this.insertRows(source.id, set, fetchedAt);
-      const insert = this.db.prepare(`INSERT INTO diffs (source_id, column_kind, row_key, label, field, old_value, new_value, fetched_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
-      for (const diff of diffs) insert.run(source.id, source.column, diff.key, diff.label, diff.field, diff.oldValue, diff.newValue, fetchedAt);
-      this.db.exec("COMMIT");
+      if (source.column === "price" || source.column === "rank") this.historyStore.observe(source, source.column === "price" ? this.prices(source.id) : this.ranks(source.id));
+      if (source.column === "event") this.eventStore.observe(source.id, this.events(source.id));
+      const beforeRows = new Map(comparable(before).map((row, index) => [row.key, before.rows[index]]));
+      const afterRows = new Map(comparable(set).map((row, index) => [row.key, set.rows[index]]));
+      const insert = this.db.prepare(`INSERT INTO diffs (source_id, column_kind, row_key, label, field, old_value, new_value, fetched_at, before_json, after_json)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+      for (const diff of diffs) insert.run(source.id, source.column, diff.key, diff.label, diff.field, diff.oldValue, diff.newValue, fetchedAt, JSON.stringify(beforeRows.get(diff.key) ?? null), JSON.stringify(afterRows.get(diff.key) ?? null));
+      this.reviewStore.supersede(source.id, fetchedAt);
+      this.db.exec("RELEASE replace_rows");
     } catch (error) {
-      this.db.exec("ROLLBACK");
+      this.db.exec("ROLLBACK TO replace_rows; RELEASE replace_rows");
       throw error;
     }
     return diffs.length;
@@ -255,6 +287,64 @@ export class LedgerStore {
     const rows = source.column === "price" ? this.prices(sourceId) : this.ranks(sourceId);
     if (rows.length) points.push({ id: `current-${sourceId}`, sourceId, observedAt: rows[0].fetchedAt, archivedAt: "", current: true, rows });
     return points;
+  }
+
+  historyChoices() { return this.historyStore.choices(); }
+
+  snapshotPage(source: SourceDef, name: string, from: string, to: string, limit = 30, offset = 0) {
+    return this.historyStore.page(source, source.column === "price" ? this.prices(source.id) : this.ranks(source.id), name, from, to, limit, offset);
+  }
+
+  eventLibrary(filter: EventFilter = {}) { return this.eventStore.list(filter); }
+  eventIndex() { return this.eventStore.index(); }
+  eventDetail(id: number) { return this.eventStore.detail(id); }
+
+  modelAliases(): Array<{ profileId: string; alias: string }> {
+    return this.db.prepare("SELECT profile_id AS profileId,alias FROM model_aliases ORDER BY alias").all() as Array<{ profileId: string; alias: string }>;
+  }
+  addModelAlias(profileId: string, alias: string): void {
+    const normalized = alias.normalize("NFKC").trim().toLowerCase();
+    const existing = this.db.prepare("SELECT profile_id FROM model_aliases WHERE normalized_alias=?").get(normalized) as { profile_id: string } | undefined;
+    if (existing && existing.profile_id !== profileId) throw bad(409, "ALIAS_CONFLICT", "这个别名已属于另一个模型。");
+    this.db.prepare("INSERT INTO model_aliases(profile_id,alias,normalized_alias) VALUES(?,?,?) ON CONFLICT(normalized_alias) DO NOTHING").run(profileId, alias, normalized);
+  }
+  removeModelAlias(profileId: string, alias: string): void {
+    this.db.prepare("DELETE FROM model_aliases WHERE profile_id=? AND normalized_alias=?").run(profileId, alias.normalize("NFKC").trim().toLowerCase());
+  }
+
+  stageReview(source: SourceDef, after: CleanedSet, at: string, meta: { hash: string; rawPath: string }, reasons: string[]) {
+    return this.reviewStore.stage(source, this.snapshot(source), after, at, meta.hash, meta.rawPath, reasons);
+  }
+  reviews(status: ReviewStatus | "all", limit = 30, offset = 0) { return this.reviewStore.list(status, limit, offset); }
+  review(id: number) { return this.reviewStore.get(id); }
+
+  resolveReview(id: number, action: "accept" | "ignore", at: string): void {
+    const item = this.reviewStore.get(id);
+    if (!item) throw bad(404, "REVIEW_NOT_FOUND", "没有这条核验记录。");
+    if (item.review.status !== "pending") throw bad(409, "REVIEW_RESOLVED", "该记录已处理或已被新快照替代，请刷新。");
+    const source = sourceById(item.review.sourceId)!;
+    if (action === "accept" && snapshotFingerprint(this.snapshot(source)) !== item.baseFingerprint) throw bad(409, "REVIEW_STALE", "当前数据已更新，请刷新并核对最新快照。");
+    this.db.exec("SAVEPOINT resolve_review");
+    try {
+      if (action === "accept") {
+        const changed = this.replace(source, item.after, item.review.createdAt);
+        this.recordRun({ sourceId: source.id, status: "ok", startedAt: item.review.createdAt, httpStatus: 200, error: "已人工确认该次采集结果", bytes: 0, hash: item.hash, rawPath: item.rawPath, extracted: item.after.rows.length, cleaned: item.after.rows.length, stored: item.after.rows.length, changed, rejected: item.after.rejected.length, reasons: {}, llmDrafts: 0, llmKept: 0, llmDropped: 0, durationMs: 0 }, item.after.rejected);
+      }
+      this.reviewStore.resolve(id, action === "accept" ? "accepted" : "ignored", at);
+      this.db.exec("RELEASE resolve_review");
+    } catch (error) { this.db.exec("ROLLBACK TO resolve_review; RELEASE resolve_review"); throw error; }
+  }
+
+  changesPage(limit = 30, offset = 0) {
+    const total = Number((this.db.prepare("SELECT COUNT(*) AS n FROM diffs").get() as { n: number }).n);
+    return { items: this.mapDiffs(this.db.prepare("SELECT * FROM diffs ORDER BY id DESC LIMIT ? OFFSET ?").all(limit, offset) as Raw[]), total, limit, offset };
+  }
+  changeDetail(id: number) {
+    const row = this.db.prepare("SELECT * FROM diffs WHERE id=?").get(id) as Raw | undefined;
+    return row ? { change: this.mapDiffs([row])[0], before: JSON.parse(text(row.before_json) || "null") as Record<string, unknown> | null, after: JSON.parse(text(row.after_json) || "null") as Record<string, unknown> | null } : null;
+  }
+  reviewChange(id: number, status: DiffView["reviewStatus"]): void {
+    if (!this.db.prepare("UPDATE diffs SET review_status=? WHERE id=?").run(status, id).changes) throw bad(404, "CHANGE_NOT_FOUND", "没有这条变化记录。");
   }
 
   /** 这一栏成功跑过的最多次数。只有 1 次时，差分还是基线。 */
@@ -409,24 +499,24 @@ export class LedgerStore {
 
   changesOn(day: string, column?: ColumnKind): number {
     const row = column
-      ? this.db.prepare("SELECT COUNT(*) AS n FROM diffs WHERE column_kind = ? AND fetched_at LIKE ?").get(column, `${day}%`)
-      : this.db.prepare("SELECT COUNT(*) AS n FROM diffs WHERE fetched_at LIKE ?").get(`${day}%`);
+      ? this.db.prepare("SELECT COUNT(*) AS n FROM diffs WHERE review_status <> 'ignored' AND column_kind = ? AND fetched_at >= ? AND fetched_at < ?").get(column, day, day + "~")
+      : this.db.prepare("SELECT COUNT(*) AS n FROM diffs WHERE review_status <> 'ignored' AND fetched_at >= ? AND fetched_at < ?").get(day, day + "~");
     return Number((row as { n: number }).n);
   }
 
   diffs(limit: number): DiffView[] {
-    return this.mapDiffs(this.db.prepare("SELECT * FROM diffs ORDER BY id DESC LIMIT ?").all(limit) as Raw[]);
+    return this.mapDiffs(this.db.prepare("SELECT * FROM diffs WHERE review_status <> 'ignored' ORDER BY id DESC LIMIT ?").all(limit) as Raw[]);
   }
 
   diffsOn(day: string, column?: ColumnKind, limit = 500): DiffView[] {
     const rows = column
-      ? this.db.prepare("SELECT * FROM diffs WHERE fetched_at LIKE ? AND column_kind = ? ORDER BY id DESC LIMIT ?").all(`${day}%`, column, limit)
-      : this.db.prepare("SELECT * FROM diffs WHERE fetched_at LIKE ? ORDER BY id DESC LIMIT ?").all(`${day}%`, limit);
+      ? this.db.prepare("SELECT * FROM diffs WHERE review_status <> 'ignored' AND fetched_at >= ? AND fetched_at < ? AND column_kind = ? ORDER BY id DESC LIMIT ?").all(day, day + "~", column, limit)
+      : this.db.prepare("SELECT * FROM diffs WHERE review_status <> 'ignored' AND fetched_at >= ? AND fetched_at < ? ORDER BY id DESC LIMIT ?").all(day, day + "~", limit);
     return this.mapDiffs(rows as Raw[]);
   }
 
   highlightsOn(day: string): DiffView[] {
-    return this.mapDiffs(this.db.prepare("SELECT * FROM diffs WHERE fetched_at LIKE ? ORDER BY CASE field WHEN '价格' THEN 3 WHEN '状态' THEN 2 WHEN 'row' THEN 0 ELSE 1 END DESC, id DESC LIMIT 6").all(`${day}%`) as Raw[]);
+    return this.mapDiffs(this.db.prepare("SELECT * FROM diffs WHERE review_status <> 'ignored' AND fetched_at >= ? AND fetched_at < ? ORDER BY CASE field WHEN '价格' THEN 3 WHEN '状态' THEN 2 WHEN 'row' THEN 0 ELSE 1 END DESC, id DESC LIMIT 6").all(day, day + "~") as Raw[]);
   }
 
   latestDiffId(): number {
@@ -439,7 +529,7 @@ export class LedgerStore {
   }
 
   diffsAfter(id: number): DiffView[] {
-    return this.mapDiffs(this.db.prepare("SELECT * FROM diffs WHERE id > ? ORDER BY id").all(id) as Raw[]);
+    return this.mapDiffs(this.db.prepare("SELECT * FROM diffs WHERE review_status <> 'ignored' AND id > ? ORDER BY id").all(id) as Raw[]);
   }
 
   private mapDiffs(rows: Raw[]): DiffView[] {
@@ -454,6 +544,7 @@ export class LedgerStore {
       oldValue: text(row.old_value),
       newValue: text(row.new_value),
       fetchedAt: text(row.fetched_at),
+      reviewStatus: row.review_status === "confirmed" || row.review_status === "ignored" ? row.review_status : "unreviewed",
     }));
   }
 
