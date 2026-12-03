@@ -53,7 +53,7 @@ export function DigestsPage() {
     {notice ? <p className="action-notice" role="status">{notice}</p> : null}
     <div className="desk-body">
       <aside className="desk-side" style={{ width: 220 }}><div className="archive"><h2>日期</h2>{entries.map((entry) => <button type="button" key={entry.day} className={day === entry.day ? "archive-row on" : "archive-row"} onClick={() => setDay(entry.day)}><span>{entry.day}</span><em>{Math.max(1, Math.ceil(entry.bytes / 1024))} KB</em></button>)}</div></aside>
-      <main className="desk-main ledger-main">
+      <main id="main-content" tabIndex={-1} className="desk-main ledger-main">
         <p className="ledger-note">在各栏目打开“生成本地简报”后，采集结束会将该栏目本轮变化追加到当天简报。同一天可能包含多轮记录；这里可查看、复制和下载，不会发送到邮箱或其他应用。</p>
         {day ? <p className="digest-meta">最后更新 {clock(entries.find((entry) => entry.day === day)?.updatedAt ?? "")}</p> : null}
         {text ? <pre className="digest-content" tabIndex={0}>{text}</pre> : <p className="ledger-empty">{loading || day && !error ? "正在读取简报…" : "还没有简报。先在栏目页打开“生成本地简报”，再进行一次采集。"}</p>}

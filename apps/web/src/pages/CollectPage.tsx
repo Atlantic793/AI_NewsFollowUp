@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { request } from "../api";
+import { LedgerDetail } from "../components/LedgerDetail";
 import { retryNetworkFailures, startRun } from "../run";
 import { COLUMN_TITLES, clock, duration, runNote, statusName, type Kind, type RunState, type SourceView } from "../types";
 
@@ -44,6 +45,7 @@ export function CollectPage() {
   const sourcesInFlight = useRef(false);
   const refreshQueued = useRef(false);
   const mounted = useRef(false);
+  const detailDialog = useRef<HTMLDialogElement>(null);
 
   function load() {
     if (sourcesInFlight.current) { refreshQueued.current = true; return; }
@@ -100,7 +102,10 @@ export function CollectPage() {
   useEffect(() => {
     if (!focus) return;
     const controller = new AbortController();
-    request<{ rejects: Reject[] }>(`/api/ledger/sources/${focus}/rejects`, { signal: controller.signal }).then((body) => setRejects(body.rejects)).catch(() => { if (!controller.signal.aborted) setRejects([]); });
+    setRejects([]);
+    request<{ rejects: Reject[] }>(`/api/ledger/sources/${focus}/rejects`, { signal: controller.signal }).then((body) => {
+      if (!controller.signal.aborted) setRejects(body.rejects);
+    }).catch(() => { if (!controller.signal.aborted) setRejects([]); });
     return () => controller.abort();
   }, [focus, runKey]);
 
@@ -142,17 +147,22 @@ export function CollectPage() {
           {running ? `正在跑 ${run.done}/${run.total}${run.current ? ` · ${run.current}` : ""}` : `入库 ${count("ok")} · 没抽出 ${count("没抽出")} · 跳过 ${count("skipped")} · 失败 ${count("failed")}`}
         </span>
         <div className="desk-top-gap" />
-        <Link to="/digests">查看简报</Link>
+        <Link className="desk-shortcut" to="/digests">查看简报</Link>
         <button className="secondary-button" type="button" disabled={running || retryCount === 0} onClick={() => void start(undefined, true)}>只重试网络失败（{retryCount}）</button>
         <button className="desk-go" type="button" disabled={running} onClick={() => void start()}>再跑一轮</button>
       </header>
-      {error || run.error ? <p className="ledger-error">{error || run.error}</p> : null}
+      {error || run.error ? <p className="ledger-error" role="alert">{error || run.error}</p> : null}
       <div className="desk-body">
         <aside className="desk-side" style={{ width: 170 }}>
+          <label className="ledger-source-select">栏目
+            <select value={filter} onChange={(event) => setFilter(event.target.value as Kind | "all")}>
+              {FILTERS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>
+          </label>
           <div className="archive">
             <h2>栏目</h2>
             {FILTERS.map((item) => (
-              <button key={item.id} className={filter === item.id ? "archive-row on" : "archive-row"} type="button" onClick={() => setFilter(item.id)}>
+              <button key={item.id} className={filter === item.id ? "archive-row on" : "archive-row"} type="button" aria-pressed={filter === item.id} onClick={() => setFilter(item.id)}>
                 <span>{item.label}</span>
                 <em>{sources.filter((source) => item.id === "all" || source.column === item.id).length}</em>
               </button>
@@ -160,37 +170,44 @@ export function CollectPage() {
           </div>
         </aside>
         <div className="desk-split" />
-        <main className="desk-main ledger-main">
+        <main id="main-content" tabIndex={-1} className="desk-main ledger-main">
           <div className="ledger-sheet">
             <div className="ledger-tools">
               <label><input type="checkbox" checked={onlyIssues} onChange={(event) => setOnlyIssues(event.target.checked)} />只看异常来源</label>
               <span className="ledger-count">{run.startedAt ? `${run.state === "running" ? "本轮开始" : "上一轮开始"} ${clock(run.startedAt)} · ${run.state === "running" ? "采集中" : `耗时 ${duration(run.durationMs)}`}` : "尚未从本次服务启动后发起采集"}</span>
             </div>
+            <p className="ledger-caption" id="collect-table-hint">选择来源查看采集详情。表格较宽时可横向滚动。</p>
+            <div className="ledger-table-scroll" role="region" aria-label="来源采集结果" aria-describedby="collect-table-hint" tabIndex={0}>
             <table className="collect-table">
               <thead>
-                <tr><th>来源</th><th>抓取</th><th>抽取</th><th>清洗后</th><th>丢弃</th><th>入库</th><th>变化</th><th>结果</th><th>最近尝试</th><th>最后成功</th><th>耗时</th></tr>
+                <tr><th>来源</th><th>结果</th><th>最后成功</th><th>最近尝试</th><th>耗时</th><th>抓取</th><th>抽取</th><th>清洗后</th><th>丢弃</th><th>入库</th><th>变化</th></tr>
               </thead>
               <tbody>
                 {visible.map((source) => {
                   const last = source.run;
                   return (
-                    <tr key={source.id} className={source.id === current?.id ? "on" : ""} onClick={() => setFocus(source.id)}>
-                      <td><span className="source-name"><b>{source.vendor}</b>{source.label}</span></td>
+                    <tr key={source.id} className={source.id === current?.id ? "on" : ""} onClick={(event) => {
+                      event.currentTarget.querySelector("button")?.focus({ preventScroll: true });
+                      setFocus(source.id);
+                      detailDialog.current?.showModal();
+                    }}>
+                      <td><button type="button" className="source-name collect-source-button" aria-label={`查看 ${source.vendor} ${source.label} 的采集详情`}><b>{source.vendor}</b>{source.label}</button></td>
+                      <td className={last && last.status !== "ok" ? "bad" : ""}>{statusName(last, source.enabled)}</td>
+                      <td className="num">{clock(source.lastSuccessAt)}</td>
+                      <td className="num">{last ? clock(last.startedAt) : "—"}</td>
+                      <td className="num">{duration(last?.durationMs)}</td>
                       <td className="num">{last?.httpStatus ? `${last.httpStatus} · ${bytes(last.bytes)}` : "—"}</td>
                       <td className="num">{last ? last.extracted : "—"}</td>
                       <td className="num">{last ? last.cleaned : "—"}</td>
                       <td className="num">{last ? last.rejected : "—"}</td>
                       <td className="num">{last ? last.stored : "—"}</td>
                       <td className="num">{last ? last.changed : "—"}</td>
-                      <td className={last && last.status !== "ok" ? "bad" : ""}>{statusName(last, source.enabled)}</td>
-                      <td className="num">{last ? clock(last.startedAt) : "—"}</td>
-                      <td className="num">{clock(source.lastSuccessAt)}</td>
-                      <td className="num">{duration(last?.durationMs)}</td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
+            </div>
             {onlyIssues && visible.length === 0 ? <p className="ledger-empty">当前栏目没有已记录的异常来源。</p> : null}
             <div className="collect-skip">
               <h3>不抓的页面</h3>
@@ -199,9 +216,7 @@ export function CollectPage() {
           </div>
         </main>
         <div className="desk-split" />
-        <aside className="desk-pane" style={{ width: 400 }}>
-          <div className="excerpt">
-            <h2>这一页</h2>
+        <LedgerDetail title="来源采集详情" width={400} dialog={detailDialog}>
             {current ? (
               <>
                 <p className="excerpt-title">{current.vendor} · {current.label}</p>
@@ -234,10 +249,11 @@ export function CollectPage() {
                   {current.run?.httpStatus ? <a href={`/api/ledger/sources/${current.id}/raw`} target="_blank" rel="noreferrer">看原始响应</a> : null}
                   {current.run?.status === "ok" ? <Link to={`/columns/${current.column}`}>看入库的行</Link> : null}
                 </div>
+                {running ? <p className="ledger-detail-feedback" role="status">正在采集 {run.done}/{run.total}{run.current ? ` · ${run.current}` : ""}</p> : null}
+                {error || run.error ? <p className="ledger-detail-error" role="alert">{error || run.error}</p> : null}
               </>
             ) : <p>没有来源。</p>}
-          </div>
-        </aside>
+        </LedgerDetail>
       </div>
     </div>
   );

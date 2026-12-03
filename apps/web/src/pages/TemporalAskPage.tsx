@@ -25,6 +25,7 @@ export function TemporalAskPage() {
   const controller = useRef<AbortController | null>(null);
   const sequence = useRef(0);
   const dialog = useRef<HTMLDialogElement>(null);
+  const resultRegion = useRef<HTMLDivElement>(null);
   const answerId = params.get("answer") || "";
 
   useEffect(() => {
@@ -45,6 +46,7 @@ export function TemporalAskPage() {
     return () => abort.abort();
   }, [answerId]);
   useEffect(() => () => { controller.current?.abort(); sequence.current++; }, []);
+  useEffect(() => { if (result) resultRegion.current?.focus(); }, [result]);
 
   async function ask(event: FormEvent) {
     event.preventDefault();
@@ -70,28 +72,43 @@ export function TemporalAskPage() {
 
   return <div className="temporal-page"><InsightLayout title="历史问答" intro="把分散在不同文档和时期的信息放在一起，查看变化、条件与原文依据。">
     {status?.demoData ? <p className="temporal-notice">当前使用独立的虚构演示数据。model-a、价格、限制与日期均为测试场景，不代表厂商事实。</p> : null}
+    {status && !status.generationConfigured ? <p className="temporal-notice">生成模型尚未配置。本次查询可返回历史事实和原文。</p> : null}
     <form id="temporal-question" className="temporal-question" onSubmit={(event) => void ask(event)}>
       <label htmlFor="temporal-query">想了解什么历史变化？</label>
-      <div className="temporal-question-row"><textarea id="temporal-query" maxLength={800} value={query} onChange={(event) => setQuery(event.target.value)} rows={2} required /><button className="insight-primary" type="submit" disabled={busy || !status?.index.units}>{busy ? "正在查找并生成…" : "查找并回答"}</button>{busy ? <button type="button" className="secondary-button" onClick={cancel}>取消</button> : null}</div>
-      <div className="temporal-examples" aria-label="问题示例">{["这段时间的输入价格和调用限制有哪些变化，哪些已经生效？", "这段时间有哪些发布和功能更新？", "指定日期记录的输入价格是多少？"].map((text) => <button type="button" key={text} onClick={() => setQuery(text)}>{text}</button>)}</div>
+      <textarea id="temporal-query" maxLength={800} value={query} onChange={(event) => setQuery(event.target.value)} rows={2} required />
+      <details className="temporal-examples"><summary>问题示例</summary>
+        <div>{["这段时间的输入价格和调用限制有哪些变化，哪些已经生效？", "这段时间有哪些发布和功能更新？", "指定日期记录的输入价格是多少？"].map((text) => <button type="button" key={text} onClick={() => setQuery(text)}>{text}</button>)}</div>
+      </details>
+      <div className="temporal-filters">
+        <label>模型<select id="temporal-model" aria-label="选择模型" value={modelId} onChange={(e) => setModelId(e.target.value)}><option value="">从问题识别／选择模型</option>{status?.models.map((m) => <option key={m.id} value={m.id}>{m.vendor} · {m.name}</option>)}</select></label>
+        <label>开始日期<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} required /></label>
+        <label>结束日期<input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} required /></label>
+      </div>
+      <details className="temporal-advanced"><summary>状态日期与时间依据</summary>
+        <div className="temporal-filters">
+          <div>
+            <label>查看哪天的状态<input type="date" value={stateAt} min={from} max={to} aria-describedby="temporal-state-help" onChange={(e) => setStateAt(e.target.value)} onInvalid={(event) => {
+              const disclosure = event.currentTarget.closest("details");
+              if (disclosure) disclosure.open = true;
+            }} /></label>
+            <small id="temporal-state-help">留空使用结束日期</small>
+          </div>
+          <label>时间依据<select value={basis} onChange={(e) => setBasis(e.target.value as typeof basis)}><option value="observed">按系统观测记录</option><option value="published">按公告发布日期</option><option value="valid">按原文明示的生效安排</option></select></label>
+        </div>
+        <p>日期按北京时间解释。用目前保存的资料回看历史，观测间隔与未知生效时间会在结果中说明。</p>
+      </details>
+      <div className="temporal-submit">
+        <button className="insight-primary" type="submit" disabled={busy || !status?.index.units}>{busy ? "正在查找…" : status?.generationConfigured ? "查找并回答" : "查找历史证据"}</button>
+        {busy ? <button type="button" className="secondary-button" onClick={cancel}>取消</button> : null}
+        {status ? <span>已索引 {status.index.documents} 份文档，{status.index.observations} 条历史证据</span> : null}
+      </div>
     </form>
     {error ? <p className="insight-error" role="alert">{error}</p> : null}
-    {status && !status.generationConfigured ? <p className="temporal-notice">生成模型尚未配置，查询可返回历史事实和原文；配置项目的模型服务后即可生成综合回答。</p> : null}
     <div className="temporal-workbench">
-      <aside className="temporal-filters" aria-label="问答条件">
-        <h2>对象与时间</h2>
-        <label>模型<select form="temporal-question" aria-label="选择模型" value={modelId} onChange={(e) => setModelId(e.target.value)}><option value="">从问题识别／选择模型</option>{status?.models.map((m) => <option key={m.id} value={m.id}>{m.vendor} · {m.name}</option>)}</select></label>
-        <label>开始日期<input form="temporal-question" type="date" value={from} onChange={(e) => setFrom(e.target.value)} required /></label>
-        <label>结束日期<input form="temporal-question" type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} required /></label>
-        <label>查看哪天的状态<input form="temporal-question" type="date" value={stateAt} min={from} max={to} onChange={(e) => setStateAt(e.target.value)} /><small>留空使用结束日期</small></label>
-        <label>时间依据<select form="temporal-question" value={basis} onChange={(e) => setBasis(e.target.value as typeof basis)}><option value="observed">按系统观测记录</option><option value="published">按公告发布日期</option><option value="valid">按原文明示的生效安排</option></select></label>
-        <p>日期按北京时间解释。用目前保存的资料回看历史；观测间隔与未知生效时间会在结果中说明。</p>
-        {status ? <p className="temporal-index">已索引 {status.index.documents} 份文档，{status.index.observations} 条历史证据。</p> : null}
-      </aside>
-      <div className="temporal-analysis" aria-live="polite" aria-busy={busy}>
-        {!status ? <p className="insight-empty">正在读取历史证据索引…</p> : !status.index.units ? <section className="insight-panel"><h2>还没有可查询的历史资料</h2><p>先采集模型报价与官方动态，成功保存的记录会自动加入历史证据索引。</p><Link to="/collect">前往采集</Link></section> : null}
+      <div className="temporal-analysis" ref={resultRegion} role="region" aria-label="查询结果" tabIndex={-1} aria-live="polite" aria-busy={busy}>
+        {!status && !error ? <p className="insight-empty" role="status">正在读取历史证据索引…</p> : status && !status.index.units ? <section className="insight-panel"><h2>还没有可查询的历史资料</h2><p>先采集模型报价与官方动态，成功保存的记录会自动加入历史证据索引。</p><Link to="/collect">前往采集</Link></section> : null}
         {busy ? <p className="insight-empty" role="status">正在检索历史资料并生成带引用的回答，完成后会显示所用证据。</p> : null}
-        {result?.status === "needs_clarification" ? <section className="insight-panel"><h2>先确定模型</h2><p>{result.message}</p><div className="temporal-choices">{result.candidates.map((m) => <button type="button" className="secondary-button" key={m.id} onClick={() => setModelId(m.id)}>{m.vendor} · {m.name}</button>)}</div><p className="insight-muted">选好后点击“查找并回答”。</p></section> : null}
+        {result?.status === "needs_clarification" ? <section className="insight-panel"><h2>先确定模型</h2><p>{result.message}</p><div className="temporal-choices">{result.candidates.map((m) => <button type="button" className="secondary-button" key={m.id} onClick={() => { setModelId(m.id); document.getElementById("temporal-model")?.focus(); }}>{m.vendor} · {m.name}</button>)}</div></section> : null}
         {!result && !busy && status?.index.units ? <section className="insight-panel temporal-welcome"><h2>选定模型与时期，查看多份资料中的变化</h2><p>可以同时询问价格、调用限制和更新安排。回答中的每项结论都能打开对应历史原文。</p></section> : null}
         {answer ? <>
           <section className="insight-panel temporal-answer">
@@ -108,7 +125,7 @@ export function TemporalAskPage() {
       </div>
       <aside className="temporal-evidence-panel" aria-label="历史原文依据"><h2>原文依据</h2>{evidence ? <EvidenceBody evidence={evidence} quotes={quoted} /> : <p>点击回答引用或历史记录，在这里查看对应版本的原文。</p>}</aside>
     </div>
-    <dialog className="temporal-evidence-dialog" ref={dialog}><div className="temporal-dialog-head"><h2>原文依据</h2><button type="button" className="secondary-button" onClick={() => dialog.current?.close()}>关闭</button></div>{evidence ? <EvidenceBody evidence={evidence} quotes={quoted} /> : null}</dialog>
+    <dialog className="temporal-evidence-dialog" ref={dialog} aria-labelledby="temporal-evidence-title"><div className="temporal-dialog-head"><h2 id="temporal-evidence-title">原文依据</h2><button type="button" className="secondary-button" onClick={() => dialog.current?.close()}>关闭</button></div>{evidence ? <EvidenceBody evidence={evidence} quotes={quoted} /> : null}</dialog>
   </InsightLayout></div>;
 }
 

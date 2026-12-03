@@ -14,25 +14,28 @@ import { ModelDetailPage } from "./pages/ModelDetailPage";
 import { ReviewsPage } from "./pages/ReviewsPage";
 import { EventLibraryPage } from "./pages/EventLibraryPage";
 import { TemporalAskPage } from "./pages/TemporalAskPage";
+import { SiteLayout } from "./components/SiteLayout";
 import "./styles.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/columns/:kind" element={<ColumnPage />} />
-        <Route path="/watch" element={<WatchPage />} />
-        <Route path="/collect" element={<CollectPage />} />
-        <Route path="/digests" element={<DigestsPage />} />
-        <Route path="/costs" element={<CostsPage />} />
-        <Route path="/history" element={<HistoryPage />} />
-        <Route path="/events" element={<EventsPage />} />
-        <Route path="/models" element={<ModelsPage />} />
-        <Route path="/models/:id" element={<ModelDetailPage />} />
-        <Route path="/reviews" element={<ReviewsPage />} />
-        <Route path="/library" element={<EventLibraryPage />} />
-        <Route path="/ask" element={<TemporalAskPage />} />
+        <Route element={<SiteLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/columns/:kind" element={<ColumnPage />} />
+          <Route path="/watch" element={<WatchPage />} />
+          <Route path="/collect" element={<CollectPage />} />
+          <Route path="/digests" element={<DigestsPage />} />
+          <Route path="/costs" element={<CostsPage />} />
+          <Route path="/history" element={<HistoryPage />} />
+          <Route path="/events" element={<EventsPage />} />
+          <Route path="/models" element={<ModelsPage />} />
+          <Route path="/models/:id" element={<ModelDetailPage />} />
+          <Route path="/reviews" element={<ReviewsPage />} />
+          <Route path="/library" element={<EventLibraryPage />} />
+          <Route path="/ask" element={<TemporalAskPage />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   </StrictMode>,

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { request } from "../api";
 import { HighlightedExcerpt, briefLabel, originLabel, type EvidenceField } from "../components/Evidence";
+import { LedgerDetail } from "../components/LedgerDetail";
 import { EMPTY_PRICE_FILTERS, cacheOf, contextOf, filterPrices, priceGroup, priceIn, regionOf, sortPrices, type PriceFilters } from "../price-tools";
 import { startRun, waitRun } from "../run";
 import {
@@ -75,6 +76,7 @@ export function ColumnPage() {
   const dataRequestId = useRef(0);
   const dataController = useRef<AbortController | null>(null);
   const runController = useRef<AbortController | null>(null);
+  const detailDialog = useRef<HTMLDialogElement>(null);
   const [data, setData] = useState<ColumnBody | null>(null);
   const [focus, setFocus] = useState("");
   const [facet, setFacet] = useState("all");
@@ -84,6 +86,7 @@ export function ColumnPage() {
   const [busy, setBusy] = useState("");
   const [grouped, setGrouped] = useState(true);
   const [brief, setBrief] = useState<Brief | null>(null);
+  const [briefRowId, setBriefRowId] = useState<number | undefined>();
   const [briefBusy, setBriefBusy] = useState(false);
   const [priceFilters, setPriceFilters] = useState<PriceFilters>({ ...EMPTY_PRICE_FILTERS });
   const [currency, setCurrency] = useState<"cny" | "original">("cny");
@@ -169,6 +172,12 @@ export function ColumnPage() {
   const source = data?.sources.find((item) => item.id === focus) ?? null;
   const sourceOf = (id: string) => data?.sources.find((item) => item.id === id);
   const diffs = (data?.diffs ?? []).filter((diff) => !focus || diff.sourceId === focus);
+  const activePriceFilters = Object.values(priceFilters).filter(Boolean).length + Number(order !== "default");
+
+  function selectSource(id: string) {
+    setFocus(id);
+    setRowId(null);
+  }
 
   async function follow(name: string) {
     setWatchBusy(name);
@@ -185,6 +194,7 @@ export function ColumnPage() {
     setRowId(item.id);
     setEvidenceIndex(0);
     setFieldKey(({ "价格": "price", "日期": "date", "分数": "score", "票数": "votes", "单位": "unit", "条件": "condition", "额度与重置": "quota", "产品": "product", "模型": "model", "名次": "rank", "标题": "title" } as Record<string, string>)[head] ?? "");
+    detailDialog.current?.showModal();
   }
 
   async function summarize(rowId?: number) {
@@ -192,6 +202,8 @@ export function ColumnPage() {
     const text = item?.title ?? query;
     if (!text.trim()) return;
     setBriefBusy(true);
+    setBrief(null);
+    setBriefRowId(rowId);
     setError("");
     try {
       setBrief(await request<Brief>(`/api/ledger/column/${column}/brief`, {
@@ -210,28 +222,34 @@ export function ColumnPage() {
       <header className="desk-top">
         <Link className="desk-back" to="/" aria-label="回到首页">←</Link>
         <h1 className="desk-title">{COLUMN_TITLES[column]}</h1>
-        <span className="desk-status">{data?.baseline && (data?.changes ?? 0) === 0 ? "基线，还没有上一轮可比" : `今日 ${data?.changes ?? 0} 处变化`}</span>
+        <span className="desk-status">{data ? data.baseline && !data.changes ? "基线，还没有上一轮可比" : `今日 ${data.changes} 处变化` : error ? "栏目读取失败" : "正在读取栏目…"}</span>
         <div className="desk-top-gap" />
-        <Link to="/watch">定制追踪</Link>
-        <Link to="/digests">查看简报</Link>
+        <Link className="desk-shortcut" to="/watch">定制追踪</Link>
+        <Link className="desk-shortcut" to="/digests">查看简报</Link>
         <button className="desk-go" type="button" disabled={Boolean(busy)} onClick={() => void run()}>{busy || "立即抓取"}</button>
         <label className="desk-morning">
           生成本地简报
           <button className={data?.push ? "desk-switch on" : "desk-switch"} type="button" role="switch" aria-label="生成本地简报" aria-checked={Boolean(data?.push)} title="采集后追加当天简报，可查看、复制和下载" onClick={() => void togglePush()}><i /></button>
         </label>
       </header>
-      {error ? <p className="ledger-error">{error}</p> : null}
+      {error ? <p className="ledger-error" role="alert">{error}</p> : null}
       {notice ? <p className="action-notice" role="status">{notice}</p> : null}
       <div className="desk-body">
         <aside className="desk-side" style={{ width: 210 }}>
+          <label className="ledger-source-select">来源
+            <select value={focus} onChange={(event) => selectSource(event.target.value)}>
+              <option value="">全部来源 · {shape.items.length} 行</option>
+              {(data?.sources ?? []).map((item) => <option value={item.id} key={item.id}>{item.vendor} · {item.label} · {statusName(item.run, item.enabled)}</option>)}
+            </select>
+          </label>
           <div className="archive">
             <h2>来源</h2>
-            <button className={focus === "" ? "archive-row on" : "archive-row"} type="button" onClick={() => { setFocus(""); setRowId(null); }}>
+            <button className={focus === "" ? "archive-row on" : "archive-row"} type="button" aria-pressed={!focus} onClick={() => selectSource("")}>
               <span>全部来源</span>
               <em>{shape.items.length} 行</em>
             </button>
             {(data?.sources ?? []).map((item) => (
-              <button key={item.id} className={item.id === focus ? "archive-row on" : "archive-row"} type="button" onClick={() => { setFocus(item.id); setRowId(null); }}>
+              <button key={item.id} className={item.id === focus ? "archive-row on" : "archive-row"} type="button" aria-pressed={item.id === focus} onClick={() => selectSource(item.id)}>
                 <span className="source-name"><b>{item.vendor}</b>{item.label}</span>
                 <em className={item.run && item.run.status !== "ok" ? "warn" : ""}>{statusName(item.run, item.enabled)}</em>
               </button>
@@ -239,23 +257,25 @@ export function ColumnPage() {
           </div>
         </aside>
         <div className="desk-split" />
-        <main className="desk-main ledger-main">
+        <main id="main-content" tabIndex={-1} className="desk-main ledger-main">
           <div className="ledger-sheet">
             <div className="ledger-tools">
               <input value={query} onChange={(event) => { setQuery(event.target.value); setBrief(null); }} placeholder="搜模型、产品、标题" aria-label="搜索" />
               <button type="button" disabled={briefBusy || !query.trim()} onClick={() => void summarize()}>{briefBusy ? "概括中" : "概括"}</button>
-              {column === "price" ? <button type="button" disabled={order !== "default"} className={grouped && order === "default" ? "on" : ""} onClick={() => setGrouped((value) => !value)}>{grouped && order === "default" ? "按产品" : "每一格"}</button> : null}
-              <button type="button" className={showChanges ? "on" : ""} onClick={() => setShowChanges((value) => !value)}>今日变化（{data?.changes ?? 0}）</button>
+              {column === "price" ? <button type="button" disabled={order !== "default"} className={grouped && order === "default" ? "on" : ""} aria-pressed={grouped && order === "default"} onClick={() => setGrouped((value) => !value)}>按产品合并</button> : null}
+              <button type="button" className={showChanges ? "on" : ""} aria-expanded={showChanges} onClick={() => setShowChanges((value) => !value)}>今日变化{data ? `（${data.changes}）` : ""}</button>
               {shape.facets.length > 0 ? (
                 <div className="ledger-facets">
                   {[{ id: "all", label: "全部" }, ...shape.facets].map((item) => (
-                    <button key={item.id} type="button" className={facet === item.id ? "on" : ""} onClick={() => setFacet(item.id)}>{item.label}</button>
+                    <button key={item.id} type="button" className={facet === item.id ? "on" : ""} aria-pressed={facet === item.id} onClick={() => setFacet(item.id)}>{item.label}</button>
                   ))}
                 </div>
               ) : null}
               <span className="ledger-count">{items.length} 行</span>
             </div>
-            {column === "price" ? <div className="price-filters">
+            {column === "price" ? <details className="price-filter-panel">
+              <summary>价格筛选与排序{activePriceFilters ? `（${activePriceFilters} 项已用）` : ""}<span>{currency === "cny" ? "人民币" : "官网原币种"}</span></summary>
+              <div className="price-filters">
               <PriceSelect label="地域" value={priceFilters.region} values={priceRows.map(regionOf)} onChange={(region) => setPriceFilters((current) => ({ ...current, region }))} />
               <PriceSelect label="上下文" value={priceFilters.context} values={priceRows.map(contextOf)} onChange={(context) => setPriceFilters((current) => ({ ...current, context }))} />
               <PriceSelect label="缓存" value={priceFilters.cache} values={priceRows.map(cacheOf)} onChange={(cache) => setPriceFilters((current) => ({ ...current, cache }))} />
@@ -265,19 +285,15 @@ export function ColumnPage() {
               <label>币种<select aria-label="币种" value={currency} onChange={(event) => setCurrency(event.target.value as "cny" | "original")}><option value="cny">人民币</option><option value="original">官网原币种</option></select></label>
               <label>价格排序<select aria-label="价格排序" value={order} onChange={(event) => setOrder(event.target.value)}><option value="default">来源顺序</option><option value="asc">价格从低到高</option><option value="desc">价格从高到低</option></select></label>
               <button className="secondary-button" type="button" onClick={() => { setPriceFilters({ ...EMPTY_PRICE_FILTERS }); setOrder("default"); }}>重置筛选</button>
-            </div> : null}
+              </div>
+              <p className="ledger-note">{currency === "cny" ? `按固定展示汇率 1 美元 = ${data?.usdToCny ?? 7.2} 元换算。` : "当前显示官网原币种。"}地域与上下文按页面已注明的条件筛选；“未注明”表示当前报价行没有记录。{order !== "default" ? `当前按计价项、单位和币种分成 ${new Set((filteredRows as PriceView[]).map(priceGroup)).size} 组，各组内排序；未标价排在末尾。排序时显示每一格。` : "先确认档位、计价项和单位，再比较价格。"}</p>
+            </details> : null}
             {showChanges ? <section className="column-changes" aria-label="今日变化">
               <h2>今日变化 · {source ? `${source.vendor} ${source.label}` : "全部来源"}</h2>
               {diffs.length ? <ul>{diffs.map((diff) => <li key={diff.id} id={`diff-${diff.id}`} className={params.get("diff") === String(diff.id) ? "selected-diff" : ""}><small>{diff.vendor} · {clock(diff.fetchedAt)}</small><button type="button" onClick={() => setQuery(diff.label)}>{diff.label}</button><span>{diffText(diff)}</span></li>)}</ul> : <p>今天没有记录到变化。首次成功采集只建立基线。</p>}
               {(data?.changes ?? 0) > (data?.diffs.length ?? 0) ? <p>此处显示最近 {data?.diffs.length} 处，更多变化可在当天简报中查看。</p> : null}
             </section> : null}
-            {brief ? <pre className="ledger-brief">{brief.mode === "llm" ? "模型概括" : "规则概括"} · {brief.hits} 行原文{brief.note ? `\n${brief.note}` : ""}\n{brief.text}</pre> : null}
-            {column === "price" ? <p className="ledger-note">{currency === "cny" ? `当前显示人民币，按固定展示汇率 1 美元 = ${data?.usdToCny ?? 7.2} 元换算。` : "当前显示官网原币种。"}地域与上下文按页面已注明的条件筛选；“未注明”表示当前报价行没有记录。{order !== "default" ? `当前按计价项、单位和币种分成 ${new Set((filteredRows as PriceView[]).map(priceGroup)).size} 组，各组内排序；未标价排在末尾。排序时显示每一格。` : "先确认档位、计价项和单位，再比较价格。"}</p> : null}
-            <p className="ledger-caption">点表格字段可在右侧核对原文。简报开关仅控制采集后生成本地文件。</p>
-            {column === "price" ? <p className="ledger-caption"><Link to="/costs">订阅体检与费用试算</Link> · <Link to={source ? `/history?sourceId=${encodeURIComponent(source.id)}` : "/history"}>查看价格历史时间线</Link></p> : null}
-            {column === "rank" ? <p className="ledger-caption"><Link to={source ? `/history?sourceId=${encodeURIComponent(source.id)}` : "/history"}>查看榜单历史时间线</Link></p> : null}
-            {column === "event" ? <p className="ledger-caption"><Link to="/events">按事件卡片查看，展开同一事件的全部来源</Link></p> : null}
-            {(data?.blocked ?? []).map((page) => <p key={page.label} className="ledger-note">{page.label}：{page.note}</p>)}
+            {brief && briefRowId === undefined ? <ColumnBrief brief={brief} /> : null}
             {column === "event" && facet === "cn_access" && items.length === 0 ? <p className="ledger-note">这些官网页面没有在同一句里同时写到中国大陆和注册、调用或付款，所以这里是空的。</p> : null}
             {source?.stale ? (
               <p className="ledger-note">本轮没有新的正文：{source.staleReason}。下面是上次成功的内容，抓取于 {clock(source.rowsFetchedAt ?? "")}。</p>
@@ -288,25 +304,32 @@ export function ColumnPage() {
               <p className="ledger-note">这一页还没有可显示的行。{source.fallbackNote} <button type="button" onClick={() => setFocus(source.fallbackId ?? "")}>改看 {source.fallbackId}</button></p>
             ) : null}
             {items.length > 0 ? (
+              <>
+              <p className="ledger-caption" id="column-table-hint">选择表格字段核对原文。表格较宽时可横向滚动。</p>
+              <div className="ledger-table-scroll" role="region" aria-label={COLUMN_TITLES[column]} aria-describedby="column-table-hint" tabIndex={0}>
               <table className={`${column}-table`}>
                 <thead><tr>{shape.heads.map((head) => <th key={head}>{head}</th>)}{column !== "event" ? <th>关注</th> : null}</tr></thead>
                 <tbody>
                   {items.map((item) => (
-                    <tr key={item.id} tabIndex={0} className={item.id === selected?.id ? "on" : ""} onClick={() => setRowId(item.id)} onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); selectRow(item, ""); } }}>
-                      {item.cells.map((cell, index) => <td key={index} onClick={() => selectRow(item, shape.heads[index] ?? "")}>{cell}</td>)}
+                    <tr key={item.id} tabIndex={0} className={item.id === selected?.id ? "on" : ""} onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); selectRow(item, ""); } }}>
+                      {item.cells.map((cell, index) => <td key={index} onClick={(event) => { event.currentTarget.parentElement?.focus({ preventScroll: true }); selectRow(item, shape.heads[index] ?? ""); }}>{cell}</td>)}
                       {column !== "event" ? <td><button className="follow-button" type="button" disabled={!item.watchName || Boolean(watchBusy) || data?.watches.includes(item.watchName)} onClick={(event) => { event.stopPropagation(); void follow(item.watchName); }}>{data?.watches.includes(item.watchName) ? "已关注" : watchBusy === item.watchName ? "关注中" : "关注"}</button></td> : null}
                     </tr>
                   ))}
                 </tbody>
               </table>
+              </div>
+              </>
             ) : null}
             {data && items.length === 0 ? <p className="shot-empty ledger-empty">{emptyText(source, shape.items.length > 0)}</p> : null}
+            {(data?.blocked ?? []).map((page) => <p key={page.label} className="ledger-note">{page.label}：{page.note}</p>)}
+            {column === "price" ? <p className="ledger-caption"><Link to="/costs">订阅体检与费用试算</Link> · <Link to={source ? `/history?sourceId=${encodeURIComponent(source.id)}` : "/history"}>查看价格历史时间线</Link></p> : null}
+            {column === "rank" ? <p className="ledger-caption"><Link to={source ? `/history?sourceId=${encodeURIComponent(source.id)}` : "/history"}>查看榜单历史时间线</Link></p> : null}
+            {column === "event" ? <p className="ledger-caption"><Link to="/events">按事件卡片查看，展开同一事件的全部来源</Link></p> : null}
           </div>
         </main>
         <div className="desk-split" />
-        <aside className="desk-pane" style={{ width: 340 }}>
-          <div className="excerpt">
-            <h2>原文片段</h2>
+        <LedgerDetail title="原文片段" width={340} dialog={detailDialog}>
             {selected ? (
               <>
                 <p className="excerpt-title">{selected.evidence.length > 1 ? `${selected.watchName} · ${evidence?.title ?? ""}` : selected.title}</p>
@@ -317,16 +340,21 @@ export function ColumnPage() {
                 <blockquote><HighlightedExcerpt text={evidence?.excerpt || "这一行没有留下原文片段。"} value={field?.value ?? ""} /></blockquote>
                 <p className="evidence-help">黄色标记为选中字段在片段中出现的原字或完整数字。翻译和单位归一可能改变写法，未标记时请结合整段核对。</p>
                 {selected.link ? <a href={selected.link} target="_blank" rel="noreferrer">打开原页面</a> : null}
-                <button type="button" disabled={briefBusy} onClick={() => void summarize(selected.id)}>概括这一段</button>
+                <button type="button" disabled={briefBusy} onClick={() => void summarize(selected.id)}>{briefBusy && briefRowId === selected.id ? "正在概括…" : "概括这一段"}</button>
+                {brief && briefRowId === selected.id ? <ColumnBrief brief={brief} /> : null}
+                {error && briefRowId === selected.id ? <p className="ledger-detail-error" role="alert">{error}</p> : null}
                 <p>来源：{sourceOf(selected.sourceId)?.vendor} · {sourceOf(selected.sourceId)?.label}</p>
                 <p>抓取于 {clock(selected.fetchedAt)}</p>
               </>
             ) : <p>点中间的一行，这里显示这一行在原页面里的那一段文字。</p>}
-          </div>
-        </aside>
+        </LedgerDetail>
       </div>
     </div>
   );
+}
+
+function ColumnBrief({ brief }: { brief: Brief }) {
+  return <pre className="ledger-brief" role="status">{brief.mode === "llm" ? "模型概括" : "规则概括"} · {brief.hits} 行原文{brief.note ? `\n${brief.note}` : ""}{`\n${brief.text}`}</pre>;
 }
 
 function emptyText(source: SourceView | null, hasRows: boolean): string {
@@ -377,13 +405,13 @@ function priceItem(row: PriceView, extra = ""): Shown {
     sourceId: row.sourceId,
     facet: row.kind,
     cells: [
-      <span key="v" className="nowrap">{row.vendor}</span>,
       <b key="p">{row.product}</b>,
+      <span key="m" className="num nowrap">{row.price}</span>,
+      <span key="u">{row.unit || "—"}</span>,
+      <span key="v" className="nowrap">{row.vendor}</span>,
       <span key="t" className="nowrap">{row.tier}</span>,
       row.metric,
       row.condition || "—",
-      <span key="m" className="num nowrap">{row.price}</span>,
-      <span key="u" className="nowrap">{row.unit || "—"}</span>,
       <span key="q" className="clip">{extra || [row.quota, row.reset].filter(Boolean).join("；") || "—"}</span>,
     ],
     search: `${row.vendor} ${row.product} ${row.metric} ${row.condition} ${row.tier} ${row.brief}`.toLocaleLowerCase(),
@@ -423,20 +451,20 @@ function shapeOf(kind: Kind, rows: unknown[], sources: SourceView[], groupPrices
   switch (kind) {
     case "price":
       return {
-        heads: ["厂商", "产品", "档位", "计价项", "条件", "价格", "单位", "额度与重置"],
+        heads: ["产品", "价格", "单位", "厂商", "档位", "计价项", "条件", "额度与重置"],
         facets: [{ id: "api", label: "API 按量" }, { id: "plan", label: "套餐" }],
         items: groupPrices ? groupPriceItems(rows as PriceView[]) : (rows as PriceView[]).map((row) => priceItem(row)),
       };
     case "rank":
       return {
-        heads: ["榜单", "名次", "模型", "机构", "分数", "票数", "榜单日期"],
+        heads: ["模型", "名次", "分数", "榜单", "机构", "票数", "榜单日期"],
         facets: [],
         items: (rows as RankView[]).map((row) => ({
           id: row.id,
           rowIds: [row.id],
           sourceId: row.sourceId,
           facet: "",
-          cells: [row.board, <span key="r" className="num">{row.basis === "sorted" ? `${row.rank}（按分数）` : row.rank}</span>, <b key="m">{row.model}</b>, row.org || "—", <span key="s" className="num">{row.score}</span>, row.votes || "—", row.boardDate || "页面未印日期"],
+          cells: [<b key="m">{row.model}</b>, <span key="r" className="num">{row.basis === "sorted" ? `${row.rank}（按分数）` : row.rank}</span>, <span key="s" className="num">{row.score}</span>, row.board, row.org || "—", row.votes || "—", row.boardDate || "页面未印日期"],
           search: `${row.board} ${row.model} ${row.org}`.toLocaleLowerCase(),
           title: `${row.board} ${row.basis === "sorted" ? "按分数排序" : `第 ${row.rank} 名`} · ${row.model}`,
           excerpt: row.excerpt,
@@ -449,14 +477,14 @@ function shapeOf(kind: Kind, rows: unknown[], sources: SourceView[], groupPrices
       };
     case "hot":
       return {
-        heads: ["来源", "名次", "条目", "热度", "简介"],
+        heads: ["条目", "来源", "名次", "热度", "简介"],
         facets: [],
         items: (rows as HotView[]).map((row) => ({
           id: row.id,
           rowIds: [row.id],
           sourceId: row.sourceId,
           facet: "",
-          cells: [row.site, <span key="r" className="num">{row.rank}</span>, <a key="t" href={row.url} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}>{row.title}</a>, row.heat.replace(/(\d[\d,]*)\s+stars today/gi, "$1 个今日星标") || "—", row.summary || "—"],
+          cells: [<a key="t" href={row.url} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}>{row.title}</a>, row.site, <span key="r" className="num">{row.rank}</span>, row.heat.replace(/(\d[\d,]*)\s+stars today/gi, "$1 个今日星标") || "—", row.summary || "—"],
           search: `${row.site} ${row.title} ${row.summary}`.toLocaleLowerCase(),
           title: row.title,
           excerpt: row.excerpt,
@@ -470,7 +498,7 @@ function shapeOf(kind: Kind, rows: unknown[], sources: SourceView[], groupPrices
     case "event": {
       const types: EventType[] = ["release", "news", "status", "incident", "cn_access"];
       return {
-        heads: ["日期", "厂商", "类型", "标题", "说明"],
+        heads: ["标题", "厂商", "日期", "类型", "说明"],
         facets: types.map((type) => ({ id: type, label: eventTypeName(type) })),
         items: (rows as EventView[]).map((row) => {
           const line = row.brief || "说明见右侧原文";
@@ -481,7 +509,7 @@ function shapeOf(kind: Kind, rows: unknown[], sources: SourceView[], groupPrices
           rowIds: [row.id],
           sourceId: row.sourceId,
           facet: row.type,
-          cells: [<span key="d" className="num nowrap">{row.date}</span>, <span key="v" className="nowrap">{row.vendor || vendorOf(row.sourceId)}</span>, <span key="t" className={`tag tag-${row.type}`}>{eventTypeName(row.type)}</span>, <b key="h">{headline}</b>, <span key="x" className="clip">{note}</span>],
+          cells: [<b key="h">{headline}</b>, <span key="v" className="nowrap">{row.vendor || vendorOf(row.sourceId)}</span>, <span key="d" className="num nowrap">{row.date}</span>, <span key="t" className={`tag tag-${row.type}`}>{eventTypeName(row.type)}</span>, <span key="x" className="clip">{note}</span>],
           search: `${row.vendor} ${row.title} ${row.detail} ${row.brief}`.toLocaleLowerCase(),
           title: headline,
           excerpt: row.excerpt,

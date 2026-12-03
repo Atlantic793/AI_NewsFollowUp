@@ -83,7 +83,7 @@ export function WatchPage() {
             {draft.trim() ? <ul className="watch-suggestions">{candidates.filter((item) => item.name.toLocaleLowerCase().includes(draft.trim().toLocaleLowerCase()) && !names.includes(item.name)).slice(0, 8).map((item) => <li key={item.name}><button type="button" onClick={() => setDraft(item.name)}>{item.name}<small>{item.columns.join("、")}</small></button></li>)}</ul> : null}
           </div>
         </aside>
-        <main className="desk-main">
+        <main id="main-content" tabIndex={-1} className="desk-main">
           <div className="feed">
             {hits.length === 0 ? <div className="feed-empty"><p>名单是空的。写完整的模型名或套餐名，例如 deepseek-flash。pro、opus 这种短词不会匹配。</p></div> : null}
             {hits.map((hit) => (
