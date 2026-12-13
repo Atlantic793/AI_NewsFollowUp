@@ -1,0 +1,183 @@
+/* 首页、模型档案和时间线共用同一组按钮、数字与证据样式。 */
+:root { --lagoon: #006a75; --lagoon-light: #e2f4f3; --warning: #914209; --navy: #102c43; }
+.insight-content :is(a, summary), .shot a { color: var(--lagoon); text-underline-offset: 3px; }
+.insight-content button.insight-primary, .home-question button.insight-primary { background: var(--lagoon); border-color: var(--lagoon); color: white; }
+.insight-content button.insight-primary:hover, .home-question button.insight-primary:hover { background: #064d56; }
+.segmented { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.segmented button, .case-options button { font: inherit; font-size: 13px; color: var(--lagoon); border: 1px solid #adc6d2; background: white; border-radius: 6px; padding: 6px 12px; min-height: 36px; }
+.segmented button[aria-pressed=true], .case-options button[aria-pressed=true] { background: var(--lagoon); color: white; border-color: var(--lagoon); }
+.segmented button:hover, .case-options button:hover { border-color: var(--lagoon); }
+.insight-content .secondary-button { font-size: 13px; color: var(--sea); background: white; border: 1px solid #c1cfd8; border-radius: 6px; padding: 7px 12px; min-height: 36px; }
+.evidence-limit { margin: 12px 0 0; background: #fff5e6; padding: 9px 12px; line-height: 1.75; border-left: 3px solid #d88a30; color: #7e3d06; font-size: 13px; overflow-wrap: anywhere; }
+.demo-label { color: var(--lagoon); background: var(--lagoon-light); border-radius: 4px; font-size: 13px; font-weight: 600; padding: 5px 10px; }
+.insight-heading h1, .insight-content h2, .insight-content h3 { color: var(--navy); overflow-wrap: anywhere; }
+.insight-content button:focus-visible, .shot :is(button,input,a):focus-visible, .insight-content :is(input,select,a,summary):focus-visible { outline: 3px solid #27808d; outline-offset: 2px; }
+.insight-content input[type=range], .insight-content input[type=checkbox] { accent-color: var(--lagoon); }
+
+.shot { padding-top: 26px; }
+.home-masthead h1 { font-size: clamp(28px, 3.2vw, 36px); }
+.home-masthead time { font-size: 16px; letter-spacing: .04em; }
+.home-question { background: var(--navy); border-radius: 12px; margin: 18px 0 0; padding: 18px 24px 15px; }
+.question-label, .home-question form, .home-examples, .change-range, .price-pager, .model-actions, .history-switch, .quote-title, .quote-dates, .quote-meta, .trend-readout { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.home-question h2 { color: white; font-size: 17px; margin: 0; font-weight: 550; }
+.home-question form { flex-wrap: nowrap; gap: 0; margin-block: 12px; border-radius: 7px; background: white; padding: 4px; }
+.home-question input { flex: 1; min-width: 0; border: 0; color: var(--navy); padding: 9px 12px; background: transparent; font-size: 16px; }
+.home-question input::placeholder { color: #5d6c79; }
+.home-question .insight-primary { font-size: 14px !important; border-radius: 5px; }
+.home-question a { color: #daefef; font-size: 13px; text-decoration: none; padding: 3px 0; }
+.home-question a:hover { color: white; text-decoration: underline; }
+.home-examples { justify-content: start; gap: 4px 20px; }
+.home-examples span { font-size: 12px; color: #aac2d0; }
+.home-examples a:last-child { margin-left: auto; color: #a7e7dc; }
+.home-columns { margin-top: 6px; }
+.home-freshness { margin-block: 6px; }
+.home-update-head { gap: 8px 16px; }
+.home-update-head .segmented { margin-right: auto; }
+.home-coverage { margin: 8px 0; color: var(--muted); font-size: 13px; }
+.home-coverage summary { width: fit-content; cursor: pointer; color: var(--tide); }
+.home-coverage ul { list-style: none; max-height: 285px; overflow: auto; padding: 0 8px 0 0; margin: 8px 0; }
+.home-coverage li { display: grid; gap: 4px 12px; grid-template-columns: minmax(0,1fr) minmax(100px,16%) minmax(185px,25%); border-top: 1px solid #dee8ec; padding: 9px 0; font-variant-numeric: tabular-nums; }
+.home-coverage a { color: var(--navy); overflow-wrap: anywhere; }
+.home-coverage .covered { color: var(--tide); }
+@media (max-width: 720px) {
+  .home-coverage li { grid-template-columns: auto 1fr; }
+  .home-coverage a { grid-column: 1 / -1; }
+}
+.change-range { margin-top: 10px; color: #485f72; font-size: 13px; font-variant-numeric: tabular-nums; }
+.last-change { display: block; margin-top: 8px; overflow-wrap: anywhere; }
+.home-price-list strong a { text-decoration: none; }
+.home-price-list strong a:hover { text-decoration: underline; }
+
+.price-pager { justify-content: end; margin: 10px 16px; font-size: 13px; color: var(--muted); }
+.ledger-sheet .price-pager label { display: inline-flex; flex-direction: row; width: auto; min-width: 0; gap: 5px; align-items: center; white-space: nowrap; }
+.ledger-sheet .price-pager label select { width: auto; min-width: 58px; }
+.price-pager :is(select,button) { background: white; border: 1px solid #c9d5dc; border-radius: 6px; min-height: 34px; padding: 4px 9px; color: var(--sea); }
+.ledger-sheet .price-table { table-layout: fixed; min-width: 630px; }
+.ledger-sheet .price-table :is(th,td) { font-size: 13px; line-height: 1.6; padding: 12px 10px; overflow-wrap: anywhere; }
+.ledger-sheet .price-table th:first-child { width: 23%; }
+.ledger-sheet .price-table th:nth-child(2) { width: 19%; }
+.ledger-sheet .price-table th:nth-child(3) { width: 23%; }
+.ledger-sheet .price-table th:last-child { width: 76px; }
+.price-table .num { color: var(--lagoon); font-size: 15px; }
+.price-table small { display: block; font-size: 12px; color: #536779; }
+.price-table td .clip { display: -webkit-box; white-space: normal; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.price-table tbody tr:hover, .price-table tr.on { background: #f0f8f8; }
+.ledger-table-scroll:has(.price-table) { max-height: 66dvh; overscroll-behavior: auto; }
+.price-table thead { position: sticky; top: 0; z-index: 1; }
+.price-table th { background: #eff5f7; }
+
+.model-actions { justify-content: start; margin: 16px 0 24px; }
+.model-actions a { border: 1px solid #a8c7ce; border-radius: 6px; text-decoration: none; padding: 8px 16px; font-weight: 600; font-size: 14px; }
+.model-actions a:first-child { background: var(--lagoon); border-color: var(--lagoon); color: white; }
+.model-actions a:hover { box-shadow: 0 0 0 2px #c8e7e7; }
+.model-digest { display: grid; grid-template-columns: 1.1fr .8fr 1.3fr; border-top: 2px solid var(--sea); border-bottom: 1px solid var(--line); padding-block: 18px; margin-bottom: 20px; }
+.model-digest > div { display: grid; align-content: start; gap: 7px; padding-inline: 22px; border-left: 1px solid var(--line); overflow-wrap: anywhere; }
+.model-digest > div:first-child { border: none; padding-left: 0; }
+.model-digest a, .model-digest small, .model-digest span, .model-digest time { font-size: 13px; }
+.model-digest strong { color: var(--sea); font-size: 24px; font-variant-numeric: tabular-nums; }
+.model-digest time { color: var(--muted); }
+.alias-panel > summary { font-size: 15px; }
+
+.history-switch { margin-bottom: 14px; font-size: 14px; }
+.history-picker { padding: 16px 20px; background: #f5f9fa; margin-bottom: 16px; }
+.history-picker .history-controls > label:first-child { flex: 1; min-width: 120px; }
+.history-picker .history-controls > label:nth-child(2) { flex: 2; min-width: min(240px,100%); }
+.quote-section { border-color: #cbdbe3; padding: 20px 22px; overflow-wrap: anywhere; }
+.quote-title h2, .quote-title h3, .quote-proof h3 { margin: 0; font-size: 19px; }
+.quote-title a, .quote-meta a { margin-left: auto; font-size: 13px; }
+.quote-dates { margin-top: 12px; justify-content: flex-start; align-items: end; }
+.date-shortcuts { display: flex; gap: 8px; flex-wrap: wrap; }
+.compared { display: grid; grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr); margin: 12px -22px -20px; border-top: 1px solid #cedde4; color: var(--navy); font-variant-numeric: tabular-nums; }
+.quote-values, .quote-proof { padding: 22px; min-width: 0; }
+.quote-values .segmented button { font-size: 13px; }
+.quote-proof { background: #f5f9fa; border-left: 1px solid #cedde4; }
+.quote-proof h3 { margin-bottom: 12px; }
+.quote-meta { color: var(--lagoon); font-size: 13px; }
+.quote-tier { margin-top: 14px; }
+.quote-evidence p, .quote-terms, .quote-caption, .quote-hash, .trend-readout span { color: #516678; font-size: 13px; line-height: 1.7; margin: 8px 0; }
+.quote-hash, .quote-evidence, .literal-evidence, .quote-snippet { overflow-wrap: anywhere; min-width: 0; }
+.quote-vs { display: grid; grid-template-columns: minmax(0,1fr) minmax(86px,.8fr) minmax(0,1fr); margin: 22px 0 14px; gap: 7px; align-items: center; }
+.quote-vs .quote-day { background: white; color: var(--navy); font-size: 13px; display: grid; justify-items: center; align-content: center; gap: 5px; width: 100%; padding: 14px 4px; border-radius: 7px; border: 1px solid #9bbbc6; overflow-wrap: anywhere; }
+.quote-day[aria-pressed=true] { background: var(--lagoon-light); border-color: var(--lagoon); box-shadow: inset 0 0 0 1px var(--lagoon); }
+.quote-day strong { font-size: clamp(22px, 2.6vw, 36px); line-height: 1.25; }
+.quote-day span { color: var(--lagoon); font-size: 12px; }
+.quote-gap { text-align: center; display: grid; gap: 6px; }
+.quote-gap strong { color: var(--lagoon); font-size: clamp(16px, 1.9vw, 23px); }
+.quote-gap .dearer { color: var(--warning); }
+.quote-gap span { border-top: 2px dashed #abc2cf; padding-top: 6px; font-size: 12px; color: #536779; }
+.quote-conclusion { font-size: 16px; line-height: 1.55; font-weight: 600; margin: 14px 0; }
+.usage-control { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr; gap: 26px; align-items: center; padding: 16px 22px; border-top: 1px solid #cedde4; }
+.usage-control label { color: var(--navy); font-size: 14px; }
+.usage-control label b { float: right; color: var(--lagoon); }
+.usage-control input[type=range] { min-height: 24px; margin: 0; padding: 0; }
+.usage-control strong { font-size: 21px; }
+.usage-control p { margin: 5px 0 0; font-size: 14px; color: var(--muted); }
+.quote-table-wrap { overflow-x: auto; margin: 14px 0; }
+.quote-table-wrap table { border-collapse: collapse; width: 100%; font-size: 12px; line-height: 1.5; color: var(--navy); }
+.quote-table-wrap :is(td,th) { text-align: left; min-width: 68px; overflow-wrap: normal; padding: 8px; border-bottom: 1px solid #cbdce4; }
+.quote-table-wrap th { color: #416075; background: #e8eff2; font-weight: 600; }
+.quote-table-wrap td:first-child { white-space: nowrap; }
+.quote-table-wrap th.exact, .quote-table-wrap td.exact { background: #d3f0e9; color: #075a58; }
+.quote-table-wrap td.exact mark { background: transparent; font-weight: 700; color: inherit; }
+.insight-content pre.literal-evidence, .excerpt pre.literal-evidence { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.8 "Segoe UI", "Microsoft YaHei", sans-serif; background: #f3f7f9; padding: 12px; border-left: 2px solid #8fb6bc; border-radius: 3px; color: var(--sea); max-height: 345px; overflow: auto; }
+.excerpt .quote-snippet summary { color: var(--lagoon); font-size: 13px; cursor: pointer; }
+.trend-readout { padding: 8px 12px; background: #f0f7f8; font-size: 14px; color: var(--navy); }
+.trend-readout span { margin: 0; }
+.trend-scroll { overflow-x: auto; }
+.trend-scroll svg { min-width: 560px; }
+.trend-scroll svg text { font-size: 13px; fill: #50677a; }
+.history-point { cursor: pointer; }
+.history-point:is(:focus-visible,:hover) circle:first-child { stroke: var(--lagoon); }
+.trend-evidence { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.trend-evidence > button { float: right; margin-left: 10px; }
+.history-chart figcaption { color: #52677a; font-size: 13px; line-height: 1.7; }
+@media(max-width: 930px) {
+  .compared { grid-template-columns: minmax(0,1fr); }
+  .quote-proof { border: 0; border-top: 1px solid var(--line); }
+  .history-picker .history-controls > label:nth-child(2) { flex: 1 1 60%; }
+}
+@media(max-width: 700px) {
+  .home-question { padding: 14px; }
+  .home-question form { display: grid; grid-template-columns: minmax(0,1fr); }
+  .home-question input { width: 100%; }
+  .home-question input::placeholder { font-size: 13px; }
+  .home-examples { gap: 6px 14px; }
+  .home-examples a:last-child { margin-left: 0; }
+  .home-update-head .segmented { order: 2; flex-basis: 100%; }
+  .segmented button { min-height: 40px; padding: 6px 9px; }
+  .model-actions a { padding: 8px; }
+  .model-digest, .usage-control { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .model-digest > div { border: 0; padding: 0; }
+  .price-pager { justify-content: center; gap: 6px; margin-inline: 4px; }
+  .ledger-sheet .price-table { min-width: 560px; }
+  .history-picker .history-controls > label:nth-child(-n+2) { flex-basis: 100%; }
+  .history-picker .history-controls > label:nth-child(n+3), .quote-dates label { flex: 1 1 40%; min-width: 114px; }
+  .history-picker :is(input,select), .quote-dates input[type=date] { font-size: 14px; padding-inline: 5px; width: 100%; }
+  .quote-dates { gap: 12px 8px; }
+  .quote-section { padding: 14px; }
+  .compared { margin: 12px -14px -14px; }
+  .quote-values, .quote-proof, .usage-control { padding: 15px 12px; }
+  .quote-vs { grid-template-columns: minmax(0,1fr) minmax(60px,.6fr) minmax(0,1fr); gap: 4px; margin-top: 14px; }
+  .quote-vs .quote-day { padding: 10px 3px; }
+  .quote-day :is(time,span) { font-size: clamp(10px, 3vw, 12px); }
+  .quote-day strong { font-size: clamp(18px, 5vw, 26px); }
+  .quote-gap span { font-size: 11px; }
+  .quote-title a { margin-left: 0; }
+  .quote-tier select { font-size: 13px; }
+  .history-chart .trend-scroll svg { min-width: 540px; }
+  .quote-table-wrap :is(td,th) { min-width: 60px; padding: 6px; font-size: 12px; }
+}
+
+@media(max-width: 380px) {
+  .site-bar { padding-inline: 10px; column-gap: 3px; }
+  .site-brand { font-size: 18px; }
+  .site-nav { font-size: 12px; }
+  .site-nav a, .site-menu > summary { padding-inline: 5px; }
+}
+@media(min-width: 960px) and (max-height: 760px) {
+  .insight-content:has(.quote-section, .history-picker) { padding-top: 18px; }
+  .insight-content:has(.quote-section, .history-picker) .insight-heading { margin-bottom: 14px; }
+  .insight-content:has(.quote-section, .history-picker) .insight-heading h1 { margin-bottom: 4px; }
+  .quote-section { padding-top: 14px; }
+  .quote-vs { margin-top: 12px; }
+}

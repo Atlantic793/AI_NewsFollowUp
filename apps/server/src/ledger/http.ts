@@ -9,6 +9,7 @@ import { llmBrief } from "./brief.js";
 import { listDigests, readDigest, validDigestDay } from "./digests.js";
 import { runLedger } from "./run.js";
 import { LedgerStore, type DiffView, type EventView, type HotView, type PriceView, type RankView, type SourceView } from "./store.js";
+import { priceValidity } from "./history.js";
 import { mountInsights } from "./insights.js";
 import { localRequestGuard } from "../request-guard.js";
 import { mountResearch } from "./research.js";
@@ -68,16 +69,28 @@ export function mountLedger(app: Hono, deps: AppDeps): LedgerStore {
     const enabled = (id: string) => sources.find((source) => source.id === id)?.enabled ?? false;
     const hot = store.hot().filter((row) => enabled(row.sourceId));
     const events = store.events();
-    const prices = store.prices();
+    const days = Number(c.req.query("days") ?? "1");
+    if (![1, 7, 30].includes(days)) throw bad(400, "DAYS_INVALID", "请选择今天、近 7 天或近 30 天。");
+    const start = new Date(Date.parse(day) - (days - 1) * 86_400_000).toISOString().slice(0, 10);
+    const candidates = store.prices(undefined, { home: true });
+    const prices = candidates.filter((row) => {
+      const { validFrom, validUntil } = priceValidity(row);
+      return (!validFrom || validFrom <= day) && (!validUntil || validUntil >= day);
+    });
+    const sourceCoverage = sources.filter((source) => source.enabled).map(({ id, column, vendor, label, run, lastSuccessAt }) => {
+      const lastDay = lastSuccessAt ? shanghaiDate(new Date(lastSuccessAt)) : "";
+      return { id, column, vendor, label, lastDay, inRange: lastDay >= start && lastDay <= day, status: run?.status ?? null };
+    });
+    const highlights = store.highlightsOn(day, start);
     return c.json({
-      day,
+      day, days, start, sourceCoverage, covered: sourceCoverage.filter((s) => s.inRange).length, outsideValidity: candidates.length - prices.length,
       freshness: freshness(sources),
-      highlights: store.highlightsOn(day),
+      highlights, latestChange: highlights.length ? null : store.lastChange(day),
       hotEnabled: { github: enabled(HOT_IDS.github), huggingface: enabled(HOT_IDS.huggingface), kaggle: enabled(HOT_IDS.kaggle) },
       hot: firstPer(hot, (row) => row.sourceId, 3).map(presentHot),
       usdToCny: USD_TO_CNY,
       prices: pickHomePrices(prices).map(presentPrice),
-      priceRows: prices.length,
+      priceRows: store.priceCount(),
       ranks: firstPer(store.ranks(), (row) => row.sourceId, 1),
       events: events.filter((row) => row.type !== "status").sort((left, right) => right.date.localeCompare(left.date)).slice(0, 6).map(presentEvent),
       outages: events.filter((row) => row.type === "status" && !row.detail.startsWith("正常")).length,
@@ -86,10 +99,20 @@ export function mountLedger(app: Hono, deps: AppDeps): LedgerStore {
     });
   });
 
+  app.get("/api/ledger/prices/:id", (c) => {
+    const id = Number(c.req.param("id"));
+    if (!Number.isSafeInteger(id) || id < 1) throw bad(400, "PRICE_INVALID", "报价编号须为正整数。");
+    const row = store.prices(undefined, { id })[0];
+    if (!row) throw bad(404, "PRICE_NOT_FOUND", "这条报价已更新，请刷新列表重新选择。");
+    return c.json(presentPrice(row));
+  });
+
   app.get("/api/ledger/column/:kind", (c) => {
     const column = columnParam(c.req.param("kind"));
-    const day = today();
-    const rows = rowsFor(store, column);
+    const day = c.req.query("day") || today();
+    if (!validDigestDay(day)) throw bad(400, "DATE_INVALID", "请选择有效日期。");
+    const prices = column === "price" && c.req.query("view") === "summary" ? store.prices(undefined, { summary: true }) : null;
+    const rows = prices ?? rowsFor(store, column);
     return c.json({
       kind: column,
       day,
@@ -101,7 +124,7 @@ export function mountLedger(app: Hono, deps: AppDeps): LedgerStore {
       usdToCny: USD_TO_CNY,
       blocked: BLOCKED_PAGES.filter((page) => page.column === column),
       sources: store.sources().filter((source) => source.column === column).map((source) => annotate(rows, source)),
-      rows: presentColumn(column, rows),
+      rows: prices ? prices.map(priceSummary) : presentColumn(column, rows),
     });
   });
 
@@ -319,26 +342,33 @@ function annotate(allRows: ReturnType<typeof rowsFor>, source: SourceView) {
   };
 }
 
-function presentPrice(row: PriceView) {
-  const condition = showIntro(row.condition);
-  const quota = showIntro(row.quota);
-  const reset = showIntro(row.reset);
-  const useful = (text: string) => text && text !== "说明见右侧原文";
-  const brief = [row.product, row.metric, cnyLabel(row.price, row.amount, row.currency), row.unit, useful(condition) ? condition : "", useful(quota) ? quota : "", useful(reset) ? reset : ""].filter(Boolean).join(" ");
+function priceFields(row: PriceView) {
   return {
-    ...row,
     price: cnyLabel(row.price, row.amount, row.currency),
     amount: row.price === "未标价" ? row.amount : cnyAmount(row.amount, row.currency),
     currency: row.price === "未标价" || row.currency === "" ? row.currency : "CNY" as const,
-    condition,
-    quota,
-    reset,
-    brief,
+    condition: showIntro(row.condition),
+    quota: showIntro(row.quota),
+    reset: showIntro(row.reset),
     officialPrice: row.price,
     officialAmount: row.amount,
     officialCurrency: row.currency,
     officialCondition: row.condition,
     watchName: priceWatchName(row),
+  };
+}
+
+function priceSummary(row: PriceView) {
+  const { id, sourceId, kind, product, tier, metric, unit, fetchedAt } = row;
+  return { id, sourceId, kind, product, tier, metric, unit, fetchedAt, ...priceFields(row) };
+}
+
+function presentPrice(row: PriceView) {
+  const fields = priceFields(row);
+  const terms = [fields.condition, fields.quota, fields.reset].filter((s) => s && s !== "说明见右侧原文");
+  return {
+    ...row, ...fields,
+    brief: [row.product, row.metric, fields.price, row.unit, ...terms].filter(Boolean).join(" "),
     provenance: { extraction: row.provenance?.extraction ?? "unknown", modelFields: row.provenance?.modelFields ?? [], brief: "rule" as const },
   };
 }

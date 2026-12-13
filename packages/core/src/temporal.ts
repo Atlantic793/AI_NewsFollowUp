@@ -23,6 +23,7 @@ export interface TemporalPrice {
   tier: string;
   condition: string;
   quota: string;
+  reset?: string;
 }
 export interface TemporalEvidence {
   id: string;
@@ -90,6 +91,37 @@ export interface TemporalAnswer {
   corpusVersion: string;
   createdAt: string;
   durationMs: number;
+  process?: TemporalProcess;
+}
+/** 面向用户的检索计数和校验摘要。原始模型响应与内部提示只保留在服务端。 */
+export interface TemporalProcess {
+  strategy: "fts5" | "text";
+  candidates: number;
+  entities: number;
+  matched: number;
+  inPeriod: number;
+  selected: number;
+  duplicateCount: number;
+  limited: boolean;
+  excluded: Array<{ label: string; reason: string }>;
+  retrievalMs: number;
+  attempts?: Array<{ outcome: "accepted" | "rejected" | "unavailable"; reasons: string[] }>;
+}
+export type TemporalPreview = Pick<TemporalAnswer, "plan" | "evidence" | "calculations" | "coverage" | "warnings" | "corpusVersion" | "process">;
+export type TemporalStreamEvent =
+  | { type: "plan"; plan: TemporalPlan }
+  | { type: "evidence"; preview: TemporalPreview }
+  | { type: "answer"; answer: TemporalAnswer }
+  | { type: "error"; message: string };
+export interface AnswerSummary {
+  id: string;
+  query: string;
+  entity: string;
+  vendor: string;
+  createdAt: string;
+  status: TemporalAnswer["status"];
+  generationStatus: TemporalAnswer["generationStatus"];
+  favorite: boolean;
 }
 export interface TemporalClarification { status: "needs_clarification"; message: string; candidates: TemporalEntity[] }
 export type TemporalResult = TemporalAnswer | TemporalClarification;

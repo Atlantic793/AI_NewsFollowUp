@@ -1,0 +1,305 @@
+{
+  "corpusSha256": "f413345932c1b1025f80209d6a70e24e167df320ea0adf3a239b41f85f76fc83",
+  "supplementSha256": "ce428a9782c1cfb18aa269b49e918199863fb4d398687b49854666b33beac903",
+  "budget": 8,
+  "plannedAt": "2026-12-13T02:00:00.000Z",
+  "questions": [
+    {
+      "id": "T01",
+      "model": "gpt-image-2.6-sunburst",
+      "vendor": "OpenAI",
+      "query": "gpt-image-2.6-sunburst 在 11 月 4 日发布了哪些能力？再核对 11 月 21 日归档中标准档图像输入和输出价格。",
+      "timeBasis": "observed",
+      "from": "2026-11-04",
+      "to": "2026-11-21",
+      "targets": [
+        {
+          "date": "2026-11-04",
+          "source": "N01",
+          "contains": "GPT-Image-2.6 Sunburst"
+        },
+        {
+          "date": "2026-11-21",
+          "source": "P01",
+          "metric": "输入",
+          "amount": 8,
+          "contains": "Image"
+        },
+        {
+          "date": "2026-11-21",
+          "source": "P01",
+          "metric": "输出",
+          "amount": 30,
+          "contains": "Image"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "model": "gpt-image-2.5-flare",
+      "vendor": "OpenAI",
+      "query": "按发布日期查找 9 月 8 日的 gpt-image-2.5-flare 发布公告。",
+      "timeBasis": "published",
+      "from": "2026-09-08",
+      "to": "2026-09-08",
+      "targets": [
+        {
+          "date": "2026-09-08",
+          "source": "N01",
+          "contains": "GPT-Image-2.5 Flare"
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "model": "GLM-5.3-Flash",
+      "vendor": "智谱",
+      "query": "智谱 GLM-5.3-Flash 的 8 月 26 日发布记录和 11 月 21 日标准输入价格分别是什么？",
+      "timeBasis": "observed",
+      "from": "2026-08-26",
+      "to": "2026-11-21",
+      "targets": [
+        {
+          "date": "2026-08-26",
+          "source": "N12",
+          "contains": "GLM-5.3-Flash"
+        },
+        {
+          "date": "2026-11-21",
+          "source": "P10",
+          "metric": "输入",
+          "amount": 0.8,
+          "contains": ""
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "model": "GLM-5.1",
+      "vendor": "智谱",
+      "query": "按公告发布日期查找智谱 GLM-5.1 在 4 月 7 日的更新。",
+      "timeBasis": "published",
+      "from": "2026-04-07",
+      "to": "2026-04-07",
+      "targets": [
+        {
+          "date": "2026-04-07",
+          "source": "N12",
+          "contains": "GLM-5.1"
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "model": "kimi-k2.6",
+      "vendor": "月之暗面",
+      "query": "按公告发布日期查找 2026 年 4 月的 kimi-k2.6 上线公告，保留原文的日期精度。",
+      "timeBasis": "published",
+      "from": "2026-04-01",
+      "to": "2026-04-30",
+      "targets": [
+        {
+          "date": "2026-04",
+          "source": "N11",
+          "contains": "Kimi K2.6"
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "model": "kimi-k2.7-code",
+      "vendor": "月之暗面",
+      "query": "kimi-k2.7-code 在 6 月的发布公告和 11 月 21 日月之暗面标准档输入、输出价格是什么？",
+      "timeBasis": "observed",
+      "from": "2026-06-01",
+      "to": "2026-11-21",
+      "targets": [
+        {
+          "date": "2026-06",
+          "source": "N11",
+          "contains": "Kimi K2.7 Code"
+        },
+        {
+          "date": "2026-11-21",
+          "source": "P09",
+          "metric": "输入",
+          "amount": 6.5,
+          "contains": ""
+        },
+        {
+          "date": "2026-11-21",
+          "source": "P09",
+          "metric": "输出",
+          "amount": 27,
+          "contains": ""
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "model": "gpt-5.4-mini",
+      "vendor": "OpenAI",
+      "query": "11 月 21 日 gpt-5.4-mini 标准档的输入、输出价格各是多少？",
+      "timeBasis": "observed",
+      "from": "2026-11-21",
+      "to": "2026-11-21",
+      "targets": [
+        {
+          "date": "2026-11-21",
+          "source": "P01",
+          "metric": "输入",
+          "amount": 0.75,
+          "contains": ""
+        },
+        {
+          "date": "2026-11-21",
+          "source": "P01",
+          "metric": "输出",
+          "amount": 4.5,
+          "contains": ""
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "model": "gpt-5.6-terra",
+      "vendor": "OpenAI",
+      "query": "查询 gpt-5.6-terra 在 11 月 21 日标准档的长上下文输入、输出价格。",
+      "timeBasis": "observed",
+      "from": "2026-11-21",
+      "to": "2026-11-21",
+      "targets": [
+        {
+          "date": "2026-11-21",
+          "source": "P01",
+          "metric": "输入",
+          "amount": 4,
+          "contains": "长上下文"
+        },
+        {
+          "date": "2026-11-21",
+          "source": "P01",
+          "metric": "输出",
+          "amount": 18,
+          "contains": "长上下文"
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "model": "gemini-3.8-flash-lite-tts",
+      "vendor": "Google",
+      "query": "按生效条款，2027 年 1 月 1 日 gemini-3.8-flash-lite-tts 标准文本输入价格采用哪一档？",
+      "timeBasis": "valid",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "targets": [
+        {
+          "date": "2027-01-01",
+          "source": "P05",
+          "metric": "输入",
+          "amount": 1,
+          "contains": "text starting"
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "model": "gpt-4o",
+      "vendor": "OpenAI",
+      "query": "系统在 11 月 20 日采集的 gpt-4o 标准档输出价格是多少？",
+      "timeBasis": "observed",
+      "from": "2026-11-20",
+      "to": "2026-11-20",
+      "targets": []
+    },
+    {
+      "id": "T11",
+      "model": "GLM-5.1",
+      "vendor": "智谱",
+      "query": "按发布日期查找 4 月 6 日智谱 GLM-5.1 的发布公告。",
+      "timeBasis": "published",
+      "from": "2026-04-06",
+      "to": "2026-04-06",
+      "targets": []
+    },
+    {
+      "id": "T12",
+      "model": "o3",
+      "vendor": "OpenAI",
+      "query": "2026 年 10 月 31 日实际观测到的 o3 输入价格是多少？",
+      "timeBasis": "observed",
+      "from": "2026-10-31",
+      "to": "2026-10-31",
+      "targets": []
+    },
+    {
+      "id": "T13",
+      "model": "gpt-5.6-sol",
+      "vendor": "OpenAI",
+      "query": "比较 gpt-5.6-sol 从 11 月 21 日到 12 月 3 日的标准短上下文输入价格变化。",
+      "timeBasis": "observed",
+      "from": "2026-11-21",
+      "to": "2026-12-03",
+      "targets": [
+        {
+          "date": "2026-11-21",
+          "source": "P01",
+          "metric": "输入",
+          "amount": 4,
+          "contains": "短上下文"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "P01",
+          "metric": "输入",
+          "amount": 5,
+          "contains": "短上下文"
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "model": "gpt-5.6-sol",
+      "vendor": "OpenAI",
+      "query": "核对 gpt-5.6-sol 在 11 月 21 日的标准档短上下文输出价格。",
+      "timeBasis": "observed",
+      "from": "2026-11-21",
+      "to": "2026-11-21",
+      "targets": [
+        {
+          "date": "2026-11-21",
+          "source": "P01",
+          "metric": "输出",
+          "amount": 20,
+          "contains": "短上下文"
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "model": "gpt-5.6-sol",
+      "vendor": "OpenAI",
+      "query": "比较 11 月 21 日和 12 月 3 日 gpt-5.6-sol 标准短上下文缓存命中价格。",
+      "timeBasis": "observed",
+      "from": "2026-11-21",
+      "to": "2026-12-03",
+      "targets": [
+        {
+          "date": "2026-11-21",
+          "source": "P01",
+          "metric": "缓存读取",
+          "amount": 0.4,
+          "contains": "短上下文"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "P01",
+          "metric": "缓存读取",
+          "amount": 0.5,
+          "contains": "短上下文"
+        }
+      ]
+    }
+  ]
+}

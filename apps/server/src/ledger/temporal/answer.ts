@@ -42,9 +42,17 @@ export async function generateAnswer(deps: AppDeps, store: TemporalStore, plan: 
   else warnings.push("所选模型与时期没有找到可用证据，可调整日期或先采集相关资料。");
   const answer: TemporalAnswer = {
     answerId: randomUUID(), status: !retrieval.evidence.length ? "insufficient" : retrieval.coverage.missing.length || retrieval.coverage.truncated || generationStatus !== "generated" ? "partial" : "answered",
-    generationStatus, plan, claims, ...retrieval, warnings, model: apiKey ? model : "", createdAt: deps.now().toISOString(), durationMs: Math.round(performance.now() - started),
+    generationStatus, plan, claims, ...retrieval,
+    process: retrieval.process && {
+      ...retrieval.process,
+      attempts: attempts.map((a) => ({
+        outcome: a.error ? "unavailable" : a.validationErrors.length ? "rejected" : "accepted",
+        reasons: [...new Set(a.validationErrors)].slice(0, 4).map((message) => message.slice(0, 140)),
+      })),
+    },
+    warnings, model: apiKey ? model : "", createdAt: deps.now().toISOString(), durationMs: Math.round(performance.now() - started),
   };
-  store.saveAnswer(answer, { promptVersion: TEMPORAL_PROMPT_VERSION, system: SYSTEM, input: context, attempts });
+  if (!signal?.aborted) store.saveAnswer(answer, { promptVersion: TEMPORAL_PROMPT_VERSION, system: SYSTEM, input: context, attempts });
   return answer;
 }
 

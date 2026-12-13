@@ -1,9 +1,12 @@
+import { archiveRows, type ArchivedRows } from "./archive.js";
 import type { DatabaseSync } from "node:sqlite";
 import { shanghaiDate, sourceById, type SourceDef } from "@followup/core";
 import type { PriceView, RankView, StoredSnapshot } from "./store.js";
 
+const vendorOrder = new Intl.Collator("zh-CN");
+
 type HistoryRow = PriceView | RankView;
-interface Archived { id: number; source_id: string; archived_at: string; observed_at: string; payload: string }
+interface Archived extends ArchivedRows { id: number; source_id: string; archived_at: string; observed_at: string; payload: string }
 export interface HistoryChoice { sourceId: string; column: "price" | "rank"; vendor: string; sourceLabel: string; name: string; kind: string; org: string; lastSeenAt: string }
 
 export function observedDay(value: string): string {
@@ -18,8 +21,8 @@ export class HistoryStore {
 
   initialize(current: Array<{ source: SourceDef; rows: HistoryRow[] }>): void {
     if (this.db.prepare("SELECT 1 FROM settings WHERE key = 'history_index_v1'").get()) return;
-    for (const entry of this.db.prepare("SELECT id, source_id, archived_at, payload FROM row_archive WHERE column_kind IN ('price','rank') ORDER BY id").iterate() as Iterable<Archived>) {
-      const rows = JSON.parse(entry.payload) as HistoryRow[];
+    for (const entry of this.db.prepare("SELECT id, source_id, archived_at, observed_at, row_ids, payload FROM archive_readable WHERE column_kind IN ('price','rank') ORDER BY id").iterate() as Iterable<Archived>) {
+      const rows = archiveRows<HistoryRow>(entry);
       const source = sourceById(entry.source_id);
       if (!source) continue;
       const at = rows[0]?.fetchedAt ?? "";
@@ -47,7 +50,7 @@ export class HistoryStore {
     return rows.flatMap((row): HistoryChoice[] => {
       const source = sourceById(row.source_id);
       return source && (source.column === "price" || source.column === "rank") ? [{ sourceId: source.id, column: source.column, vendor: source.vendor, sourceLabel: source.label, name: row.name, kind: row.kind, org: row.org, lastSeenAt: row.last_seen_at }] : [];
-    }).sort((a, b) => a.vendor.localeCompare(b.vendor, "zh-CN") || a.name.localeCompare(b.name) || a.sourceId.localeCompare(b.sourceId));
+    }).sort((a, b) => vendorOrder.compare(a.vendor, b.vendor) || a.name.localeCompare(b.name) || a.sourceId.localeCompare(b.sourceId));
   }
 
   page(source: SourceDef, current: HistoryRow[], name: string, from: string, to: string, limit: number, offset: number) {
@@ -66,13 +69,13 @@ export class HistoryStore {
     const takeCurrent = includeCurrent && offset === 0;
     const archiveLimit = limit - Number(takeCurrent);
     const archiveOffset = Math.max(0, offset - Number(includeCurrent));
-    const archived = this.db.prepare("SELECT id, source_id, archived_at, observed_at, payload FROM row_archive WHERE " + where + " ORDER BY id DESC LIMIT ? OFFSET ?").all(...params, archiveLimit, archiveOffset) as unknown as Archived[];
+    const archived = this.db.prepare("SELECT id, source_id, archived_at, observed_at, row_ids, payload FROM archive_readable WHERE " + where + " ORDER BY id DESC LIMIT ? OFFSET ?").all(...params, archiveLimit, archiveOffset) as unknown as Archived[];
     const points = archived.reverse().map(toSnapshot);
     if (takeCurrent) points.push({ id: "current-" + source.id, sourceId: source.id, observedAt: current[0].fetchedAt, archivedAt: "", current: true, rows: current });
     let previous: StoredSnapshot | null = null;
     if (points.length && firstId !== null) {
       const oldestId = archived[0]?.id ?? Number.MAX_SAFE_INTEGER;
-      const prior = this.db.prepare("SELECT id, source_id, archived_at, observed_at, payload FROM row_archive WHERE source_id=? AND id>=? AND id<? ORDER BY id DESC LIMIT 1").get(source.id, firstId, oldestId) as Archived | undefined;
+      const prior = this.db.prepare("SELECT id, source_id, archived_at, observed_at, row_ids, payload FROM archive_readable WHERE source_id=? AND id>=? AND id<? ORDER BY id DESC LIMIT 1").get(source.id, firstId, oldestId) as Archived | undefined;
       if (prior) previous = toSnapshot(prior);
     }
     return { points, previous, total, limit, offset, hasMore: offset + points.length < total };
@@ -80,5 +83,5 @@ export class HistoryStore {
 }
 
 function toSnapshot(entry: Archived): StoredSnapshot {
-  return { id: "archive-" + entry.id, sourceId: entry.source_id, observedAt: entry.observed_at, archivedAt: entry.archived_at, current: false, rows: JSON.parse(entry.payload) as HistoryRow[] };
+  return { id: "archive-" + entry.id, sourceId: entry.source_id, observedAt: entry.observed_at, archivedAt: entry.archived_at, current: false, rows: archiveRows<HistoryRow>(entry) };
 }

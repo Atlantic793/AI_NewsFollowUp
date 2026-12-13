@@ -29,7 +29,7 @@ export function normalizeEnglishDates(text: string): string {
 }
 
 export function explicitValidUntil(text: string): string {
-  const normalized = normalizeEnglishDates(text);
+  const normalized = normalizeEnglishDates(text.replace(/\*\*/gu, "")).replace(/(?:截止至?|截至|有效期至)\s*(\d{4})年(\d{1,2})月(\d{1,2})日/gu, "$1年$2月$3日止");
   const match = normalized.match(/(\d{4})年(\d{1,2})月(\d{1,2})日(?:及以前|以前|为止|止)/u);
   const day = match ? `${match[1]}-${match[2].padStart(2, "0")}-${match[3].padStart(2, "0")}` : normalized.match(/(?:through|until)\s+(\d{4}-\d{2}-\d{2})/iu)?.[1] ?? "";
   return validDigestDay(day) ? day : "";

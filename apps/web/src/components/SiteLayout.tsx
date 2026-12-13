@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { Suspense, useEffect, useId, useRef } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from "react-router-dom";
 
 const groups = [
@@ -64,6 +64,6 @@ export function SiteLayout() {
         </nav>
       </div>
     </header>
-    <Outlet />
+    <Suspense fallback={<p className="insight-empty" role="status">正在打开页面…</p>}><Outlet /></Suspense>
   </div>;
 }

@@ -1,10 +1,17 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { quoteUrl } from "../quote-link";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { request } from "../api";
-import { COLUMN_TITLES, clock, diffText, type DiffView, type EventView, type HotView, type Kind, type PriceView, type RankView } from "../types";
+import { COLUMN_TITLES, clock, diffText, type DiffView, type EventView, type HotView, type Kind, type PriceView, type RankView, type RunStatus } from "../types";
 
 interface HomeBody {
   day: string;
+  days: number;
+  start: string;
+  covered: number;
+  sourceCoverage: Array<{ id: string; column: Kind; vendor: string; label: string; lastDay: string; inRange: boolean; status: RunStatus | null }>;
+  outsideValidity: number;
+  latestChange: DiffView | null;
   hotEnabled: { github: boolean; huggingface: boolean; kaggle: boolean };
   hot: HotView[];
   prices: PriceView[];
@@ -20,6 +27,7 @@ interface HomeBody {
 }
 
 const HOT_IDS = { github: "H01", huggingface: "H02", kaggle: "H03" } as const;
+const statusLabels: Record<RunStatus, string> = { ok: "成功", "没抽出": "无有效条目", failed: "失败", skipped: "已跳过" };
 const HOME_COLUMNS: Kind[] = ["price", "rank", "hot", "event"];
 const BOARDS = [
   { id: "R01", label: "LMArena 文本榜" },
@@ -28,20 +36,26 @@ const BOARDS = [
 ];
 
 export function HomePage() {
+  const navigate = useNavigate();
+  const [days, setDays] = useState(7);
+  const [query, setQuery] = useState("");
+  const loadId = useRef(0);
   const [data, setData] = useState<HomeBody | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [pendingHot, setPendingHot] = useState<keyof typeof HOT_IDS | null>(null);
 
   async function load(signal?: AbortSignal) {
+    const id = ++loadId.current;
     setLoading(true);
     setError("");
     try {
-      setData(await request<HomeBody>("/api/ledger/home", { signal }));
+      const body = await request<HomeBody>(`/api/ledger/home?days=${days}`, { signal });
+      if (!signal?.aborted && id === loadId.current) setData(body);
     } catch (reason) {
-      if (!signal?.aborted) setError(reason instanceof Error ? reason.message : "读取快照失败。");
+      if (!signal?.aborted && id === loadId.current) setError(reason instanceof Error ? reason.message : "读取快照失败。");
     } finally {
-      if (!signal?.aborted) setLoading(false);
+      if (!signal?.aborted && id === loadId.current) setLoading(false);
     }
   }
 
@@ -49,7 +63,7 @@ export function HomePage() {
     const controller = new AbortController();
     void load(controller.signal);
     return () => controller.abort();
-  }, []);
+  }, [days]);
 
   async function toggleHot(key: keyof typeof HOT_IDS) {
     if (!data || pendingHot) return;
@@ -71,6 +85,14 @@ export function HomePage() {
         <h1>今日快照</h1>
         {data ? <time dateTime={data.day}>{data.day.replaceAll("-", ".")}</time> : null}
       </header>
+      <section className="home-question" aria-labelledby="home-ask">
+        <div className="question-label"><h2 id="home-ask">查一段模型历史</h2><Link to="/ask?view=records">我的问答 →</Link></div>
+        <form onSubmit={(event) => { event.preventDefault(); navigate(query.trim() ? `/ask?${new URLSearchParams({ query: query.trim() })}` : "/ask"); }}>
+          <input aria-label="历史问题" maxLength={500} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="输入模型名称，询问价格、限额或发布变化" />
+          <button type="submit" className="insight-primary">时序问答 →</button>
+        </form>
+        <div className="home-examples"><span>演示回放</span><Link to="/ask?demo=Q01">多项变化</Link><Link to="/ask?demo=Q29">计划生效</Link><Link to="/ask?demo=Q30">缺少采样</Link><Link to="/history?compare=1">双日期报价对照 →</Link></div>
+      </section>
       <nav className="home-columns" aria-label="监测栏目">
         {HOME_COLUMNS.map((kind) => <Link key={kind} to={`/columns/${kind}`}>{COLUMN_TITLES[kind]}</Link>)}
       </nav>
@@ -84,17 +106,29 @@ export function HomePage() {
           {data.freshness.latestSuccessAt && data.freshness.neverSucceeded > 0 ? <li>{data.freshness.neverSucceeded}/{data.freshness.enabled} 个启用来源尚未成功</li> : null}
         </ul>
         <section className="home-updates" aria-labelledby="home-updates">
-          <div className="home-update-head"><h2 id="home-updates">今日重点变化</h2><Link to="/reviews">查看变化核验</Link></div>
+          <div className="home-update-head"><h2 id="home-updates">重点变化</h2>
+            <div className="segmented" role="group" aria-label="变化时间范围">{[1, 7, 30].map((n) => <button type="button" key={n} disabled={Boolean(pendingHot)} aria-pressed={days === n} onClick={() => setDays(n)}>{n === 1 ? "今天" : `近 ${n} 天`}</button>)}</div>
+            <Link to="/reviews">查看变化核验</Link></div>
+          <div className="change-range" aria-live="polite">{loading ? "正在读取变化…" : <>{data.start} 至 {data.day} · {data.covered} / {data.freshness.enabled} 个启用来源采集成功</>}</div>
+          {data.sourceCoverage.length ? <details className="home-coverage">
+            <summary>按来源查看最近一次采集和成功日期</summary>
+            <ul>{data.sourceCoverage.map((source) => <li key={source.id}>
+              <Link to={`/columns/${source.column}?source=${source.id}`}>{source.id} · {source.vendor} {source.label}</Link>
+              <span>{source.status ? `最近一次${statusLabels[source.status]}` : "无采集记录"}</span>
+              <span className={source.inRange ? "covered" : ""}>{source.lastDay ? `${source.lastDay} 成功${source.inRange ? "" : "（区间外）"}` : "尚未成功"}</span>
+            </li>)}</ul>
+          </details> : null}
           {data.highlights.length ? <ul className="home-update-list">
-            {data.highlights.map((diff) => <li key={diff.id}><Link to={`/columns/${diff.column}?changes=1&source=${diff.sourceId}&diff=${diff.id}`}><small>{COLUMN_TITLES[diff.column]} · {diff.vendor}</small><strong>{diff.label}</strong><span>{diffText(diff)}</span><time dateTime={diff.fetchedAt}>{clock(diff.fetchedAt)}</time></Link></li>)}
-          </ul> : <p className="shot-empty">{data.freshness.latestSuccessAt ? "今天还没有记录到变化。首次成功采集作为基线，下一轮开始比较。" : <>完成首次采集后可以建立比较基线。<Link to="/collect">前往采集</Link></>}</p>}
+            {data.highlights.map((diff) => <li key={diff.id}><Link to={`/columns/${diff.column}?changes=1&source=${diff.sourceId}&diff=${diff.id}&day=${diff.fetchedAt.slice(0, 10)}`}><small>{COLUMN_TITLES[diff.column]} · {diff.vendor}</small><strong>{diff.label}</strong><span>{diffText(diff)}</span><time dateTime={diff.fetchedAt}>{clock(diff.fetchedAt)}</time></Link></li>)}
+          </ul> : <p className="shot-empty">{data.covered ? "已采集的来源中暂未发现可比变化。首次成功只建立基线。" : <>这段时间没有启用来源成功采集，无法判断是否发生变化。<Link to="/collect">查看采集情况</Link></>}
+            {data.latestChange ? <Link className="last-change" to={`/columns/${data.latestChange.column}?changes=1&source=${data.latestChange.sourceId}&day=${data.latestChange.fetchedAt.slice(0, 10)}&diff=${data.latestChange.id}`}>最近一次变化 · {data.latestChange.fetchedAt.slice(0, 10)} · {data.latestChange.label} · {diffText(data.latestChange)} →</Link> : null}</p>}
         </section>
         <div className="home-sheet">
         <section className="home-block" aria-labelledby="home-price">
           <div className="shot-card-head"><h2 id="home-price"><Link to="/columns/price">价目</Link></h2><Changes count={data?.changes.price ?? 0} baseline={data?.baselines.price ?? false} /></div>
           <PriceList rows={data.prices} />
-          {data.prices.length === 0 ? <p className="shot-empty">还没有价目。<Link to="/collect">前往采集</Link></p> : null}
-          {data.priceRows > 0 ? <p className="shot-foot">全表 {data.priceRows} 行 · 1 美元 = {data.usdToCny} 元</p> : null}
+          {data.prices.length === 0 ? <p className="shot-empty">{data.priceRows ? "没有符合当前展示条件的输入价。" : "还没有价目。"}<Link to="/collect">前往采集</Link></p> : null}
+          {data.priceRows > 0 ? <p className="shot-foot">全表 {data.priceRows} 行 · 1 美元 = {data.usdToCny} 元{data.outsideValidity ? ` · 已隐藏 ${data.outsideValidity} 条不在明示有效期内的输入价` : ""}</p> : null}
         </section>
         <section className="home-block" aria-labelledby="home-rank">
           <div className="shot-card-head"><h2 id="home-rank"><Link to="/columns/rank">排名</Link></h2><Changes count={data?.changes.rank ?? 0} baseline={data?.baselines.rank ?? false} /></div>
@@ -149,7 +183,8 @@ function PriceList({ rows }: { rows: PriceView[] }) {
   return <ul className="home-price-list">{rows.map((row) => <li key={row.id}>
     <div>
       <span>{row.vendor}</span>
-      <strong>{row.product}</strong>
+      <strong><Link to={quoteUrl(row)}>{row.product}</Link></strong>
+      <small>采于 {row.fetchedAt.slice(0, 10)}</small>
       <small>{[row.metric, row.condition].filter(Boolean).join(" · ")}</small>
     </div>
     <div className="home-price-value">

@@ -1,18 +1,25 @@
 import { createHash } from "node:crypto";
-import type { SelectedEvidence, TemporalCalculation, TemporalCoverage, TemporalEvidence, TemporalPlan, TemporalTopic } from "@followup/core";
-import type { TemporalStore } from "./store.js";
+import type { SelectedEvidence, TemporalCalculation, TemporalCoverage, TemporalEvidence, TemporalPlan, TemporalTopic, TemporalProcess } from "@followup/core";
+import { normalizeModel, type TemporalStore } from "./store.js";
 import { dayEnd, dayOf, dayStart, publicationBounds } from "./time.js";
 
-export interface Retrieval { evidence: SelectedEvidence[]; calculations: TemporalCalculation[]; coverage: TemporalCoverage; warnings: string[]; corpusVersion: string }
+export interface Retrieval { evidence: SelectedEvidence[]; calculations: TemporalCalculation[]; coverage: TemporalCoverage; warnings: string[]; corpusVersion: string; process?: TemporalProcess }
 const compareTime = (a: TemporalEvidence, b: TemporalEvidence) => a.observedAt.localeCompare(b.observedAt) || a.id.localeCompare(b.id);
-const keyOf = (e: TemporalEvidence) => e.kind === "price" ? [e.sourceId, e.factKey, e.price?.currency, e.price?.unit].join("\0") : e.documentId;
+// 额度、重置规则或实际条款变化后仍展示两份原文，但不能直接把差额解释为同条件调价。
+const keyOf = (e: TemporalEvidence) => e.kind === "price"
+  ? JSON.stringify([e.sourceId, e.factKey, e.price?.currency, e.price?.unit, e.price?.condition, e.price?.quota, e.price?.reset ?? ""])
+  : e.documentId;
 
 export function retrieveEvidence(store: TemporalStore, plan: TemporalPlan): Retrieval {
-  const corpusVersion = String(store.status().generation);
+  const started = performance.now();
+  const status = store.indexInfo();
+  const corpusVersion = String(status.generation);
   const names = [plan.entity.name, ...plan.entity.aliases];
   const variants = [...new Set(names.flatMap((name) => [name, name.replaceAll("-", " ")]))];
-  const source = store.candidates(variants, plan.entity.vendor);
+  const source = store.candidates(variants, plan.entity.vendor, plan);
   const pool = source.items.filter((e) => e.kind === "price" ? names.some((name) => normalizeModel(name) === normalizeModel(e.product)) : names.some((name) => mentionsVisible(name, `${e.title}\n${e.excerpt.replace(/\]\([^)]*\)/gu, "]").replace(/https?:\/\/\S+/gu, "")}`))).sort(compareTime);
+  const matched = new Set<string>(), inPeriod = new Set<string>();
+  const lastBatches = new Map<string, string>();
   const selected = new Map<string, SelectedEvidence>();
   const wanted: TemporalCoverage["groups"] = [];
   const calculations: TemporalCalculation[] = [];
@@ -29,16 +36,21 @@ export function retrieveEvidence(store: TemporalStore, plan: TemporalPlan): Retr
   };
 
   for (const topic of plan.topics) {
-    const fts = store.keywordMatches(topic.terms);
+    const fts = topic.id === "updates" ? new Set<string>() : store.keywordMatches(topic.terms);
     const relevant = pool.filter((e) => e.kind !== "rank" && (e.kind === "price" ? topic.id === "price" && priceMatches(e, plan) || topic.id === "limits" && Boolean(e.price?.quota) : topic.id === "updates" || store.textMatches(e, topic.terms, fts)));
     const groups = new Map<string, TemporalEvidence[]>();
     for (const e of relevant) {
+      matched.add(e.id);
       // 历史观测不能使用目标区间之后的快照。明确生效条款允许以现有资料回看，但标为条款依据。
       if (plan.timeBasis === "published") {
         const [first, last] = publicationBounds(e.publishedAt);
         if (!first || last < plan.from || first > plan.to) continue;
       } else if (Date.parse(e.observedAt) >= dayEnd(plan.to) && !(plan.timeBasis === "valid" && e.validFrom && e.validFrom <= plan.to)) continue;
-      const key = keyOf(e); groups.set(key, [...(groups.get(key) ?? []), e]);
+      inPeriod.add(e.id);
+      const key = keyOf(e);
+      const bucket = groups.get(key) ?? [];
+      bucket.push(e);
+      groups.set(key, bucket);
     }
     const baselines: string[] = [], ends: string[] = [], contexts: string[] = [];
     for (const rows of groups.values()) {
@@ -51,7 +63,8 @@ export function retrieveEvidence(store: TemporalStore, plan: TemporalPlan): Retr
       if (before && plan.intent !== "events") { choose(before, "baseline", topic.id); baselines.push(before.id); }
       if (end && plan.intent !== "events") {
         choose(end, "end", topic.id);
-        const batch = end.kind === "price" ? store.latestBatch(end.sourceId, new Date(dayEnd(plan.stateAt)).toISOString()) : "";
+        if (end.kind === "price" && !lastBatches.has(end.sourceId)) lastBatches.set(end.sourceId, store.latestBatch(end.sourceId, new Date(dayEnd(plan.stateAt)).toISOString()));
+        const batch = lastBatches.get(end.sourceId);
         if (batch && batch > end.observedAt) warnings.push(`${end.title} 在较新的完整快照中没有对应条目；保留此前记录，不视为当前已确认报价。`);
         else if (plan.intent === "state" || !before || end.observedAt > before.observedAt || end.validFrom && end.validFrom > plan.from) ends.push(end.id);
         if (dayOf(end.observedAt) < plan.stateAt) warnings.push(`${end.title} 最近可用观测为 ${dayOf(end.observedAt)}，与状态日期 ${plan.stateAt} 有间隔。`);
@@ -114,10 +127,19 @@ export function retrieveEvidence(store: TemporalStore, plan: TemporalPlan): Retr
   if (plan.timeBasis === "valid" && evidence.some((e) => !e.validFrom)) warnings.push("部分历史记录没有明确生效日期，只能作为观测或上下文依据；有效时间以引用中的明示条款为准。");
   if (evidence.length) warnings.push("记录之间未采样的时段可能存在短暂调整；回答以保存的观测和原文条款为依据。");
   const coverage = { required: groups.length, covered: groups.filter((g) => g.evidenceIds.length).length, groups, missing: groups.filter((g) => !g.evidenceIds.length).map((g) => g.label), documentCount: new Set(evidence.map((e) => e.documentId)).size, observationDays: [...new Set(evidence.map((e) => dayOf(e.observedAt)))].sort(), truncated };
-  return { evidence, calculations: calculations.filter((c) => c.evidenceIds.every((id) => included.has(id))), coverage, warnings: [...new Set(warnings)], corpusVersion };
+  const excluded = pool.filter((e) => !inPeriod.has(e.id)).slice(0, 4).map((e) => ({
+    label: e.price ? [e.product, e.price.tier, e.price.metric, e.price.condition].filter(Boolean).join(" · ") : e.title,
+    reason: matched.has(e.id) ? "时间不符" : e.price ? "计价项、档位或条件不符" : "未命中所问事项",
+  }));
+  const process: TemporalProcess = {
+    strategy: status.searchMode, candidates: source.items.length, entities: pool.length,
+    matched: matched.size, inPeriod: inPeriod.size, selected: selected.size,
+    duplicateCount: selected.size - representatives.size, limited: source.truncated,
+    excluded, retrievalMs: Math.round(performance.now() - started),
+  };
+  return { evidence, process, calculations: calculations.filter((c) => c.evidenceIds.every((id) => included.has(id))), coverage, warnings: [...new Set(warnings)], corpusVersion };
 }
 
-function normalizeModel(value: string): string { return value.normalize("NFKC").toLowerCase().replace(/[\s_-]+/gu, "-"); }
 function mentionsVisible(name: string, text: string): boolean {
   const pattern = name.split(/[\s_-]+/u).map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s_-]+");
   return new RegExp("(?:^|[^a-z0-9_.-])" + pattern + "(?=$|[^a-z0-9_.-])", "iu").test(text);

@@ -1,3 +1,4 @@
+import { archiveRows, type ArchivedRows } from "./archive.js";
 import { createHash } from "node:crypto";
 import type { DatabaseSync, SQLInputValue } from "node:sqlite";
 import { compareEvent, sourceById, type EventType } from "@followup/core";
@@ -23,8 +24,8 @@ export class EventStore {
 
   initialize(current: EventView[]): void {
     if (this.db.prepare("SELECT 1 FROM settings WHERE key='event_library_v1'").get()) return;
-    for (const entry of this.db.prepare("SELECT source_id,payload FROM row_archive WHERE column_kind='event' ORDER BY id").iterate() as Iterable<{ source_id: string; payload: string }>) {
-      this.observe(entry.source_id, JSON.parse(entry.payload) as EventView[], false);
+    for (const entry of this.db.prepare("SELECT source_id,payload,observed_at,row_ids FROM archive_readable WHERE column_kind='event' ORDER BY id").iterate() as Iterable<ArchivedRows & { source_id: string }>) {
+      this.observe(entry.source_id, archiveRows<EventView>(entry), false);
     }
     this.db.prepare("UPDATE event_library SET active=0").run();
     const bySource = new Map<string, EventView[]>();

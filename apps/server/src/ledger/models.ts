@@ -30,6 +30,7 @@ export interface EventIndexEntry {
 }
 
 export interface ProfileStore {
+  profileVersion?(): string;
   prices(): PriceView[];
   ranks(): RankView[];
   historyChoices(): ModelHistoryChoice[];
@@ -73,6 +74,10 @@ interface ProfileData {
   profiles: MutableProfile[];
   byId: Map<string, MutableProfile>;
   aliasOwners: Map<string, MutableProfile[]>;
+  exact: Map<string, MutableProfile[]>;
+  matchers: Array<{ pattern: RegExp; owners: MutableProfile[] }>;
+  eventsIndexed: boolean;
+  sorted?: MutableProfile[];
 }
 
 const GENERIC_MODEL_NAMES = new Set([
@@ -109,6 +114,7 @@ function labelOrder(left: string, right: string): number {
 }
 
 function chooseLabel(current: string, candidate: string): string {
+  if (current === candidate) return current;
   if (!current) return displayName(candidate);
   const next = displayName(candidate);
   return labelOrder(next, current) < 0 ? next : current;
@@ -149,6 +155,9 @@ function addProfile(
     history: [],
   };
   data.byId.set(id, profile);
+  const namesakes = data.exact.get(nameKey) ?? [];
+  namesakes.push(profile);
+  data.exact.set(nameKey, namesakes);
   data.profiles.push(profile);
   return profile;
 }
@@ -160,12 +169,7 @@ function addHistory(profile: MutableProfile, choice: ModelHistoryChoice): void {
 }
 
 function makeProfileData(): ProfileData {
-  return { profiles: [], byId: new Map(), aliasOwners: new Map() };
-}
-
-function profilesByName(profiles: readonly MutableProfile[], name: string): MutableProfile[] {
-  const key = normalizeName(name);
-  return profiles.filter((profile) => profile.nameKey === key);
+  return { profiles: [], byId: new Map(), aliasOwners: new Map(), exact: new Map(), matchers: [], eventsIndexed: false };
 }
 
 function aliasesByName(data: ProfileData, name: string): MutableProfile[] {
@@ -196,7 +200,7 @@ function orgMatchesProfile(org: string, profile: MutableProfile): boolean {
 }
 
 function resolveApiProfile(data: ProfileData, name: string, org = ""): MutableProfile | null {
-  const exact = profilesByName(data.profiles.filter((profile) => profile.scope === "model"), name);
+  const exact = (data.exact.get(normalizeName(name)) ?? []).filter((profile) => profile.scope === "model");
   const candidates = exact.length
     ? exact
     : aliasesByName(data, name).filter((profile) => profile.scope === "model");
@@ -206,7 +210,7 @@ function resolveApiProfile(data: ProfileData, name: string, org = ""): MutablePr
 
 function resolveRankProfile(data: ProfileData, name: string, vendor: string): MutableProfile | null {
   const vendorKey = normalizeName(vendor);
-  const exact = profilesByName(data.profiles.filter((profile) => profile.scope === "rank"), name)
+  const exact = (data.exact.get(normalizeName(name)) ?? []).filter((profile) => profile.scope === "rank")
     .filter((profile) => profile.vendorKey === vendorKey);
   if (exact.length) return uniqueProfile(exact);
   const aliases = aliasesByName(data, name).filter((profile) => profile.scope === "rank" && profile.vendorKey === vendorKey);
@@ -234,7 +238,22 @@ function trackLastSeen(profile: MutableProfile, value: string): void {
   }
 }
 
-function buildProfiles(store: ProfileStore): ProfileData {
+// 每个库只保留当前版本。问答只用身份和别名，首次打开档案时才补齐事件计数。
+const cache = new WeakMap<ProfileStore, { version: string; data: ProfileData }>();
+
+function buildProfiles(store: ProfileStore, includeEvents = false): ProfileData {
+  const version = store.profileVersion?.();
+  const cached = cache.get(store);
+  const data = version && cached?.version === version ? cached.data : collectProfiles(store);
+  if (version && data !== cached?.data) cache.set(store, { version, data });
+  if (includeEvents && !data.eventsIndexed) {
+    indexEvents(data, store.eventIndex());
+    data.eventsIndexed = true;
+  }
+  return data;
+}
+
+function collectProfiles(store: ProfileStore): ProfileData {
   const data = makeProfileData();
   const prices = store.prices();
   const ranks = store.ranks();
@@ -283,7 +302,6 @@ function buildProfiles(store: ProfileStore): ProfileData {
     for (const row of profile.prices) trackLastSeen(profile, row.fetchedAt);
     for (const row of profile.ranks) trackLastSeen(profile, row.fetchedAt);
   }
-  indexEvents(data, store.eventIndex());
   return data;
 }
 
@@ -296,36 +314,32 @@ function eventText(event: EventIndexEntry | ArchiveEvent): string {
 }
 
 function matchedProfiles(data: ProfileData, event: EventIndexEntry | ArchiveEvent): MutableProfile[] {
-  const text = eventText(event);
-  const ownersByName = new Map<string, Set<MutableProfile>>();
-  for (const profile of data.profiles) {
-    for (const name of profileNames(profile)) {
-      if (!modelNameHits(name, text)) continue;
-      const key = normalizeName(name);
-      const owners = ownersByName.get(key) ?? new Set<MutableProfile>();
-      owners.add(profile);
-      ownersByName.set(key, owners);
+  const text = normalizeName(eventText(event));
+  if (!data.matchers.length) {
+    const names = new Set([...data.exact.keys(), ...data.aliasOwners.keys()]);
+    for (const key of names) {
+      const owners = [...new Set([...(data.exact.get(key) ?? []), ...(data.aliasOwners.get(key) ?? [])])];
+      data.matchers.push({ pattern: namePattern(key), owners });
     }
   }
   const matches = new Set<MutableProfile>();
-  for (const owners of ownersByName.values()) {
-    if (owners.size === 1) {
+  for (const { pattern, owners } of data.matchers) {
+    if (!pattern.test(text)) continue;
+    if (owners.length === 1) {
       for (const profile of owners) matches.add(profile);
       continue;
     }
-    const disambiguated = [...owners].filter((profile) => modelNameHits(profile.vendor, text));
-    if (disambiguated.length === 1 || disambiguated.length === owners.size) {
+    const disambiguated = owners.filter((profile) => namePattern(profile.vendorKey).test(text));
+    if (disambiguated.length === 1 || disambiguated.length === owners.length) {
       for (const profile of disambiguated) matches.add(profile);
     }
   }
   return [...matches];
 }
 
-function modelNameHits(name: string, text: string): boolean {
-  const key = normalizeName(name);
-  if (!key) return false;
+function namePattern(key: string): RegExp {
   const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp("(?:^|[^A-Za-z0-9_.-])" + escaped + "(?=$|[^A-Za-z0-9_.-])", "iu").test(normalizeName(text));
+  return new RegExp("(?:^|[^A-Za-z0-9_.-])" + escaped + "(?=$|[^A-Za-z0-9_.-])", "iu");
 }
 
 function indexEvents(data: ProfileData, events: readonly EventIndexEntry[]): void {
@@ -450,21 +464,23 @@ function modelNotFound(): never {
 
 /** 与模型档案复用同一身份和别名，供历史问答选择实体。 */
 export function temporalEntities(store: ProfileStore) {
-  return sortedProfiles(buildProfiles(store).profiles).map(({ id, name, vendor, aliases }) => ({ id, name, vendor, aliases }));
+  const data = buildProfiles(store);
+  data.sorted ??= sortedProfiles(data.profiles);
+  return data.sorted.map(({ id, name, vendor, aliases }) => ({ id, name, vendor, aliases: [...aliases] }));
 }
 
 export function mountModels(app: Hono, store: ProfileStore): void {
   app.get("/api/ledger/models", (c) => {
     const query = queryValue(c.req.query("q"), "query", 200);
     const vendor = queryValue(c.req.query("vendor"), "vendor", 120);
-    const data = buildProfiles(store);
+    const data = buildProfiles(store, true);
     const vendors = [...new Set(data.profiles.map((profile) => profile.vendor))].sort((left, right) => left.localeCompare(right, "zh-CN"));
     const selected = sortedProfiles(data.profiles.filter((profile) => (!vendor || normalizeName(profile.vendor) === normalizeName(vendor)) && matchesQuery(profile, query)));
     return c.json({ models: selected.map(summary), vendors });
   });
 
   app.get("/api/ledger/models/:id", (c) => {
-    const data = buildProfiles(store);
+    const data = buildProfiles(store, true);
     const profile = data.byId.get(c.req.param("id"));
     if (!profile) modelNotFound();
     const events = profileEvents(store, data, profile);

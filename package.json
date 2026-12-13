@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "concurrently -n server,web -c blue,green \"npm run dev -w @followup/server\" \"npm run dev -w @followup/web\"",
     "test": "vitest run",
+    "eval:contrast": "node --import tsx eval/temporal/contrast.ts",
     "typecheck": "tsc --pretty false --noEmit",
     "lint": "eslint .",
     "start": "npm run build -w @followup/web && npm run start -w @followup/server"

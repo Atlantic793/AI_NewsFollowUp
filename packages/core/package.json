@@ -4,7 +4,10 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./cost": "./src/cost.ts"
+    "./cost": "./src/cost.ts",
+    "./text": "./src/parse/text.ts",
+    "./quotes": "./src/quote-comparison.ts",
+    "./quote-example": "./src/quote-example.ts"
   },
   "dependencies": {
     "cheerio": "^1.2.0",

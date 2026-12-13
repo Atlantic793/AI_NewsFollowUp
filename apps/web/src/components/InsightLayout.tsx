@@ -9,9 +9,11 @@ export function InsightLayout({ title, intro, children }: { title: string; intro
   </div>;
 }
 
+const stamp = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+
 export function fullTime(value: string): string {
   if (!value || !Number.isFinite(Date.parse(value))) return "采集时间未记录";
-  return new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(value));
+  return stamp.format(new Date(value));
 }
 
 export function yuan(value: number): string {

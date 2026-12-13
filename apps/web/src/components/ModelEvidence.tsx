@@ -1,3 +1,4 @@
+import { QuoteCell } from "./QuoteEvidence";
 import { Link } from "react-router-dom";
 import { fullTime } from "./InsightLayout";
 import type { ArchiveEvent } from "../insight-types";
@@ -11,7 +12,7 @@ export function PriceEvidence({ row }: { row: PriceView }) {
     {row.quota || row.reset ? <p>额度 {row.quota || "未注明"}；重置 {row.reset || "未注明"}</p> : null}
     {row.officialPrice && row.officialPrice !== row.price ? <p className="insight-muted">官网原价字段：{row.officialPrice}{row.officialCondition ? ` · ${row.officialCondition}` : ""}</p> : null}
     <div className="evidence-record-foot"><time>采集于 {fullTime(row.fetchedAt)}</time><a href={row.page} target="_blank" rel="noreferrer">打开官网价格页</a></div>
-    <details><summary>查看原文摘录</summary><pre>{row.excerpt}</pre></details>
+    <details><summary>查看原文摘录</summary><QuoteCell product={row.product} price={row} excerpt={row.excerpt} /></details>
   </article>;
 }
 

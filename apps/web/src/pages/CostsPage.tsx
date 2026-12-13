@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { CostEvidence, hydratePriceList } from "../components/PriceDetail";
+import { Link, useSearchParams } from "react-router-dom";
 import { apiMetric, auditSubscriptions, planMonthlyCost, type ApiEstimate, type CostPrice, type Subscription } from "@followup/core/cost";
 import { request } from "../api";
 import { InsightLayout, fullTime, yuan } from "../components/InsightLayout";
@@ -18,9 +19,12 @@ function savedProfile(): { subscriptions: Subscription[]; budget: number } {
 }
 const numeric = (value: string) => value.trim() === "" ? NaN : Number(value);
 
+const groupKey = (row: CostPrice) => JSON.stringify([row.sourceId, row.product, row.tier]);
+
 export function CostsPage() {
+  const [params] = useSearchParams();
   const [catalog, setCatalog] = useState<CostCatalog | null>(null);
-  const [tab, setTab] = useState<"plans" | "api">("plans");
+  const [tab, setTab] = useState<"plans" | "api">(params.has("name") ? "api" : "plans");
   const [profile] = useState(savedProfile);
   const [subscriptions, setSubscriptions] = useState(profile.subscriptions);
   const [budget, setBudget] = useState(String(profile.budget));
@@ -39,17 +43,35 @@ export function CostsPage() {
   function invalidateEstimate() { calculationVersion.current += 1; setResult(null); setConditionsConfirmed(false); }
   useEffect(() => {
     let active = true;
-    request<CostCatalog>("/api/ledger/cost/catalog").then((data) => { if (active) { setCatalog(data); if (!exchangeEdited.current) setExchangeRate(String(data.usdToCny)); } }).catch((reason: Error) => { if (active) setError(reason.message); });
-    return () => { active = false; };
-  }, []);
+    const controller = new AbortController();
+    request<CostCatalog>("/api/ledger/cost/catalog?view=summary", { signal: controller.signal }).then((data) => {
+      if (!active) return;
+      data.prices = hydratePriceList(data.prices, data.sources);
+      setCatalog(data);
+      if (!exchangeEdited.current) setExchangeRate(String(data.usdToCny));
+      const target = data.prices.find((row) => row.product === params.get("name") && row.sourceId === params.get("sourceId") &&
+        (!params.has("tier") || row.tier === params.get("tier")) && apiMetric(row) !== "other");
+      if (target) setGroup(groupKey(target));
+      else if (params.has("name")) setNotice("当前目录没有该模型可供试算的 token 报价，请手动选择。");
+    }).catch((reason: Error) => { if (active) setError(reason.message); });
+    return () => { active = false; controller.abort(); };
+  }, [params]);
   let audit: ReturnType<typeof auditSubscriptions> | null = null;
   let auditError = "";
   try { audit = auditSubscriptions(subscriptions, numeric(budget)); } catch (reason) { auditError = reason instanceof Error ? reason.message : "请核对订阅清单。"; }
-  const apiRows = catalog?.prices.filter((row) => row.kind === "api" && apiMetric(row) !== "other") ?? [];
-  const groupKey = (row: CostPrice) => JSON.stringify([row.sourceId, row.product, row.tier]);
-  const groups = [...new Map(apiRows.map((row) => [groupKey(row), `${row.vendor} / ${row.product} / ${row.tier}`])).entries()];
-  const selectedRows = apiRows.filter((row) => groupKey(row) === group);
-  const plans = catalog?.prices.filter((row) => row.kind === "plan") ?? [];
+  const { plans, byGroup } = useMemo(() => {
+    const plans: CostPrice[] = [];
+    const byGroup = new Map<string, { label: string; rows: CostPrice[] }>();
+    for (const row of catalog?.prices ?? []) {
+      if (row.kind === "plan") plans.push(row);
+      if (apiMetric(row) === "other") continue;
+      const key = groupKey(row);
+      if (!byGroup.has(key)) byGroup.set(key, { label: `${row.vendor} / ${row.product} / ${row.tier}`, rows: [] });
+      byGroup.get(key)?.rows.push(row);
+    }
+    return { plans, byGroup };
+  }, [catalog]);
+  const selectedRows = byGroup.get(group)?.rows ?? [];
   const rate = numeric(exchangeRate);
   const selectedConditions = [...new Set(Object.values(priceIds).filter(Boolean).map((id) => selectedRows.find((row) => row.id === Number(id))?.condition ?? "条件未注明"))];
   function updateItem(id: string, patch: Partial<Subscription>) { setSubscriptions((items) => items.map((item) => item.id === id ? { ...item, ...patch } : item)); setNotice(""); }
@@ -94,12 +116,12 @@ export function CostsPage() {
       {auditError ? <p className="insight-error" role="alert">{auditError}</p> : audit ? <><div className="cost-total"><span>每月合计</span><strong>{yuan(audit.totalCny)}</strong><span>按当前清单持续一年约 {yuan(audit.yearlyCny)}</span></div><ul className="audit-findings">{audit.overBudgetCny > 0 ? <li>当前月费超出预算 {yuan(audit.overBudgetCny)}。</li> : numeric(budget) > 0 ? <li>当前月费在预算内。</li> : null}{audit.lowUsage.map((id) => <li key={id}>{subscriptions.find((item) => item.id === id)?.name}：近一月使用不超过 3 天，可在续费前核对是否仍需要。</li>)}{audit.overlapping.map((ids) => <li key={ids.join()}>{ids.map((id) => subscriptions.find((item) => item.id === id)?.name).join("、")}填写了相同用途，可比较实际使用后决定是否同时保留。</li>)}</ul></> : null}
       <p className="insight-muted">体检依据你填写的费用、天数和用途。套餐额度、功能与 API 计费分别核对，不能直接换算为同等服务。</p></section>
     </> : <form onSubmit={(event) => void estimate(event)}>
-      <section className="insight-panel"><h2>选择同一模型的报价</h2><label className="insight-wide-label">厂商 / 模型 / 档位<select required aria-label="厂商 / 模型 / 档位" value={group} onChange={(event) => { setGroup(event.target.value); setPriceIds({ input: "", output: "", cached: "" }); invalidateEstimate(); }}><option value="">请选择</option>{groups.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
+      <section className="insight-panel"><h2>选择同一模型的报价</h2><label className="insight-wide-label">厂商 / 模型 / 档位<select required aria-label="厂商 / 模型 / 档位" value={group} onChange={(event) => { setGroup(event.target.value); setPriceIds({ input: "", output: "", cached: "" }); invalidateEstimate(); }}><option value="">请选择</option>{[...byGroup].map(([key, { label }]) => <option key={key} value={key}>{label}</option>)}</select></label>
       <div className="api-price-grid">{([['input', '普通输入报价'], ['cached', '缓存读取报价'], ['output', '输出报价']] as const).map(([role, label]) => <label key={role}>{label}<select aria-label={label} value={priceIds[role]} onChange={(event) => { setPriceIds((ids) => ({ ...ids, [role]: event.target.value })); invalidateEstimate(); }}><option value="">用量为 0 时可不选</option>{selectedRows.filter((row) => apiMetric(row) === role).map((row) => <option key={row.id} value={row.id}>{row.price} / {row.unit} · {row.metric} · {row.condition || "条件未注明"}</option>)}</select></label>)}</div>
       <p className="insight-muted">分别核对所选报价的地域、上下文、时段等条件。这里仅计算每百万 token 报价，不含工具调用、缓存写入与存储等额外费用。</p>
       {selectedConditions.length > 1 ? <label className="insight-condition-check"><input type="checkbox" required checked={conditionsConfirmed} onChange={(event) => setConditionsConfirmed(event.target.checked)} /> 所选报价条件不同，我已核对它们适用于同一地域、上下文和时段。</label> : null}
-      {Object.values(priceIds).filter(Boolean).map((id) => { const row = selectedRows.find((item) => item.id === Number(id)); const source = catalog?.sources.find((item) => item.id === row?.sourceId); return row ? <details className="insight-evidence" key={id}><summary>{row.metric} · {row.price} · 查看条件与原文</summary><p>{row.condition || "官网报价未记录适用条件，请核对原页面。"}</p><p>{fullTime(row.fetchedAt)}{source?.run && source.run.status !== "ok" ? "；最近采集未成功，当前为保留的旧报价。" : ""} · <a href={row.page} target="_blank" rel="noreferrer">官网原文</a></p><pre>{row.excerpt}</pre></details> : null; })}
-      {!groups.length && catalog ? <p className="insight-empty">还没有可按 token 试算的报价，请<Link to="/collect">先去采集</Link>。</p> : null}
+      {Object.values(priceIds).filter(Boolean).map((id) => { const row = selectedRows.find((item) => item.id === Number(id)); const source = catalog?.sources.find((item) => item.id === row?.sourceId); return row ? <CostEvidence key={id} row={row} stale={Boolean(source?.run && source.run.status !== "ok")} /> : null; })}
+      {!byGroup.size && catalog ? <p className="insight-empty">还没有可按 token 试算的报价，请<Link to="/collect">先去采集</Link>。</p> : null}
       </section>
       <section className="insight-panel"><h2>每月预计用量</h2><div className="api-price-grid">{([['input', '总输入 token'], ['cached', '其中缓存命中 token'], ['output', '输出 token']] as const).map(([key, label]) => <label key={key}>{label}<input aria-label={label} type="number" min="0" max="1000000000000" step="1" required value={usage[key]} onChange={(event) => { setUsage((current) => ({ ...current, [key]: event.target.value })); invalidateEstimate(); }} /></label>)}</div><p className="insight-muted">总输入包含缓存命中部分；缓存读取按缓存价计算，其余输入按普通输入价计算。</p><button className="insight-primary" type="submit" disabled={busy || !group}>{busy ? "正在试算…" : "计算预计月费"}</button></section>
       {result ? <section className="insight-panel" aria-live="polite"><div className="cost-total"><span>所选 token 计费项预计月费</span><strong>{yuan(result.totalCny)}</strong><span>换算汇率：1 美元 = {result.exchangeRate} 元</span></div><div className="insight-table-wrap"><table className="insight-table"><thead><tr><th>计价项</th><th>月用量</th><th>官网单价</th><th>原币费用</th><th>人民币费用</th></tr></thead><tbody>{result.lines.map((line) => <tr key={line.role}><td>{line.price.metric}</td><td>{line.tokens.toLocaleString()}</td><td>{line.price.price} / {line.price.unit}</td><td>{line.originalCost.toLocaleString("zh-CN", { maximumFractionDigits: 6 })} {line.price.currency || "免费"}</td><td>{yuan(line.cnyCost)}</td></tr>)}</tbody></table></div><p className="insight-muted">每项费用 = 对应用量 ÷ 1,000,000 × 官网单价。试算依据当前所选报价，尚未计入未选择的额外收费项。</p></section> : null}

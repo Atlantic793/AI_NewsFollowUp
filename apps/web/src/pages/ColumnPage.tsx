@@ -1,7 +1,10 @@
+import { quoteUrl } from "../quote-link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { request } from "../api";
+import { hydratePriceList, usePriceDetail } from "../components/PriceDetail";
 import { HighlightedExcerpt, briefLabel, originLabel, type EvidenceField } from "../components/Evidence";
+import { QuoteCell } from "../components/QuoteEvidence";
 import { LedgerDetail } from "../components/LedgerDetail";
 import { EMPTY_PRICE_FILTERS, cacheOf, contextOf, filterPrices, priceGroup, priceIn, regionOf, sortPrices, type PriceFilters } from "../price-tools";
 import { startRun, waitRun } from "../run";
@@ -96,6 +99,8 @@ export function ColumnPage() {
   const [fieldKey, setFieldKey] = useState("");
   const [watchBusy, setWatchBusy] = useState("");
   const [notice, setNotice] = useState("");
+  const [pageIndex, setPageIndex] = useState(0);
+  const day = params.get("day") ?? "";
 
   function load() {
     const targetColumn = column;
@@ -104,7 +109,11 @@ export function ColumnPage() {
     const controller = new AbortController();
     dataController.current = controller;
     const requestId = ++dataRequestId.current;
-    request<ColumnBody>(`/api/ledger/column/${targetColumn}`, { signal: controller.signal }).then((result) => {
+    const args = new URLSearchParams();
+    if (targetColumn === "price") args.set("view", "summary");
+    if (day) args.set("day", day);
+    request<ColumnBody>(`/api/ledger/column/${targetColumn}?${args}`, { signal: controller.signal }).then((result) => {
+      if (targetColumn === "price") result.rows = hydratePriceList(result.rows as PriceView[], result.sources);
       if (!controller.signal.aborted && columnRef.current === targetColumn && dataRequestId.current === requestId) setData(result);
     }).catch((reason: Error) => {
       if (!controller.signal.aborted && columnRef.current === targetColumn && dataRequestId.current === requestId) setError(reason.message);
@@ -128,7 +137,7 @@ export function ColumnPage() {
       dataController.current?.abort();
       runController.current?.abort();
     };
-  }, [column]);
+  }, [column, params]);
 
   async function run() {
     if (!data) return;
@@ -166,8 +175,19 @@ export function ColumnPage() {
   const needle = query.trim().toLocaleLowerCase();
   const items = shape.items.filter((item) =>
     (!focus || item.sourceId === focus) && (facet === "all" || item.facet === facet) && (!needle || item.search.includes(needle)));
-  const selected = items.find((item) => item.id === rowId) ?? null;
-  const evidence = selected?.evidence[evidenceIndex] ?? selected?.evidence[0];
+  useEffect(() => { setPageIndex(0); }, [filteredRows, grouped, focus, facet, needle]);
+  const pageSize = column === "price" ? 50 : Math.max(1, items.length);
+  const pages = Math.ceil(items.length / pageSize);
+  const page = Math.max(0, Math.min(pageIndex, pages - 1));
+  const visible = items.slice(page * pageSize, (page + 1) * pageSize);
+  const selected = visible.find((item) => item.id === rowId) ?? null;
+  const summary = selected?.evidence[evidenceIndex] ?? selected?.evidence[0];
+  const detail = usePriceDetail(column === "price" ? summary?.id : undefined);
+  const evidence = detail.row ? evidenceOf(detail.row) : summary;
+  const filterValues = useMemo(() => column === "price" ? {
+    region: priceRows.map(regionOf), context: priceRows.map(contextOf), cache: priceRows.map(cacheOf),
+    tier: priceRows.map((row) => row.tier), metric: priceRows.map((row) => row.metric), unit: priceRows.map((row) => row.unit),
+  } : null, [column, priceRows]);
   const field = evidence?.fields.find((item) => item.key === fieldKey) ?? evidence?.fields[0];
   const source = data?.sources.find((item) => item.id === focus) ?? null;
   const sourceOf = (id: string) => data?.sources.find((item) => item.id === id);
@@ -192,8 +212,8 @@ export function ColumnPage() {
 
   function selectRow(item: Shown, head: string) {
     setRowId(item.id);
-    setEvidenceIndex(0);
-    setFieldKey(({ "价格": "price", "日期": "date", "分数": "score", "票数": "votes", "单位": "unit", "条件": "condition", "额度与重置": "quota", "产品": "product", "模型": "model", "名次": "rank", "标题": "title" } as Record<string, string>)[head] ?? "");
+    setEvidenceIndex(head === "其他价格及额度" && item.evidence.length > 1 ? 1 : 0);
+    setFieldKey(({ "其他价格及额度": item.evidence.length > 1 ? "price" : "quota", "价格": "price", "日期": "date", "分数": "score", "票数": "votes", "单位": "unit", "条件": "condition", "额度与重置": "quota", "产品": "product", "模型": "model", "名次": "rank", "标题": "title" } as Record<string, string>)[head] ?? "");
     detailDialog.current?.showModal();
   }
 
@@ -217,12 +237,20 @@ export function ColumnPage() {
     }
   }
 
+  const pager = pages > 1 ? <div className="price-pager" role="group" aria-label="价目分页">
+    <button type="button" className="secondary-button" disabled={!page} onClick={() => setPageIndex(page - 1)}>上一页</button>
+    <label>第 <select aria-label="跳到页" value={page} onChange={(event) => setPageIndex(Number(event.target.value))}>
+      {Array.from({ length: pages }, (_, index) => <option key={index} value={index}>{index + 1}</option>)}
+    </select> / {pages} 页</label>
+    <button type="button" className="secondary-button" disabled={page + 1 >= pages} onClick={() => setPageIndex(page + 1)}>下一页</button>
+  </div> : null;
+
   return (
     <div className="desk ledger-desk">
       <header className="desk-top">
         <Link className="desk-back" to="/" aria-label="回到首页">←</Link>
         <h1 className="desk-title">{COLUMN_TITLES[column]}</h1>
-        <span className="desk-status">{data ? data.baseline && !data.changes ? "基线，还没有上一轮可比" : `今日 ${data.changes} 处变化` : error ? "栏目读取失败" : "正在读取栏目…"}</span>
+        <span className="desk-status">{data ? data.baseline && !data.changes ? "基线，还没有上一轮可比" : `${day || "今日"} ${data.changes} 处变化` : error ? "栏目读取失败" : "正在读取栏目…"}</span>
         <div className="desk-top-gap" />
         <Link className="desk-shortcut" to="/watch">定制追踪</Link>
         <Link className="desk-shortcut" to="/digests">查看简报</Link>
@@ -263,7 +291,7 @@ export function ColumnPage() {
               <input value={query} onChange={(event) => { setQuery(event.target.value); setBrief(null); }} placeholder="搜模型、产品、标题" aria-label="搜索" />
               <button type="button" disabled={briefBusy || !query.trim()} onClick={() => void summarize()}>{briefBusy ? "概括中" : "概括"}</button>
               {column === "price" ? <button type="button" disabled={order !== "default"} className={grouped && order === "default" ? "on" : ""} aria-pressed={grouped && order === "default"} onClick={() => setGrouped((value) => !value)}>按产品合并</button> : null}
-              <button type="button" className={showChanges ? "on" : ""} aria-expanded={showChanges} onClick={() => setShowChanges((value) => !value)}>今日变化{data ? `（${data.changes}）` : ""}</button>
+              <button type="button" className={showChanges ? "on" : ""} aria-expanded={showChanges} onClick={() => setShowChanges((value) => !value)}>{day || "今日"}变化{data ? `（${data.changes}）` : ""}</button>
               {shape.facets.length > 0 ? (
                 <div className="ledger-facets">
                   {[{ id: "all", label: "全部" }, ...shape.facets].map((item) => (
@@ -273,15 +301,15 @@ export function ColumnPage() {
               ) : null}
               <span className="ledger-count">{items.length} 行</span>
             </div>
-            {column === "price" ? <details className="price-filter-panel">
+            {filterValues ? <details className="price-filter-panel">
               <summary>价格筛选与排序{activePriceFilters ? `（${activePriceFilters} 项已用）` : ""}<span>{currency === "cny" ? "人民币" : "官网原币种"}</span></summary>
               <div className="price-filters">
-              <PriceSelect label="地域" value={priceFilters.region} values={priceRows.map(regionOf)} onChange={(region) => setPriceFilters((current) => ({ ...current, region }))} />
-              <PriceSelect label="上下文" value={priceFilters.context} values={priceRows.map(contextOf)} onChange={(context) => setPriceFilters((current) => ({ ...current, context }))} />
-              <PriceSelect label="缓存" value={priceFilters.cache} values={priceRows.map(cacheOf)} onChange={(cache) => setPriceFilters((current) => ({ ...current, cache }))} />
-              <PriceSelect label="档位" value={priceFilters.tier} values={priceRows.map((row) => row.tier)} onChange={(tier) => setPriceFilters((current) => ({ ...current, tier }))} />
-              <PriceSelect label="计价项" value={priceFilters.metric} values={priceRows.map((row) => row.metric)} onChange={(metric) => setPriceFilters((current) => ({ ...current, metric }))} />
-              <PriceSelect label="单位" value={priceFilters.unit} values={priceRows.map((row) => row.unit)} onChange={(unit) => setPriceFilters((current) => ({ ...current, unit }))} />
+              <PriceSelect label="地域" value={priceFilters.region} values={filterValues.region} onChange={(region) => setPriceFilters((current) => ({ ...current, region }))} />
+              <PriceSelect label="上下文" value={priceFilters.context} values={filterValues.context} onChange={(context) => setPriceFilters((current) => ({ ...current, context }))} />
+              <PriceSelect label="缓存" value={priceFilters.cache} values={filterValues.cache} onChange={(cache) => setPriceFilters((current) => ({ ...current, cache }))} />
+              <PriceSelect label="档位" value={priceFilters.tier} values={filterValues.tier} onChange={(tier) => setPriceFilters((current) => ({ ...current, tier }))} />
+              <PriceSelect label="计价项" value={priceFilters.metric} values={filterValues.metric} onChange={(metric) => setPriceFilters((current) => ({ ...current, metric }))} />
+              <PriceSelect label="单位" value={priceFilters.unit} values={filterValues.unit} onChange={(unit) => setPriceFilters((current) => ({ ...current, unit }))} />
               <label>币种<select aria-label="币种" value={currency} onChange={(event) => setCurrency(event.target.value as "cny" | "original")}><option value="cny">人民币</option><option value="original">官网原币种</option></select></label>
               <label>价格排序<select aria-label="价格排序" value={order} onChange={(event) => setOrder(event.target.value)}><option value="default">来源顺序</option><option value="asc">价格从低到高</option><option value="desc">价格从高到低</option></select></label>
               <button className="secondary-button" type="button" onClick={() => { setPriceFilters({ ...EMPTY_PRICE_FILTERS }); setOrder("default"); }}>重置筛选</button>
@@ -289,8 +317,8 @@ export function ColumnPage() {
               <p className="ledger-note">{currency === "cny" ? `按固定展示汇率 1 美元 = ${data?.usdToCny ?? 7.2} 元换算。` : "当前显示官网原币种。"}地域与上下文按页面已注明的条件筛选；“未注明”表示当前报价行没有记录。{order !== "default" ? `当前按计价项、单位和币种分成 ${new Set((filteredRows as PriceView[]).map(priceGroup)).size} 组，各组内排序；未标价排在末尾。排序时显示每一格。` : "先确认档位、计价项和单位，再比较价格。"}</p>
             </details> : null}
             {showChanges ? <section className="column-changes" aria-label="今日变化">
-              <h2>今日变化 · {source ? `${source.vendor} ${source.label}` : "全部来源"}</h2>
-              {diffs.length ? <ul>{diffs.map((diff) => <li key={diff.id} id={`diff-${diff.id}`} className={params.get("diff") === String(diff.id) ? "selected-diff" : ""}><small>{diff.vendor} · {clock(diff.fetchedAt)}</small><button type="button" onClick={() => setQuery(diff.label)}>{diff.label}</button><span>{diffText(diff)}</span></li>)}</ul> : <p>今天没有记录到变化。首次成功采集只建立基线。</p>}
+              <h2>{day || "今日"}变化 · {source ? `${source.vendor} ${source.label}` : "全部来源"}</h2>
+              {diffs.length ? <ul>{diffs.map((diff) => <li key={diff.id} id={`diff-${diff.id}`} className={params.get("diff") === String(diff.id) ? "selected-diff" : ""}><small>{diff.vendor} · {clock(diff.fetchedAt)}</small><button type="button" onClick={() => setQuery(diff.label)}>{diff.label}</button><span>{diffText(diff)}</span></li>)}</ul> : <p>所选日期没有记录到变化。首次成功采集只建立基线。</p>}
               {(data?.changes ?? 0) > (data?.diffs.length ?? 0) ? <p>此处显示最近 {data?.diffs.length} 处，更多变化可在当天简报中查看。</p> : null}
             </section> : null}
             {brief && briefRowId === undefined ? <ColumnBrief brief={brief} /> : null}
@@ -305,12 +333,13 @@ export function ColumnPage() {
             ) : null}
             {items.length > 0 ? (
               <>
+              {pager}
               <p className="ledger-caption" id="column-table-hint">选择表格字段核对原文。表格较宽时可横向滚动。</p>
               <div className="ledger-table-scroll" role="region" aria-label={COLUMN_TITLES[column]} aria-describedby="column-table-hint" tabIndex={0}>
               <table className={`${column}-table`}>
                 <thead><tr>{shape.heads.map((head) => <th key={head}>{head}</th>)}{column !== "event" ? <th>关注</th> : null}</tr></thead>
                 <tbody>
-                  {items.map((item) => (
+                  {visible.map((item) => (
                     <tr key={item.id} tabIndex={0} className={item.id === selected?.id ? "on" : ""} onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); selectRow(item, ""); } }}>
                       {item.cells.map((cell, index) => <td key={index} onClick={(event) => { event.currentTarget.parentElement?.focus({ preventScroll: true }); selectRow(item, shape.heads[index] ?? ""); }}>{cell}</td>)}
                       {column !== "event" ? <td><button className="follow-button" type="button" disabled={!item.watchName || Boolean(watchBusy) || data?.watches.includes(item.watchName)} onClick={(event) => { event.stopPropagation(); void follow(item.watchName); }}>{data?.watches.includes(item.watchName) ? "已关注" : watchBusy === item.watchName ? "关注中" : "关注"}</button></td> : null}
@@ -319,6 +348,7 @@ export function ColumnPage() {
                 </tbody>
               </table>
               </div>
+              {pager}
               </>
             ) : null}
             {data && items.length === 0 ? <p className="shot-empty ledger-empty">{emptyText(source, shape.items.length > 0)}</p> : null}
@@ -334,11 +364,16 @@ export function ColumnPage() {
               <>
                 <p className="excerpt-title">{selected.evidence.length > 1 ? `${selected.watchName} · ${evidence?.title ?? ""}` : selected.title}</p>
                 {selected.evidence.length > 1 ? <label className="evidence-choice">计价项<select aria-label="核对计价项" value={evidenceIndex} onChange={(event) => { setEvidenceIndex(Number(event.target.value)); setFieldKey(""); }}>{selected.evidence.map((item, index) => <option key={item.id} value={index}>{item.title}</option>)}</select></label> : null}
+                {detail.error ? <p role="alert">{detail.error}</p> : detail.pending ? <p role="status">正在读取官网原文…</p> : <>
                 <div className="evidence-tags"><span className="tag">{originLabel(evidence?.provenance?.extraction)}</span>{(evidence?.provenance?.modelFields ?? []).map((key) => <span className="tag tag-cn_access" key={key}>模型补充：{({ condition: "条件", quota: "额度", reset: "重置" } as Record<string, string>)[key] ?? key}</span>)}</div>
                 {evidence?.brief ? <p><small>{briefLabel(evidence.provenance?.brief)}</small><br />{evidence.brief}</p> : null}
                 <div className="evidence-fields">{(evidence?.fields ?? []).map((item) => <button className={field?.key === item.key ? "on" : ""} type="button" key={item.key} onClick={() => setFieldKey(item.key)}>{item.label}：{item.value}</button>)}</div>
-                <blockquote><HighlightedExcerpt text={evidence?.excerpt || "这一行没有留下原文片段。"} value={field?.value ?? ""} /></blockquote>
-                <p className="evidence-help">黄色标记为选中字段在片段中出现的原字或完整数字。翻译和单位归一可能改变写法，未标记时请结合整段核对。</p>
+                {detail.row && field?.key === "price" ?
+                  <QuoteCell product={detail.row.product} price={{ ...detail.row, amount: detail.row.officialAmount ?? detail.row.amount, condition: detail.row.officialCondition ?? detail.row.condition }} excerpt={detail.row.excerpt} />
+                  : <><blockquote><HighlightedExcerpt text={evidence?.excerpt || "这一行没有留下原文片段。"} value={field?.value ?? ""} /></blockquote>
+                    <p className="evidence-help">黄色标记为在原文中匹配的字段。归一化后的写法可能不同，请结合整段核对。</p></>}
+                </>}
+                {detail.row ? <p><Link to={quoteUrl(detail.row)}>双日期报价对照</Link></p> : null}
                 {selected.link ? <a href={selected.link} target="_blank" rel="noreferrer">打开原页面</a> : null}
                 <button type="button" disabled={briefBusy} onClick={() => void summarize(selected.id)}>{briefBusy && briefRowId === selected.id ? "正在概括…" : "概括这一段"}</button>
                 {brief && briefRowId === selected.id ? <ColumnBrief brief={brief} /> : null}
@@ -404,17 +439,13 @@ function priceItem(row: PriceView, extra = ""): Shown {
     rowIds: [row.id],
     sourceId: row.sourceId,
     facet: row.kind,
-    cells: [
-      <b key="p">{row.product}</b>,
-      <span key="m" className="num nowrap">{row.price}</span>,
-      <span key="u">{row.unit || "—"}</span>,
-      <span key="v" className="nowrap">{row.vendor}</span>,
-      <span key="t" className="nowrap">{row.tier}</span>,
-      row.metric,
+    get cells() { return [
+      <div key="p"><b>{row.product}</b><small>{row.vendor} · {row.tier}</small></div>,
+      <div key="m"><b className="num">{row.price}</b><small>{row.metric} · {row.unit || "单位未注明"}</small></div>,
       row.condition || "—",
       <span key="q" className="clip">{extra || [row.quota, row.reset].filter(Boolean).join("；") || "—"}</span>,
-    ],
-    search: `${row.vendor} ${row.product} ${row.metric} ${row.condition} ${row.tier} ${row.brief}`.toLocaleLowerCase(),
+    ]; },
+    search: `${row.vendor} ${row.product} ${row.metric} ${row.condition} ${row.tier} ${row.price} ${row.unit} ${row.quota} ${row.reset}`.toLocaleLowerCase(),
     title: `${row.product} · ${row.metric}${row.condition ? ` · ${row.condition}` : ""}`,
     excerpt: row.excerpt,
     link: row.page,
@@ -428,7 +459,7 @@ function priceItem(row: PriceView, extra = ""): Shown {
 function groupPriceItems(rows: readonly PriceView[]): Shown[] {
   const groups = new Map<string, PriceView[]>();
   for (const row of rows) {
-    const key = `${row.sourceId}|${row.product}|${row.tier}|${row.condition}`;
+    const key = JSON.stringify([row.sourceId, row.kind, row.product, row.tier, row.officialCondition ?? row.condition, row.unit, row.officialCurrency, row.quota, row.reset]);
     const list = groups.get(key) ?? [];
     list.push(row);
     groups.set(key, list);
@@ -439,9 +470,9 @@ function groupPriceItems(rows: readonly PriceView[]): Shown[] {
     const rest = list.filter((row) => row !== head).map((row) => `${row.metric} ${row.price}${row.unit ? ` ${row.unit}` : ""}`);
     const item = priceItem(head, [...rest, head.quota, head.reset].filter(Boolean).join("；"));
     item.rowIds = list.map((row) => row.id);
-    item.evidence = list.map(evidenceOf);
+    item.evidence = [head, ...list.filter((row) => row !== head)].map(evidenceOf);
     item.search = list.map((row) => `${row.vendor} ${row.product} ${row.metric} ${row.condition}`).join(" ").toLocaleLowerCase();
-    item.excerpt = list.map((row) => row.excerpt).join("\n\n");
+    item.search += " " + [head.tier, head.unit, head.price, ...rest].join(" ").toLocaleLowerCase();
     return item;
   });
 }
@@ -451,7 +482,7 @@ function shapeOf(kind: Kind, rows: unknown[], sources: SourceView[], groupPrices
   switch (kind) {
     case "price":
       return {
-        heads: ["产品", "价格", "单位", "厂商", "档位", "计价项", "条件", "额度与重置"],
+        heads: ["产品", "价格", "条件", groupPrices ? "其他价格及额度" : "额度与重置"],
         facets: [{ id: "api", label: "API 按量" }, { id: "plan", label: "套餐" }],
         items: groupPrices ? groupPriceItems(rows as PriceView[]) : (rows as PriceView[]).map((row) => priceItem(row)),
       };

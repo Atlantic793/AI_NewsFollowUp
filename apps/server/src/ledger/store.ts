@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { bad } from "../http-error.js";
+import { appendArchive, archiveRows, type ArchivedRows } from "./archive.js";
 import { HistoryStore, observedDay } from "./history-store.js";
 import { EventStore, type EventFilter } from "./event-store.js";
 import { ReviewStore, snapshotFingerprint, type ReviewStatus } from "./review-store.js";
@@ -22,7 +23,7 @@ import {
   type SourceDef,
 } from "@followup/core";
 
-const SCHEMA = 7;
+const SCHEMA = 8;
 const SAMPLES_PER_REASON = 3;
 
 export type RunStatus = "ok" | "没抽出" | "skipped" | "failed";
@@ -101,6 +102,13 @@ export class LedgerStore {
   private readonly eventStore: EventStore;
   private readonly reviewStore: ReviewStore;
   readonly temporal: TemporalStore;
+  private revision = 0;
+
+  /** 本连接在变更时显式失效；其他连接提交后由 SQLite 提供新版本号。 */
+  profileVersion() {
+    const external = this.db.prepare("PRAGMA data_version").get() as { data_version: number };
+    return this.revision + ":" + external.data_version;
+  }
 
   constructor(file: string) {
     mkdirSync(path.dirname(file), { recursive: true });
@@ -159,6 +167,17 @@ export class LedgerStore {
     this.ensureColumn("runs", "failure_kind", "TEXT NOT NULL DEFAULT ''");
     this.ensureColumn("row_archive", "observed_at", "TEXT NOT NULL DEFAULT ''");
     this.ensureColumn("row_archive", "observed_day", "TEXT NOT NULL DEFAULT ''");
+    this.ensureColumn("row_archive", "content_hash", "TEXT");
+    this.ensureColumn("row_archive", "reused_from", "INTEGER");
+    this.ensureColumn("row_archive", "row_ids", "TEXT");
+    this.db.exec(`
+      CREATE INDEX IF NOT EXISTS prices_by_product ON prices(source_id,product);
+      CREATE INDEX IF NOT EXISTS archive_versions ON row_archive(source_id,content_hash) WHERE reused_from IS NULL AND content_hash IS NOT NULL;
+      CREATE VIEW IF NOT EXISTS archive_readable AS
+        SELECT a.id,a.source_id,a.column_kind,a.observed_at,a.observed_day,a.archived_at,a.row_ids,
+          CASE WHEN a.reused_from IS NULL THEN a.payload ELSE original.payload END AS payload
+        FROM row_archive a LEFT JOIN row_archive original ON original.id=a.reused_from AND original.source_id=a.source_id;
+    `);
     this.ensureColumn("diffs", "before_json", "TEXT NOT NULL DEFAULT 'null'");
     this.ensureColumn("diffs", "after_json", "TEXT NOT NULL DEFAULT 'null'");
     this.ensureColumn("diffs", "review_status", "TEXT NOT NULL DEFAULT 'unreviewed'");
@@ -172,9 +191,10 @@ export class LedgerStore {
     this.temporal = new TemporalStore(this.db);
     this.db.exec("SAVEPOINT migrate_insights");
     try {
-      this.historyStore.initialize(SOURCES.filter((source) => source.column === "price" || source.column === "rank").map((source) => ({ source, rows: source.column === "price" ? this.prices(source.id) : this.ranks(source.id) })));
-      this.eventStore.initialize(this.events());
-      this.temporal.initialize(SOURCES.filter((source) => source.column !== "hot").map((source) => ({ source, set: this.cleanedOf(source) })));
+      if (!this.setting("history_index_v1", false)) this.historyStore.initialize(SOURCES.filter((source) => source.column === "price" || source.column === "rank").map((source) => ({ source, rows: source.column === "price" ? this.prices(source.id) : this.ranks(source.id) })));
+      if (!this.setting("event_library_v1", false)) this.eventStore.initialize(this.events());
+      if (!this.setting("temporal_index_v1", false)) this.temporal.initialize(SOURCES.filter((source) => source.column !== "hot").map((source) => ({ source, set: this.cleanedOf(source) })));
+      this.temporal.initializeAnswers();
       this.db.exec(`PRAGMA user_version = ${SCHEMA}`);
       this.db.exec("RELEASE migrate_insights");
     } catch (error) { this.db.exec("ROLLBACK TO migrate_insights; RELEASE migrate_insights"); this.db.close(); throw error; }
@@ -243,8 +263,7 @@ export class LedgerStore {
     try {
       if (before.rows.length > 0) {
         const observedAt = (before.rows[0] as PriceView | RankView | EventView | HotView).fetchedAt ?? "";
-        const archive = this.db.prepare("INSERT INTO row_archive (source_id, column_kind, archived_at, payload, observed_at, observed_day) VALUES (?, ?, ?, ?, ?, ?)")
-          .run(source.id, source.column, fetchedAt, JSON.stringify(before.rows), observedAt, observedDay(observedAt));
+        const archive = appendArchive(this.db, source, before.rows, observedAt, observedDay(observedAt), fetchedAt);
         if (source.column === "price" || source.column === "rank") this.historyStore.observe(source, before.rows as Array<PriceView | RankView>, Number(archive.lastInsertRowid));
       }
       this.clear(source);
@@ -267,6 +286,7 @@ export class LedgerStore {
   }
 
   clear(source: SourceDef): void {
+    if (source.column !== "hot") this.revision++;
     this.db.prepare(`DELETE FROM ${tableFor(source.column)} WHERE source_id = ?`).run(source.id);
   }
 
@@ -285,14 +305,34 @@ export class LedgerStore {
   snapshots(sourceId: string): StoredSnapshot[] {
     const source = sourceById(sourceId);
     if (!source || (source.column !== "price" && source.column !== "rank")) return [];
-    const archived = this.db.prepare("SELECT id, archived_at, payload FROM row_archive WHERE source_id = ? ORDER BY id").all(sourceId) as Raw[];
+    const archived = this.db.prepare("SELECT id, archived_at, observed_at, row_ids, payload FROM archive_readable WHERE source_id = ? ORDER BY id").all(sourceId) as unknown as Array<ArchivedRows & { id: number; archived_at: string }>;
     const points = archived.map((entry): StoredSnapshot => {
-      const rows = JSON.parse(text(entry.payload)) as Array<PriceView | RankView>;
+      const rows = archiveRows<PriceView | RankView>(entry);
       return { id: `archive-${entry.id}`, sourceId, observedAt: rows[0]?.fetchedAt ?? "", archivedAt: text(entry.archived_at), current: false, rows };
     });
     const rows = source.column === "price" ? this.prices(sourceId) : this.ranks(sourceId);
     if (rows.length) points.push({ id: `current-${sourceId}`, sourceId, observedAt: rows[0].fetchedAt, archivedAt: "", current: true, rows });
     return points;
+  }
+
+  /** 按北京时间选当天最后一次完整快照，不能拿最近的旧记录填补未采样日期。 */
+  priceOnDay(sourceId: string, product: string, day: string) {
+    // 选出唯一的归档后再读取大字段，避免给同一天的每次观测都载入整份价目表。
+    const stored = this.db.prepare(`SELECT id,observed_at FROM row_archive
+      WHERE source_id=? AND observed_day=? ORDER BY julianday(observed_at) DESC,id DESC LIMIT 1`)
+      .get(sourceId, day) as { id: number; observed_at: string } | undefined;
+    const currentAt = this.db.prepare("SELECT fetched_at FROM prices WHERE source_id=? LIMIT 1").get(sourceId)?.fetched_at as string | undefined;
+    if (currentAt && observedDay(currentAt) === day && (!stored || Date.parse(currentAt) >= Date.parse(stored.observed_at))) {
+      return { day, observedAt: currentAt, rows: this.prices(sourceId, { product }) };
+    }
+    if (!stored) return { day, observedAt: "", rows: [] };
+    const entry = this.db.prepare("SELECT observed_at,row_ids,payload FROM archive_readable WHERE id=?").get(stored.id) as unknown as ArchivedRows;
+    return { day, observedAt: entry.observed_at, rows: archiveRows<PriceView>(entry).filter((row) => row.product === product) };
+  }
+
+  sampleDays(sourceId: string) {
+    return this.db.prepare(`SELECT date(observed_at,'+8 hours') AS day, sum(outcome='ok') AS successes, sum(outcome!='ok') AS failures
+      FROM temporal_batches WHERE source_id=? GROUP BY day ORDER BY day DESC`).all(sourceId) as unknown as Array<{ day: string; successes: number; failures: number }>;
   }
 
   historyChoices() { return this.historyStore.choices(); }
@@ -312,9 +352,11 @@ export class LedgerStore {
     const normalized = alias.normalize("NFKC").trim().toLowerCase();
     const existing = this.db.prepare("SELECT profile_id FROM model_aliases WHERE normalized_alias=?").get(normalized) as { profile_id: string } | undefined;
     if (existing && existing.profile_id !== profileId) throw bad(409, "ALIAS_CONFLICT", "这个别名已属于另一个模型。");
+    this.revision++;
     this.db.prepare("INSERT INTO model_aliases(profile_id,alias,normalized_alias) VALUES(?,?,?) ON CONFLICT(normalized_alias) DO NOTHING").run(profileId, alias, normalized);
   }
   removeModelAlias(profileId: string, alias: string): void {
+    this.revision++;
     this.db.prepare("DELETE FROM model_aliases WHERE profile_id=? AND normalized_alias=?").run(profileId, alias.normalize("NFKC").trim().toLowerCase());
   }
 
@@ -347,7 +389,7 @@ export class LedgerStore {
   }
   changeDetail(id: number) {
     const row = this.db.prepare("SELECT * FROM diffs WHERE id=?").get(id) as Raw | undefined;
-    return row ? { change: this.mapDiffs([row])[0], before: JSON.parse(text(row.before_json) || "null") as Record<string, unknown> | null, after: JSON.parse(text(row.after_json) || "null") as Record<string, unknown> | null } : null;
+    return row ? { change: this.mapDiffs([row as Raw])[0], before: JSON.parse(text(row.before_json) || "null") as Record<string, unknown> | null, after: JSON.parse(text(row.after_json) || "null") as Record<string, unknown> | null } : null;
   }
   reviewChange(id: number, status: DiffView["reviewStatus"]): void {
     if (!this.db.prepare("UPDATE diffs SET review_status=? WHERE id=?").run(status, id).changes) throw bad(404, "CHANGE_NOT_FOUND", "没有这条变化记录。");
@@ -410,8 +452,18 @@ export class LedgerStore {
     }
   }
 
-  prices(sourceId?: string): PriceView[] {
-    return this.select("prices", sourceId, "source_id, id").map((row) => {
+  prices(sourceId?: string, options: { summary?: boolean; id?: number; product?: string; home?: boolean } = {}): PriceView[] {
+    const columns = options.summary
+      ? "id,source_id,kind,product,tier,metric,condition,price,amount,currency,unit,quota,reset_rule,fetched_at"
+      : "*";
+    const filters = [], values: Array<string | number> = [];
+    if (sourceId) { filters.push("source_id=?"); values.push(sourceId); }
+    if (options.id !== undefined) { filters.push("id=?"); values.push(options.id); }
+    if (options.product !== undefined) { filters.push("product=?"); values.push(options.product); }
+    if (options.home) filters.push("kind='api' AND metric LIKE '输入%' AND price!='未标价'");
+    const where = filters.length ? "WHERE " + filters.join(" AND ") : "";
+    const rows = this.db.prepare("SELECT " + columns + " FROM prices " + where + " ORDER BY source_id,id").all(...values) as Raw[];
+    return rows.map((row) => {
       const source = sourceById(text(row.source_id));
       return {
         id: Number(row.id),
@@ -429,11 +481,10 @@ export class LedgerStore {
         unit: text(row.unit),
         quota: text(row.quota),
         reset: text(row.reset_rule),
-        comparison: priceComparison(text(row.comparison)),
         fetchedAt: text(row.fetched_at),
-        excerpt: text(row.excerpt),
-        brief: text(row.brief),
-        provenance: provenanceOf(text(row.provenance)),
+        excerpt: options.summary ? "" : text(row.excerpt),
+        brief: options.summary ? "" : text(row.brief),
+        ...options.summary ? {} : { comparison: priceComparison(text(row.comparison)), provenance: provenanceOf(text(row.provenance)) },
       };
     });
   }
@@ -521,8 +572,17 @@ export class LedgerStore {
     return this.mapDiffs(rows as Raw[]);
   }
 
-  highlightsOn(day: string): DiffView[] {
-    return this.mapDiffs(this.db.prepare("SELECT * FROM diffs WHERE review_status <> 'ignored' AND fetched_at >= ? AND fetched_at < ? ORDER BY CASE field WHEN '价格' THEN 3 WHEN '状态' THEN 2 WHEN 'row' THEN 0 ELSE 1 END DESC, id DESC LIMIT 6").all(day, day + "~") as Raw[]);
+  priceCount() {
+    return Number(this.db.prepare("SELECT COUNT(*) AS n FROM prices").get()?.n);
+  }
+
+  lastChange(day: string) {
+    const row = this.db.prepare("SELECT * FROM diffs WHERE review_status <> 'ignored' AND fetched_at < ? ORDER BY fetched_at DESC, id DESC LIMIT 1").get(day + "~");
+    return row ? this.mapDiffs([row as Raw])[0] : null;
+  }
+
+  highlightsOn(day: string, start = day): DiffView[] {
+    return this.mapDiffs(this.db.prepare("SELECT * FROM diffs WHERE review_status <> 'ignored' AND fetched_at >= ? AND fetched_at < ? ORDER BY CASE field WHEN '价格' THEN 3 WHEN '状态' THEN 2 WHEN 'row' THEN 0 ELSE 1 END DESC, id DESC LIMIT 6").all(start, day + "~") as Raw[]);
   }
 
   latestDiffId(): number {

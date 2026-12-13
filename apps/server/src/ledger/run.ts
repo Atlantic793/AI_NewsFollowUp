@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { appendFile, mkdir, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { SOURCES, clean, displayMoneyText, extract, hubBlurb, isLoginWall, pathAllowed, shanghaiDate, shanghaiStamp, type CleanedSet, type ColumnKind, type Extracted, type HotDraft, type Rejected, type SourceDef } from "@followup/core";
 import type { AppDeps } from "../types.js";
@@ -100,7 +100,7 @@ async function capture(deps: AppDeps, store: LedgerStore, source: SourceDef, hos
 
   run.bytes = Buffer.byteLength(page.body, "utf8");
   run.hash = createHash("sha256").update(page.body).digest("hex");
-  run.rawPath = await saveRaw(deps.dataDir, day, source.id, run.hash, page.contentType, page.body);
+  run.rawPath = await saveRaw(deps.dataDir, source.id, run.hash, page.contentType, page.body);
   if (isLoginWall(page.body)) return { run: { ...run, status: "没抽出", error: keptLine(store, source, "页面像登录墙，没有正文，不交给模型") }, rejected: [] };
 
   let extracted: Extracted;
@@ -366,13 +366,21 @@ function httpReason(status: number): string {
   return `HTTP ${status}`;
 }
 
-async function saveRaw(dataDir: string, day: string, id: string, hash: string, contentType: string, body: string): Promise<string> {
+async function saveRaw(dataDir: string, id: string, hash: string, contentType: string, body: string): Promise<string> {
   const ext = /json/i.test(contentType) ? "json" : /xml|rss/i.test(contentType) ? "xml" : /markdown/i.test(contentType) ? "md" : /html/i.test(contentType) ? "html" : "txt";
-  const folder = path.join(dataDir, "raw", day);
+  // 日期跟随 runs 中的观测记录。同一来源重复取得相同正文只保存一份文件。
+  const folder = path.join(dataDir, "raw", "versions", hash.slice(0, 2));
   await mkdir(folder, { recursive: true });
-  const file = path.join(folder, `${id}-${hash}.${ext}`);
-  await writeFile(file, body, { encoding: "utf8", flag: "wx" }).catch((error: NodeJS.ErrnoException) => {
-    if (error.code !== "EEXIST") throw error;
-  });
-  return file;
+  // 进程中断可能留下半份文件。复用前核对正文，保留异常文件，在独立路径写入完整版本。
+  for (const suffix of ["", "-recovered"]) {
+    const file = path.join(folder, `${id}-${hash}${suffix}.${ext}`);
+    try {
+      await writeFile(file, body, { encoding: "utf8", flag: "wx" });
+      return file;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+      if (await readFile(file, "utf8") === body) return file;
+    }
+  }
+  throw new Error("存档文件与正文不符，已保留原文件，请检查存储空间。");
 }

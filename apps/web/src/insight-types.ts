@@ -1,4 +1,4 @@
-import type { CleanedSet, CostPrice, FieldDiff } from "@followup/core";
+import type { CleanedSet, CostPrice, HistoricalPrice, FieldDiff } from "@followup/core";
 import type { DiffView, EventView, EventType, PriceView, RankView, SourceView } from "./types";
 
 export interface CostCatalog { prices: CostPrice[]; usdToCny: number; sources: SourceView[] }
@@ -10,10 +10,13 @@ export interface HistoryPoint {
   archivedAt: string;
   current: boolean;
   baseline: boolean;
-  rows: Array<CostPrice | RankView>;
+  rows: Array<HistoricalPrice | RankView>;
   changes: Array<{ key: string; label: string; field: string; oldValue: string; newValue: string }>;
 }
-export interface HistoryBody { source: { id: string; vendor: string; label: string; column: string; page: string }; name: string; points: HistoryPoint[]; total: number; limit: number; offset: number; hasMore: boolean }
+export interface HistoryBody {
+  samples: Array<{ day: string; successes: number; failures: number }>;
+  notices: Array<{ title: string; date: string; archiveId: number; excerpt: string }>;
+  source: { id: string; vendor: string; label: string; column: string; page: string }; name: string; points: HistoryPoint[]; total: number; limit: number; offset: number; hasMore: boolean }
 export interface EventCard { id: string; vendor: string; title: string; date: string; lastDate: string; types: EventType[]; sources: EventView[]; reason: string }
 
 export interface ModelSummary {
